@@ -71,6 +71,8 @@
         if (settings.wallpaper) root.style.setProperty('--xpc-wallpaper-image', 'url("' + settings.wallpaper + '")');
         else root.style.removeProperty('--xpc-wallpaper-image');
 
+        document.body.classList.toggle('xpc-has-logo', Boolean(settings.logo));
+        if (settings.logo) root.style.setProperty('--xpc-logo', 'url("' + settings.logo + '")');
         applyPageClasses();
         applyBrandLogo();
         applyFavicon();
@@ -641,12 +643,12 @@
             '      <label class="xpc-theme-check"><input type="checkbox" id="xpc-gradient-toggle"><span>Aktifkan gradasi warna</span></label>',
             '    </section>',
             '    <section class="xpc-theme-section"><h3>Background semua halaman</h3><p>Foto ini ditampilkan di halaman login, daftar server, dan halaman dalam server.</p>',
-            '      <label class="xpc-file-picker"><input type="file" id="xpc-background-file" accept="image/png,image/jpeg,image/webp"><span class="xpc-file-icon">▧</span><span><strong>Pilih foto background</strong><small>JPG, PNG, WEBP · maksimal 8 MB</small></span></label>',
+            '      <label class="xpc-file-picker"><input type="file" id="xpc-background-file" accept="image/*"><span class="xpc-file-icon">▧</span><span><strong>Pilih foto background</strong><small>JPG, PNG, WEBP · maksimal 8 MB</small></span></label>',
             '      <div class="xpc-theme-preview" id="xpc-background-preview"><span>Belum ada foto dipilih</span></div>',
             '      <button type="button" class="xpc-theme-clear" id="xpc-background-clear">Hapus foto background</button>',
             '    </section>',
             '    <section class="xpc-theme-section"><h3>Logo halaman login</h3><p>Upload logo/icon untuk ditampilkan di bagian depan halaman login dan favicon panel.</p>',
-            '      <label class="xpc-file-picker"><input type="file" id="xpc-logo-file" accept="image/png,image/jpeg,image/webp"><span class="xpc-file-icon">✦</span><span><strong>Pilih logo</strong><small>PNG transparan disarankan · maksimal 3 MB</small></span></label>',
+            '      <label class="xpc-file-picker"><input type="file" id="xpc-logo-file" accept="image/*"><span class="xpc-file-icon">✦</span><span><strong>Pilih logo</strong><small>PNG transparan disarankan · maksimal 3 MB</small></span></label>',
             '      <div class="xpc-logo-preview" id="xpc-logo-preview"><span>Belum ada logo dipilih</span></div>',
             '      <button type="button" class="xpc-theme-clear" id="xpc-logo-clear">Hapus logo</button>',
             '    </section>',
@@ -657,6 +659,7 @@
             '</section>'
         ].join('');
         document.body.appendChild(overlay);
+        document.dispatchEvent(new CustomEvent('xpc:panel', { detail: overlay }));
 
         overlay.addEventListener('click', function (event) {
             if (event.target === overlay || event.target.closest('[data-xpc-close]')) closeSettings();
@@ -886,7 +889,8 @@
 
     function startObserver() {
         if (!window.MutationObserver || observer) return;
-        observer = new MutationObserver(function () {
+        observer = new MutationObserver(function (changes) {
+            if (changes.every(function (c) { return c.target.closest && c.target.closest('#xpc-dock'); })) return;
             if (window.__xpcRefreshQueued) return;
             window.__xpcRefreshQueued = true;
             window.requestAnimationFrame(function () {
@@ -897,6 +901,7 @@
         observer.observe(document.body, { childList: true, subtree: true });
     }
 
+    window.__xpcOpenSettings = openSettings;
     loadSettings();
     applySettings();
     refresh();
@@ -939,8 +944,203 @@
             try { localStorage.setItem('xpc-mode', mode); } catch (e) {}
             apply(button);
         });
-        document.body.appendChild(button);
+        var dock = document.getElementById('xpc-dock');
+        if (!dock) { dock = document.createElement('div'); dock.id = 'xpc-dock'; document.body.appendChild(dock); }
+        dock.appendChild(button);
         apply(button);
     }
     if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
+
+// Gradasi background, halaman Tampilan, dan pemutar musik
+(function () {
+    'use strict';
+    var root = document.documentElement;
+    function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    var NAMES = ['Samudra', 'Ungu', 'Senja', 'Hutan', 'Api', 'Sakura', 'Malam'];
+    var GRADS = {
+        light: [['#e0f2fe','#a5c8ff'],['#f3e8ff','#c4b5fd'],['#fff1d6','#fdba9a'],['#e7fbe9','#99e2b4'],['#fff3c4','#ffa8a8'],['#fff0f6','#f9a8d4'],['#eef2f7','#b6c2d4']],
+        dark:  [['#0b2a4a','#0e5a73'],['#1e1145','#4c1d95'],['#3b1530','#7c2d12'],['#06281e','#14532d'],['#3f0d12','#7a3a06'],['#3d0a28','#831843'],['#05070f','#1e293b']]
+    };
+    function mode() { return root.getAttribute('data-xpc-theme') === 'light' ? 'light' : 'dark'; }
+    function css(c) { return 'linear-gradient(160deg,' + c[0] + ',' + c[1] + ')'; }
+    function applyBg() {
+        var c = GRADS[mode()][get('xpc-bg-' + mode(), '')];
+        if (c) root.style.setProperty('--xpc-bg', css(c)); else root.style.removeProperty('--xpc-bg');
+    }
+    new MutationObserver(applyBg).observe(root, { attributes: true, attributeFilter: ['data-xpc-theme'] });
+
+    // MP3 disimpan di IndexedDB karena terlalu besar untuk localStorage
+    function db(type, run) {
+        return new Promise(function (ok, fail) {
+            var open = indexedDB.open('xpc-music', 1);
+            open.onupgradeneeded = function () { open.result.createObjectStore('tracks', { autoIncrement: true }); };
+            open.onerror = function () { fail(open.error); };
+            open.onsuccess = function () {
+                var tx = open.result.transaction('tracks', type), out = run(tx.objectStore('tracks'));
+                tx.oncomplete = function () { open.result.close(); ok(out); };
+                tx.onerror = tx.onabort = function () { open.result.close(); fail(tx.error); };
+            };
+        });
+    }
+    function loadTracks() {
+        var list = [];
+        return db('readonly', function (s) {
+            s.openCursor().onsuccess = function (e) {
+                var c = e.target.result;
+                if (c) { list.push({ id: c.key, name: c.value.name, blob: c.value.blob }); c.continue(); }
+            };
+        }).then(function () { return list; });
+    }
+
+    var audio = new Audio(), tracks = [], index = 0, url = '', player, resume = +get('xpc-time', 0);
+    function q(s) { return player.querySelector(s); }
+    function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+    function select(i, play) {
+        index = (i + tracks.length) % tracks.length;
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(tracks[index].blob);
+        audio.src = url;
+        set('xpc-track', index);
+        if (play) audio.play().catch(function () {});
+        paint();
+    }
+    function paint() {
+        if (!player) return;
+        var has = tracks.length > 0, open = get('xpc-player', '1') === '1';
+        player.hidden = !has || !open;
+        document.getElementById('xpc-music-toggle').hidden = !has;
+        if (!has) return;
+        q('.xpc-title').textContent = tracks[index].name;
+        q('[data-a=prev]').hidden = q('[data-a=next]').hidden = tracks.length < 2;
+        q('[data-a=play]').textContent = audio.paused ? '▶ Putar' : '❚❚ Pause';
+        q('[data-a=mute]').textContent = audio.muted ? '🔇' : '🔊';
+    }
+    function reload() {
+        return loadTracks().then(function (list) {
+            tracks = list;
+            if (list.length) select(Math.min(+get('xpc-track', 0), list.length - 1), false);
+            else { audio.pause(); audio.removeAttribute('src'); }
+            paint(); renderList();
+        }).catch(function () {});
+    }
+    audio.muted = get('xpc-muted', '0') === '1';
+    audio.addEventListener('loadedmetadata', function () {
+        q('input').max = audio.duration || 0;
+        if (resume > 0 && resume < audio.duration) audio.currentTime = resume;
+        resume = 0;
+        q('.xpc-dur').textContent = fmt(audio.duration);
+    });
+    audio.addEventListener('timeupdate', function () {
+        q('input').value = audio.currentTime;
+        q('.xpc-cur').textContent = fmt(audio.currentTime);
+        set('xpc-time', Math.floor(audio.currentTime));
+    });
+    audio.addEventListener('play', paint);
+    audio.addEventListener('pause', paint);
+    audio.addEventListener('ended', function () { select(index + 1, true); });
+
+    function renderList() {
+        var box = document.querySelector('.xpc-tracks');
+        if (!box) return;
+        box.textContent = tracks.length ? '' : 'Belum ada musik.';
+        tracks.forEach(function (t) {
+            var row = document.createElement('div'), del = document.createElement('button');
+            row.textContent = t.name;
+            del.type = 'button'; del.textContent = 'Hapus';
+            del.onclick = function () { db('readwrite', function (s) { s.delete(t.id); }).then(reload); };
+            row.appendChild(del); box.appendChild(row);
+        });
+    }
+
+    function section(title, html) {
+        var el = document.createElement('section');
+        el.className = 'xpc-theme-section';
+        el.innerHTML = '<h3>' + title + '</h3>' + html;
+        return el;
+    }
+    document.addEventListener('xpc:panel', function (event) {
+        var body = event.detail.querySelector('.xpc-theme-dialog-body'), first = body.firstElementChild;
+        ['light', 'dark'].forEach(function (m) {
+            var el = section('Gradasi background tema ' + (m === 'light' ? 'terang' : 'gelap'), '<div class="xpc-grads is-' + m + '"></div><button type="button" class="xpc-theme-clear">Pakai warna bawaan</button>');
+            var grid = el.querySelector('.xpc-grads');
+            function mark() { Array.prototype.forEach.call(grid.children, function (b, i) { b.setAttribute('aria-pressed', String(get('xpc-bg-' + m, '') === String(i))); }); }
+            GRADS[m].forEach(function (c, i) {
+                var b = document.createElement('button');
+                b.type = 'button'; b.textContent = NAMES[i]; b.style.background = css(c);
+                b.onclick = function () { set('xpc-bg-' + m, i); applyBg(); mark(); };
+                grid.appendChild(b);
+            });
+            el.querySelector('.xpc-theme-clear').onclick = function () { set('xpc-bg-' + m, ''); applyBg(); mark(); };
+            mark();
+            body.insertBefore(el, first);
+        });
+        var music = section('Musik (MP3)', '<p>Bisa pilih lebih dari satu file, maksimal 20 MB per lagu. Langsung tersimpan. Gradasi tertutup jika foto background dipakai.</p><input type="file" accept="audio/mpeg,.mp3" multiple><p class="xpc-msg" role="status"></p><div class="xpc-tracks"></div>');
+        body.insertBefore(music, body.querySelector('.xpc-theme-note'));
+        var input = music.querySelector('input'), msg = music.querySelector('.xpc-msg');
+        input.onchange = function () {
+            var all = Array.prototype.slice.call(input.files);
+            var good = all.filter(function (f) { return /\.mp3$|audio\/mpeg/i.test(f.name + ' ' + f.type) && f.size <= 20971520; });
+            db('readwrite', function (s) { good.forEach(function (f) { s.add({ name: f.name, blob: f }); }); })
+                .then(function () { msg.textContent = good.length + ' lagu ditambahkan, ' + (all.length - good.length) + ' ditolak.'; input.value = ''; return reload(); })
+                .catch(function () { msg.textContent = 'Gagal menyimpan. Penyimpanan browser penuh atau diblokir.'; });
+        };
+        renderList();
+    });
+
+    function openPage() { if (window.__xpcOpenSettings) window.__xpcOpenSettings(); }
+    function adminLinks() {
+        var onAdmin = /^\/(panel|admin)(\/|$)/.test(location.pathname);
+        var gear = document.getElementById('xpc-gear');
+        if (gear && gear.hidden === onAdmin) gear.hidden = !onAdmin;
+        Array.prototype.forEach.call(document.querySelectorAll('a[href$="/panel/users"],a[href$="/admin/users"]'), function (a) {
+            var menu = a.closest('[role="menu"], nav');
+            if (!menu || a.closest('.skin-blue .main-sidebar') || a.parentElement.querySelector('.xpc-page-link')) return;
+            var link = a.cloneNode(false);
+            link.classList.add('xpc-page-link');
+            link.setAttribute('href', '#xpc-tampilan');
+            link.textContent = 'Tampilan & Musik';
+            link.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openPage(); });
+            a.parentElement.appendChild(link);
+        });
+    }
+
+    function start() {
+        var dock = document.getElementById('xpc-dock'), mb = document.getElementById('xpc-mode');
+        if (!dock || !mb) return;
+        player = document.createElement('div');
+        player.className = 'xpc-player';
+        player.hidden = true;
+        player.innerHTML = '<div class="xpc-title"></div><input type="range" min="0" max="0" step="1" value="0" aria-label="Posisi lagu"><div class="xpc-time"><span class="xpc-cur">0:00</span><span class="xpc-dur">0:00</span></div>' +
+            '<div class="xpc-row"><button type="button" data-a="prev" aria-label="Sebelumnya">⏮</button><button type="button" data-a="play"></button><button type="button" data-a="next" aria-label="Berikutnya">⏭</button><button type="button" data-a="mute" aria-label="Bisukan atau bunyikan"></button><button type="button" data-a="hide" aria-label="Sembunyikan">✕</button></div>';
+        dock.insertBefore(player, dock.firstChild);
+        var row = document.createElement('div');
+        row.className = 'xpc-row';
+        row.innerHTML = '<button type="button" id="xpc-gear" aria-label="Tampilan dan musik" hidden>⚙</button><button type="button" id="xpc-music-toggle" aria-label="Tampilkan atau sembunyikan musik" hidden>🎵</button>';
+        row.appendChild(mb);
+        dock.appendChild(row);
+        document.getElementById('xpc-gear').onclick = openPage;
+        document.getElementById('xpc-music-toggle').onclick = function () { set('xpc-player', get('xpc-player', '1') === '1' ? '0' : '1'); paint(); };
+        q('input').oninput = function () { audio.currentTime = +this.value; };
+        player.addEventListener('click', function (e) {
+            var a = e.target.getAttribute('data-a');
+            if (a === 'play') { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); }
+            if (a === 'prev') select(index - 1, !audio.paused);
+            if (a === 'next') select(index + 1, !audio.paused);
+            if (a === 'mute') { audio.muted = !audio.muted; set('xpc-muted', audio.muted ? '1' : '0'); paint(); }
+            if (a === 'hide') { set('xpc-player', '0'); paint(); }
+        });
+        applyBg();
+        reload();
+        adminLinks();
+        new MutationObserver(function (c) {
+            if (c.every(function (x) { return dock.contains(x.target); })) return;
+            adminLinks();
+        }).observe(document.body, { childList: true, subtree: true });
+        window.addEventListener('hashchange', function () { if (location.hash === '#xpc-tampilan') openPage(); });
+        if (location.hash === '#xpc-tampilan') openPage();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

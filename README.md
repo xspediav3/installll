@@ -123,3 +123,10 @@ Tidak ada perubahan pada PHP controller, route, database, API, proses login, ses
 ## Pemeriksaan paket
 
 Paket diuji dengan `bash -n`, `node --check`, pemeriksaan CSS dasar, pencarian selector navigasi/upload, serta simulasi install/update/uninstall pada layout Blade tiruan Pterodactyl 1.x. Tema belum diuji langsung pada VPS produksi. Fork atau custom build mungkin mempunyai struktur DOM berbeda; lakukan backup VPS sebelum instalasi.
+
+## Perubahan 2.0.0
+
+- Tema terang diperbaiki (background dan blok kode terbaca).
+- Halaman **Tampilan & Musik** (menu admin, tombol ⚙ di halaman admin, atau tambahkan `#xpc-tampilan` di URL): foto background, logo, 7 gradasi per tema, upload MP3.
+- Pemutar musik: putar/pause, sebelumnya/berikutnya, geser posisi, mute, sembunyikan.
+- Semua pengaturan hanya tersimpan di browser yang mengaturnya.
