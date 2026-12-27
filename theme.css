@@ -3495,3 +3495,174 @@ body:not(.skin-blue).xpc-files-page #app [class*="fileRow"] [class*="details"] {
     padding-bottom: 2px !important;
     font-size: 13px !important;
 }
+
+
+/* ==========================================================================
+   XS-PEDIA COMIC THEME — STABILIZATION & UNIVERSAL COMIC BUTTONS PATCH
+   Fixes light/dark contrast issues on Server, Dashboard & Admin pages,
+   and applies consistent 3D comic-book styling to all buttons.
+   ========================================================================== */
+
+/* 1. Stabilize Page Backgrounds & Prevent Invisible Light-on-Light Text */
+body:not(.skin-blue) h1,
+body:not(.skin-blue) h2,
+body:not(.skin-blue) h3,
+body:not(.skin-blue) h4,
+body:not(.skin-blue) [class*="PageContentBlock"] h1,
+body:not(.skin-blue) [class*="PageContentBlock"] h2,
+body:not(.skin-blue) [class*="PageContentBlock"] h3 {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    font-weight: 900 !important;
+}
+
+body:not(.skin-blue) #app > div > div > p,
+body:not(.skin-blue) #app [class*="PageContentBlock"] > p,
+body:not(.skin-blue) #app [class*="PageContentBlock"] label,
+body:not(.skin-blue) #app [class*="SubNavigation"] + div h1,
+body:not(.skin-blue) #app [class*="SubNavigation"] + div h2,
+body:not(.skin-blue) #app .text-neutral-100,
+body:not(.skin-blue) #app .text-neutral-200,
+body:not(.skin-blue) #app .text-neutral-300,
+body:not(.skin-blue) #app .text-neutral-400,
+body:not(.skin-blue) #app .text-gray-100,
+body:not(.skin-blue) #app .text-gray-200,
+body:not(.skin-blue) #app .text-gray-300,
+body:not(.skin-blue) #app .text-gray-400 {
+    color: #1e293b !important;
+    -webkit-text-fill-color: #1e293b !important;
+}
+
+/* Keep light text strictly inside dark cards (e.g. server row / empty card) */
+body:not(.skin-blue) #app [class*="GreyRowBox"],
+body:not(.skin-blue) #app [class*="GreyRowBox"] *,
+body:not(.skin-blue) #app [class*="ServerRow"],
+body:not(.skin-blue) #app [class*="ServerRow"] *,
+body:not(.skin-blue) #app .bg-neutral-700,
+body:not(.skin-blue) #app .bg-neutral-700 *,
+body:not(.skin-blue) #app .bg-neutral-800,
+body:not(.skin-blue) #app .bg-neutral-800 *,
+body:not(.skin-blue) #app .bg-gray-700,
+body:not(.skin-blue) #app .bg-gray-700 *,
+body:not(.skin-blue) #app .bg-gray-800,
+body:not(.skin-blue) #app .bg-gray-800 * {
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+}
+
+/* Comic border & shadow on dark cards for visual stability */
+body:not(.skin-blue) #app [class*="GreyRowBox"],
+body:not(.skin-blue) #app [class*="ServerRow"],
+body:not(.skin-blue) #app .bg-neutral-700.rounded,
+body:not(.skin-blue) #app .bg-gray-700.rounded {
+    border: 2.5px solid #111827 !important;
+    border-radius: 14px !important;
+    box-shadow: 4px 4px 0 #111827 !important;
+}
+
+/* 2. Universal Comic-Book Button Style (All Buttons & Link-Buttons) */
+body:not(.skin-blue) button:not([role="switch"]):not([class*="Toggle"]),
+body:not(.skin-blue) a[role="button"],
+body:not(.skin-blue) a[class*="Button"],
+body:not(.skin-blue) input[type="submit"],
+body:not(.skin-blue) input[type="button"],
+body:not(.skin-blue) .btn {
+    border: 2.5px solid #111827 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3.5px 0 #111827 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease !important;
+    cursor: pointer !important;
+}
+
+body:not(.skin-blue) button:not([role="switch"]):not([class*="Toggle"]):hover,
+body:not(.skin-blue) a[role="button"]:hover,
+body:not(.skin-blue) a[class*="Button"]:hover,
+body:not(.skin-blue) input[type="submit"]:hover,
+body:not(.skin-blue) input[type="button"]:hover,
+body:not(.skin-blue) .btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4.5px 0 #111827 !important;
+    filter: brightness(1.04) !important;
+}
+
+body:not(.skin-blue) button:not([role="switch"]):not([class*="Toggle"]):active,
+body:not(.skin-blue) a[role="button"]:active,
+body:not(.skin-blue) a[class*="Button"]:active,
+body:not(.skin-blue) input[type="submit"]:active,
+body:not(.skin-blue) input[type="button"]:active,
+body:not(.skin-blue) .btn:active {
+    transform: translateY(2.5px) !important;
+    box-shadow: 0 1px 0 #111827 !important;
+}
+
+/* Fix invisible text on Primary / Blue Buttons (like inside "Belum ada server") */
+body:not(.skin-blue) button.bg-primary-500,
+body:not(.skin-blue) button.bg-primary-600,
+body:not(.skin-blue) button.bg-blue-500,
+body:not(.skin-blue) button.bg-blue-600,
+body:not(.skin-blue) button[class*="primary"],
+body:not(.skin-blue) a.bg-primary-500,
+body:not(.skin-blue) a.bg-primary-600,
+body:not(.skin-blue) a.bg-blue-500,
+body:not(.skin-blue) a.bg-blue-600,
+body:not(.skin-blue) a[class*="Button__Primary"],
+body:not(.skin-blue) .btn-primary {
+    background-color: #2864e8 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body:not(.skin-blue) button.bg-primary-500 *,
+body:not(.skin-blue) button.bg-primary-600 *,
+body:not(.skin-blue) button.bg-blue-500 *,
+body:not(.skin-blue) button.bg-blue-600 *,
+body:not(.skin-blue) a.bg-primary-500 *,
+body:not(.skin-blue) a.bg-blue-600 *,
+body:not(.skin-blue) a[class*="Button__Primary"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Comic Danger / Red Buttons */
+body:not(.skin-blue) button.bg-red-500,
+body:not(.skin-blue) button.bg-red-600,
+body:not(.skin-blue) button[class*="danger"],
+body:not(.skin-blue) .btn-danger {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Comic Success / Green Buttons */
+body:not(.skin-blue) button.bg-green-500,
+body:not(.skin-blue) button.bg-green-600,
+body:not(.skin-blue) .btn-success {
+    background-color: #10b981 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 3. Stabilize Admin Dropdown Menu & Navigation Bar */
+body:not(.skin-blue) [role="menu"],
+body:not(.skin-blue) [class*="DropdownMenu"] {
+    border: 2.5px solid #111827 !important;
+    border-radius: 14px !important;
+    box-shadow: 4px 4px 0 #111827 !important;
+}
+
+/* Comic style on toggle switch track */
+body:not(.skin-blue) button[role="switch"],
+body:not(.skin-blue) [class*="Toggle"] > input + label {
+    border: 2px solid #111827 !important;
+    box-shadow: 0 2px 0 #111827 !important;
+}
+
+/* Keep footer readable on light background */
+body:not(.skin-blue) footer,
+body:not(.skin-blue) footer p,
+body:not(.skin-blue) [class*="Footer"] {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+}

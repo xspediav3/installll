@@ -4,7 +4,7 @@ set -Eeuo pipefail
 THEME_NAME="XS-Pedia Comic"
 THEME_ID="xs-pedia-comic"
 THEME_VERSION="1.5.6"
-RAW_BASE="${RAW_BASE:-https://raw.githubusercontent.com/RyuuXiaoo/installll/refs/heads/main}"
+RAW_BASE="${RAW_BASE:-https://raw.githubusercontent.com/xspediav3/installll/refs/heads/main}"
 
 say()  { printf '\033[1;36m[XS-PEDIA]\033[0m %s\n' "$*"; }
 ok()   { printf '\033[1;32m[  OK  ]\033[0m %s\n' "$*"; }
