@@ -3,13 +3,58 @@ set -Eeuo pipefail
 
 THEME_NAME="XS-Pedia Comic"
 THEME_ID="xs-pedia-comic"
-THEME_VERSION="1.5.6"
+THEME_VERSION="1.8.0"
 RAW_BASE="${RAW_BASE:-https://raw.githubusercontent.com/xspediav3/installll/refs/heads/main}"
 
 say()  { printf '\033[1;36m[XS-PEDIA]\033[0m %s\n' "$*"; }
 ok()   { printf '\033[1;32m[  OK  ]\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m[WARN ]\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[1;31m[ERROR]\033[0m %s\n' "$*" >&2; exit 1; }
+
+# ---------- Tampilan loading & menu ----------
+loading() {
+    local label="$1" i bar spin='|/-\'
+    [[ -t 1 ]] || { say "$label..."; return 0; }
+    for ((i=0; i<=25; i++)); do
+        printf -v bar '%*s' "$i" ''
+        printf '\r\033[1;33m %s \033[1;36m%-22s \033[1;34m[%-25s]\033[1;37m %3d%%\033[0m' \
+            "${spin:i%4:1}" "$label" "${bar// /#}" $((i*4))
+        sleep 0.05
+    done
+    printf '\n'
+}
+
+banner() {
+    [[ -t 1 ]] && clear 2>/dev/null || true
+    printf '\033[1;33m'
+    cat <<'ART'
+  +------------------------------------+
+  |   XS-PEDIA  COMIC  THEME           |
+  |   Installer Pterodactyl            |
+  +------------------------------------+
+ART
+    printf '\033[0m'
+}
+
+# Pilihan bisa lewat argumen (bash install.sh 1) atau variabel ACTION.
+ACTION="${1:-${ACTION:-}}"
+banner
+loading "Memuat installer"
+if [[ -z "$ACTION" ]]; then
+    if { exec 3</dev/tty; } 2>/dev/null; then
+        printf '\n  \033[1;32m[1]\033[0m Install tema\n  \033[1;31m[2]\033[0m Uninstall tema\n\n'
+        while true; do
+            read -r -u 3 -p "  Pilih 1 atau 2: " ACTION || die "Tidak ada pilihan."
+            [[ "$ACTION" == "1" || "$ACTION" == "2" ]] && break
+            warn "Ketik 1 atau 2."
+        done
+        exec 3<&-
+    else
+        ACTION=1
+        say "Terminal tidak interaktif, otomatis memilih Install."
+    fi
+fi
+[[ "$ACTION" == "1" || "$ACTION" == "2" ]] || die "Pilihan tidak dikenal: $ACTION (pakai 1 atau 2)."
 
 command -v curl >/dev/null 2>&1 || die "curl belum terpasang."
 command -v php >/dev/null 2>&1 || die "PHP CLI tidak ditemukan."
@@ -19,11 +64,23 @@ if [[ -n "${PANEL_DIR:-}" ]]; then
     :
 elif [[ -f "$PWD/artisan" ]]; then
     PANEL_DIR="$PWD"
-else
+elif [[ -f /var/www/pterodactyl/artisan ]]; then
     PANEL_DIR="/var/www/pterodactyl"
+else
+    PANEL_DIR="/app"
 fi
 PANEL_DIR="$(cd "$PANEL_DIR" 2>/dev/null && pwd)" || die "Direktori panel tidak ditemukan. Jalankan dengan PANEL_DIR=/path/pterodactyl."
 [[ -f "$PANEL_DIR/artisan" ]] || die "File artisan tidak ditemukan di $PANEL_DIR. Pastikan PANEL_DIR mengarah ke root Pterodactyl."
+
+if [[ "$ACTION" == "2" ]]; then
+    tmp="$(mktemp)"
+    trap 'rm -f "$tmp"' EXIT
+    loading "Mengambil uninstaller"
+    curl --fail --silent --show-error --location --retry 3 "$RAW_BASE/uninstall.sh" -o "$tmp" || die "Gagal mengunduh uninstall.sh."
+    loading "Menghapus tema"
+    PANEL_DIR="$PANEL_DIR" bash "$tmp"
+    exit 0
+fi
 
 BACKUP_DIR="$PANEL_DIR/.xs-pedia-comic-backup"
 mkdir -p "$BACKUP_DIR"
@@ -52,11 +109,11 @@ install_v1() {
     local backup_v1="$BACKUP_DIR/v1"
 
     [[ -f "$wrapper" ]] || die "Layout client tidak ditemukan: resources/views/templates/wrapper.blade.php."
-    [[ -f "$admin" ]] || die "Layout admin tidak ditemukan: resources/views/layouts/admin.blade.php."
+    [[ -f "$admin" ]] || admin="$wrapper"
 
     mkdir -p "$backup_v1/templates" "$backup_v1/layouts" "$backup_v1/public/themes/$THEME_ID"
     [[ -f "$backup_v1/templates/wrapper.blade.php" ]] || cp -a "$wrapper" "$backup_v1/templates/wrapper.blade.php"
-    [[ -f "$backup_v1/layouts/admin.blade.php" ]] || cp -a "$admin" "$backup_v1/layouts/admin.blade.php"
+    [[ "$admin" == "$wrapper" ]] || [[ -f "$backup_v1/layouts/admin.blade.php" ]] || cp -a "$admin" "$backup_v1/layouts/admin.blade.php"
 
     if [[ ! -f "$backup_v1/css-state-saved" ]]; then
         if [[ -f "$theme_dir/theme.css" ]]; then
@@ -161,6 +218,7 @@ install_v2() {
 }
 
 say "Panel terdeteksi: $PANEL_DIR"
+loading "Menyiapkan tema"
 if (cd "$PANEL_DIR" && php artisan list --raw 2>/dev/null | grep -q 'p:theme:apply'); then
     install_v2
 else

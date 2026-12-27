@@ -1,7 +1,3 @@
-/*
- * XS-Pedia Comic Theme for Pterodactyl Panel 1.x
- * CSS-only skin. Does not modify authentication, API, React components or data.
- */
 :root {
     --xpc-ink: #111827;
     --xpc-navy: #142b40;
@@ -15,908 +11,10 @@
     --xpc-muted: #64748b;
     --xpc-shadow: 4px 4px 0 var(--xpc-ink);
 }
-
-/* CLIENT PANEL + AUTH PAGES ------------------------------------------------ */
-body:not(.skin-blue) {
-    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-    text-rendering: optimizeLegibility;
-}
-
-/* Light mode / login background */
-body:not(.skin-blue).bg-neutral-50,
-body:not(.skin-blue).bg-neutral-100 {
-    color: #172033 !important;
-    background-color: #e8f4ff !important;
-    background-image: radial-gradient(circle, rgba(67, 153, 220, .42) 1.45px, transparent 1.7px) !important;
-    background-size: 25px 25px !important;
-}
-
-/* Keep the authentication card readable and give it the comic-panel edge. */
-body:not(.skin-blue).bg-neutral-50 .bg-white,
-body:not(.skin-blue).bg-neutral-100 .bg-white,
-body:not(.skin-blue) .auth-card,
-body:not(.skin-blue) [data-testid="login-card"] {
-    color: #172033;
-    border: 3px solid var(--xpc-ink) !important;
-    border-radius: 22px !important;
-    box-shadow: 6px 6px 0 var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue) h1,
-body:not(.skin-blue) h2,
-body:not(.skin-blue) h3 {
-    font-weight: 900;
-    letter-spacing: -.025em;
-}
-
-body:not(.skin-blue) a {
-    color: var(--xpc-blue);
-    font-weight: 700;
-}
-
-body:not(.skin-blue) a:hover {
-    color: var(--xpc-blue-dark, #1746a2);
-}
-
-body:not(.skin-blue) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-body:not(.skin-blue) select,
-body:not(.skin-blue) textarea {
-    color: #172033 !important;
-    background: #fff !important;
-    border: 2px solid #172033 !important;
-    border-radius: 12px !important;
-    box-shadow: 2px 2px 0 rgba(17, 24, 39, .15);
-    min-height: 42px;
-}
-
-body:not(.skin-blue) input:focus,
-body:not(.skin-blue) select:focus,
-body:not(.skin-blue) textarea:focus {
-    border-color: var(--xpc-blue) !important;
-    outline: 3px solid rgba(40, 100, 232, .2) !important;
-    outline-offset: 1px;
-}
-
-body:not(.skin-blue) button,
-body:not(.skin-blue) .btn,
-body:not(.skin-blue) [role="button"] {
-    border-radius: 12px;
-    font-weight: 800;
-    transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
-}
-
-body:not(.skin-blue) button:not(:disabled),
-body:not(.skin-blue) .btn:not(.disabled),
-body:not(.skin-blue) [role="button"] {
-    box-shadow: 3px 3px 0 var(--xpc-ink);
-}
-
-body:not(.skin-blue) button:not(:disabled):hover,
-body:not(.skin-blue) .btn:not(.disabled):hover,
-body:not(.skin-blue) [role="button"]:hover {
-    transform: translate(-1px, -1px);
-    filter: brightness(1.035);
-    box-shadow: 4px 4px 0 var(--xpc-ink);
-}
-
-body:not(.skin-blue) button:active,
-body:not(.skin-blue) .btn:active,
-body:not(.skin-blue) [role="button"]:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--xpc-ink);
-}
-
-body:not(.skin-blue) button:focus-visible,
-body:not(.skin-blue) a:focus-visible,
-body:not(.skin-blue) [role="button"]:focus-visible {
-    outline: 3px solid var(--xpc-yellow) !important;
-    outline-offset: 3px;
-}
-
-/* Primary / accent buttons in the React client. */
-body:not(.skin-blue) button[type="submit"],
-body:not(.skin-blue) .bg-primary-500,
-body:not(.skin-blue) .bg-primary-600,
-body:not(.skin-blue) .bg-blue-500,
-body:not(.skin-blue) .bg-blue-600 {
-    color: #fff !important;
-    background: var(--xpc-blue) !important;
-    border: 2px solid var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue) .bg-yellow-400,
-body:not(.skin-blue) .bg-yellow-500 {
-    color: #172033 !important;
-    background: var(--xpc-yellow) !important;
-    border: 2px solid var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue) .bg-orange-500,
-body:not(.skin-blue) .bg-orange-600 {
-    color: #fff !important;
-    background: var(--xpc-orange) !important;
-    border: 2px solid var(--xpc-ink) !important;
-}
-
-/* Dark mode: navy comic-book paper with quiet halftone dots. */
-html.dark body:not(.skin-blue),
-body:not(.skin-blue).dark,
-body:not(.skin-blue).bg-neutral-900 {
-    color: #edf6ff !important;
-    background-color: var(--xpc-navy) !important;
-    background-image: radial-gradient(circle, rgba(105, 212, 235, .13) 1.35px, transparent 1.7px) !important;
-    background-size: 25px 25px !important;
-}
-
-html.dark body:not(.skin-blue) .bg-neutral-950,
-html.dark body:not(.skin-blue) .bg-neutral-900,
-html.dark body:not(.skin-blue) .bg-neutral-800,
-html.dark body:not(.skin-blue) .bg-gray-900,
-html.dark body:not(.skin-blue) .bg-gray-800 {
-    background-color: var(--xpc-navy-2) !important;
-    border-color: #0b1928 !important;
-}
-
-html.dark body:not(.skin-blue) .bg-neutral-700,
-html.dark body:not(.skin-blue) .bg-gray-700 {
-    background-color: #294b68 !important;
-}
-
-html.dark body:not(.skin-blue) .text-neutral-50,
-html.dark body:not(.skin-blue) .text-neutral-100,
-html.dark body:not(.skin-blue) .text-gray-50,
-html.dark body:not(.skin-blue) .text-gray-100 {
-    color: #f4f8ff !important;
-}
-
-html.dark body:not(.skin-blue) .text-neutral-300,
-html.dark body:not(.skin-blue) .text-neutral-400,
-html.dark body:not(.skin-blue) .text-gray-300,
-html.dark body:not(.skin-blue) .text-gray-400 {
-    color: #c1d5e7 !important;
-}
-
-html.dark body:not(.skin-blue) .border-neutral-700,
-html.dark body:not(.skin-blue) .border-neutral-800,
-html.dark body:not(.skin-blue) .border-gray-700,
-html.dark body:not(.skin-blue) .border-gray-800 {
-    border-color: #0c1a2a !important;
-}
-
-html.dark body:not(.skin-blue) .bg-neutral-800,
-html.dark body:not(.skin-blue) .bg-neutral-900,
-html.dark body:not(.skin-blue) .bg-gray-800,
-html.dark body:not(.skin-blue) .bg-gray-900 {
-    box-shadow: 3px 3px 0 rgba(4, 12, 22, .8);
-}
-
-html.dark body:not(.skin-blue) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-html.dark body:not(.skin-blue) select,
-html.dark body:not(.skin-blue) textarea {
-    color: #172033 !important;
-    background: #f8fbff !important;
-}
-
-/* Shared badges, tables, modal surfaces, dropdowns and pagination. */
-body:not(.skin-blue) table {
-    border-collapse: separate;
-    border-spacing: 0;
-}
-
-body:not(.skin-blue) th {
-    font-weight: 900;
-}
-
-body:not(.skin-blue) [role="dialog"],
-body:not(.skin-blue) .modal-content,
-body:not(.skin-blue) [data-radix-popper-content-wrapper] > div {
-    border: 2px solid var(--xpc-ink);
-    border-radius: 16px;
-    box-shadow: 5px 5px 0 rgba(0, 0, 0, .35);
-}
-
-body:not(.skin-blue) .xterm,
-body:not(.skin-blue) .xterm-screen {
-    border-radius: 8px;
-}
-
-/* ADMIN AREA (AdminLTE / Pterodactyl 1.15.x) ------------------------------ */
-body.skin-blue {
-    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-    color: #172033;
-    background-color: var(--xpc-navy) !important;
-    background-image: radial-gradient(circle, rgba(105, 212, 235, .12) 1.35px, transparent 1.7px) !important;
-    background-size: 25px 25px !important;
-}
-
-.skin-blue .main-header .logo,
-.skin-blue .main-header .navbar {
-    color: #fff !important;
-    background: var(--xpc-blue) !important;
-    border-bottom: 4px solid var(--xpc-ink);
-}
-
-.skin-blue .main-header .logo {
-    font-weight: 900;
-    letter-spacing: .02em;
-    text-transform: uppercase;
-    text-shadow: 2px 2px 0 var(--xpc-ink);
-}
-
-.skin-blue .main-header .logo:hover,
-.skin-blue .main-header .navbar .sidebar-toggle:hover {
-    background: #174fc7 !important;
-}
-
-.skin-blue .main-header .navbar .nav > li > a {
-    color: #fff !important;
-    font-weight: 800;
-}
-
-.skin-blue .main-sidebar,
-.skin-blue .left-side {
-    background: var(--xpc-yellow) !important;
-    border-right: 4px solid var(--xpc-ink);
-}
-
-.skin-blue .sidebar-menu > li.header {
-    color: var(--xpc-yellow) !important;
-    background: #172033 !important;
-    font-weight: 900;
-    letter-spacing: .09em;
-    border-top: 2px dashed rgba(255, 255, 255, .25);
-}
-
-.skin-blue .sidebar-menu > li > a {
-    margin: 10px 14px;
-    padding: 14px 14px;
-    color: #172033 !important;
-    background: #fff !important;
-    border: 3px solid var(--xpc-ink);
-    border-radius: 14px;
-    font-size: 14px;
-    font-weight: 900;
-    box-shadow: 3px 3px 0 var(--xpc-ink);
-    transition: transform .14s ease, background .14s ease;
-}
-
-.skin-blue .sidebar-menu > li > a:hover {
-    color: #172033 !important;
-    background: #fff2b8 !important;
-    transform: translate(-1px, -1px);
-}
-
-.skin-blue .sidebar-menu > li.active > a,
-.skin-blue .sidebar-menu > li.menu-open > a {
-    color: #fff !important;
-    background: var(--xpc-orange) !important;
-    border-color: var(--xpc-ink) !important;
-}
-
-.skin-blue .sidebar-menu > li > a > .fa,
-.skin-blue .sidebar-menu > li > a > .glyphicon,
-.skin-blue .sidebar-menu > li > a > .ion {
-    width: 22px;
-    font-size: 16px;
-}
-
-.skin-blue .content-wrapper,
-.skin-blue .right-side {
-    min-height: calc(100vh - 50px);
-    background-color: #eaf4ff !important;
-    background-image: radial-gradient(circle, rgba(57, 132, 194, .18) 1.25px, transparent 1.6px) !important;
-    background-size: 24px 24px !important;
-}
-
-.skin-blue .content-header {
-    padding: 20px 20px 8px;
-}
-
-.skin-blue .content-header > h1 {
-    color: #172033;
-    font-size: 25px;
-    font-weight: 900;
-}
-
-.skin-blue .content-header > h1 > small {
-    color: #52657a;
-    font-weight: 600;
-}
-
-.skin-blue .content {
-    padding: 15px 20px 24px;
-}
-
-.skin-blue .box,
-.skin-blue .small-box,
-.skin-blue .info-box,
-.skin-blue .nav-tabs-custom {
-    overflow: hidden;
-    background: #fff !important;
-    border: 3px solid var(--xpc-ink) !important;
-    border-top-width: 4px !important;
-    border-radius: 16px !important;
-    box-shadow: 4px 4px 0 var(--xpc-ink) !important;
-}
-
-.skin-blue .box-header {
-    color: #fff;
-    background: var(--xpc-blue);
-    border-bottom: 3px solid var(--xpc-ink);
-}
-
-.skin-blue .box-header .box-title {
-    font-weight: 900;
-}
-
-.skin-blue .box-body,
-.skin-blue .box-footer {
-    background: #fff;
-}
-
-.skin-blue .table > thead > tr > th {
-    color: #172033;
-    background: #e8f4ff;
-    border-bottom: 2px solid #172033;
-    font-weight: 900;
-}
-
-.skin-blue .table > tbody > tr > td {
-    border-top: 1px solid #d8e4ef;
-    vertical-align: middle;
-}
-
-.skin-blue .table-striped > tbody > tr:nth-of-type(odd) {
-    background: #f5faff;
-}
-
-.skin-blue .form-control,
-.skin-blue .select2-container--default .select2-selection--single,
-.skin-blue .select2-container--default .select2-selection--multiple {
-    min-height: 38px;
-    color: #172033;
-    background: #fff;
-    border: 2px solid #172033;
-    border-radius: 10px;
-    box-shadow: 2px 2px 0 rgba(17, 24, 39, .12);
-}
-
-.skin-blue .form-control:focus {
-    border-color: var(--xpc-blue);
-    box-shadow: 0 0 0 3px rgba(40, 100, 232, .16);
-}
-
-.skin-blue .btn {
-    border: 2px solid var(--xpc-ink) !important;
-    border-radius: 10px !important;
-    font-weight: 900;
-    box-shadow: 3px 3px 0 var(--xpc-ink);
-    transition: transform .14s ease, box-shadow .14s ease;
-}
-
-.skin-blue .btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--xpc-ink);
-}
-
-.skin-blue .btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--xpc-ink);
-}
-
-.skin-blue .btn-primary {
-    color: #fff !important;
-    background: var(--xpc-blue) !important;
-}
-
-.skin-blue .btn-warning {
-    color: #172033 !important;
-    background: var(--xpc-yellow) !important;
-}
-
-.skin-blue .btn-success {
-    color: #fff !important;
-    background: #159b68 !important;
-}
-
-.skin-blue .btn-danger {
-    color: #fff !important;
-    background: #e34a55 !important;
-}
-
-.skin-blue .alert {
-    border: 2px solid var(--xpc-ink);
-    border-radius: 12px;
-    box-shadow: 2px 2px 0 rgba(17, 24, 39, .18);
-}
-
-.skin-blue .main-footer {
-    color: #d8e8f7;
-    background: #172d43;
-    border-top: 3px solid var(--xpc-ink);
-}
-
-.skin-blue .main-footer a {
-    color: var(--xpc-cyan);
-    font-weight: 800;
-}
-
-.skin-blue .modal-content,
-.skin-blue .dropdown-menu {
-    border: 3px solid var(--xpc-ink);
-    border-radius: 14px;
-    box-shadow: 5px 5px 0 rgba(17, 24, 39, .35);
-}
-
-.skin-blue .pagination > li > a,
-.skin-blue .pagination > li > span {
-    color: #172033;
-    border: 1px solid #172033;
-    font-weight: 800;
-}
-
-.skin-blue .pagination > .active > a,
-.skin-blue .pagination > .active > span {
-    color: #fff;
-    background: var(--xpc-blue);
-    border-color: var(--xpc-ink);
-}
-
-/* Responsive adjustments: keep the original Pterodactyl navigation behavior. */
-@media (max-width: 767px) {
-    .skin-blue .content-header {
-        padding: 15px 14px 6px;
-    }
-
-    .skin-blue .content {
-        padding: 12px 12px 20px;
-    }
-
-    .skin-blue .sidebar-menu > li > a {
-        margin: 6px 8px;
-        padding: 12px 10px;
-    }
-
-    body:not(.skin-blue) [role="dialog"] {
-        max-width: calc(100vw - 24px);
-    }
-}
-
-
-
-/* -------------------------------------------------------------------------
-   XS-PEDIA COMIC REFINEMENT 1.1
-   Cleaner AdminLTE spacing + comic server cards for the client panel.
-   The rules below intentionally override only layout and presentation.
-   ------------------------------------------------------------------------- */
-
-/* Admin: predictable sizing and calmer spacing. */
-.skin-blue .main-header,
-.skin-blue .main-sidebar,
-.skin-blue .content-wrapper,
-.skin-blue .right-side,
-.skin-blue .main-footer {
-    box-sizing: border-box;
-}
-
-.skin-blue .main-sidebar {
-    width: 250px !important;
-    overflow-x: hidden;
-    overflow-y: auto;
-    border-right-width: 4px;
-}
-
-.skin-blue .main-header .logo {
-    width: 250px !important;
-    min-height: 60px;
-    line-height: 60px;
-}
-
-.skin-blue .main-header .navbar {
-    min-height: 60px;
-    margin-left: 250px !important;
-}
-
-.skin-blue .content-wrapper,
-.skin-blue .right-side,
-.skin-blue .main-footer {
-    margin-left: 250px !important;
-    min-width: 0;
-}
-
-.skin-blue .sidebar {
-    padding: 14px 0 26px;
-}
-
-.skin-blue .sidebar-menu {
-    margin: 0;
-    padding: 0 12px 12px;
-}
-
-.skin-blue .sidebar-menu > li {
-    margin: 0 0 12px;
-}
-
-.skin-blue .sidebar-menu > li.header {
-    margin: 18px -12px 12px;
-    padding: 13px 16px;
-    line-height: 1.35;
-    white-space: normal;
-}
-
-.skin-blue .sidebar-menu > li:first-child {
-    margin-top: 0;
-}
-
-.skin-blue .sidebar-menu > li > a {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 56px;
-    margin: 0;
-    padding: 15px 14px;
-    line-height: 1.35;
-    white-space: normal;
-    overflow-wrap: anywhere;
-}
-
-.skin-blue .sidebar-menu > li > a > .fa,
-.skin-blue .sidebar-menu > li > a > .glyphicon,
-.skin-blue .sidebar-menu > li > a > .ion {
-    width: 24px;
-    margin-right: 8px;
-    text-align: center;
-}
-
-.skin-blue .sidebar-menu .treeview-menu {
-    padding: 9px 0 0 12px;
-    background: transparent;
-}
-
-.skin-blue .sidebar-menu .treeview-menu > li {
-    margin: 0 0 8px;
-}
-
-.skin-blue .sidebar-menu .treeview-menu > li > a {
-    padding: 11px 12px;
-    color: #172033 !important;
-    background: rgba(255, 255, 255, .82) !important;
-    border: 2px solid var(--xpc-ink);
-    border-radius: 10px;
-    font-weight: 800;
-    white-space: normal;
-}
-
-.skin-blue .content-wrapper,
-.skin-blue .right-side {
-    overflow-x: hidden;
-}
-
-.skin-blue .content-header {
-    padding: 22px 24px 9px;
-}
-
-.skin-blue .content-header > h1 {
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-}
-
-.skin-blue .content-header > h1 > small {
-    display: block;
-    margin-top: 7px;
-    line-height: 1.4;
-}
-
-.skin-blue .content {
-    padding: 16px 24px 30px;
-}
-
-.skin-blue .content .row {
-    margin-right: -9px;
-    margin-left: -9px;
-}
-
-.skin-blue .content .row > [class*="col-"] {
-    box-sizing: border-box;
-    padding-right: 9px;
-    padding-left: 9px;
-    margin-bottom: 16px;
-    min-width: 0;
-}
-
-.skin-blue .content .btn {
-    max-width: 100%;
-    min-height: 48px;
-    padding: 11px 14px;
-    line-height: 1.25;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-align: center;
-}
-
-.skin-blue .box,
-.skin-blue .small-box,
-.skin-blue .info-box,
-.skin-blue .nav-tabs-custom {
-    margin-bottom: 20px;
-}
-
-.skin-blue .box-header {
-    padding: 14px 18px;
-}
-
-.skin-blue .box-body {
-    padding: 16px 18px;
-}
-
-.skin-blue .table-responsive {
-    border: 0;
-    margin-bottom: 0;
-}
-
-/* Client: server cards in the list. Compact comic tiles; the live status dot stays intact. */
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
-    gap: 10px;
-    box-sizing: border-box;
-    min-width: 0;
-    min-height: 68px;
-    margin: 10px 14px 14px;
-    padding: 9px 14px;
-    overflow: hidden;
-    color: #172033 !important;
-    text-decoration: none !important;
-    background-color: #ffffff !important;
-    background-image: radial-gradient(circle, rgba(40, 100, 232, .14) 1.2px, transparent 1.6px) !important;
-    background-size: 12px 12px !important;
-    border: 2px solid var(--xpc-ink) !important;
-    border-left: 7px solid var(--xpc-blue) !important;
-    border-radius: 16px !important;
-    box-shadow: 4px 4px 0 var(--xpc-ink) !important;
-    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
-}
-
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar):hover {
-    color: #172033 !important;
-    filter: brightness(1.025);
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar):active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar):focus-visible {
-    outline: 4px solid var(--xpc-yellow) !important;
-    outline-offset: 4px;
-}
-
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .icon {
-    box-sizing: border-box;
-    width: 40px;
-    min-width: 40px;
-    height: 40px;
-    padding: 9px !important;
-    color: #172033 !important;
-    background: var(--xpc-yellow) !important;
-    border: 2px solid var(--xpc-ink) !important;
-    border-radius: 12px !important;
-    box-shadow: 2px 2px 0 var(--xpc-ink);
-}
-
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) p,
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) h3 {
-    margin: 0 !important;
-    overflow: hidden;
-    color: #172033 !important;
-    font-size: 15px;
-    font-weight: 900 !important;
-    line-height: 1.2;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* Keep Pterodactyl's live red/green/yellow server status indicator intact. */
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .status-bar {
-    z-index: 25;
-    width: 11px !important;
-    margin: 6px !important;
-    border: 2px solid var(--xpc-ink);
-    border-radius: 9px !important;
-    opacity: .92 !important;
-}
-
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .text-neutral-50,
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .text-neutral-100,
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .text-gray-50,
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .text-gray-100 {
-    color: #172033 !important;
-}
-
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .text-neutral-300,
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .text-neutral-400,
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .text-gray-300,
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .text-gray-400 {
-    color: #52657a !important;
-}
-
-body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) svg {
-    color: #172033;
-}
-
-@media (min-width: 768px) {
-    .skin-blue .main-sidebar {
-        width: 250px !important;
-    }
-
-    .skin-blue .content-wrapper,
-    .skin-blue .right-side,
-    .skin-blue .main-footer {
-        margin-left: 250px !important;
-    }
-}
-
-@media (max-width: 767px) {
-    .skin-blue .main-header .logo {
-        float: none;
-        display: block;
-        width: 100% !important;
-        min-height: 56px;
-        line-height: 56px;
-    }
-
-    .skin-blue .main-header .navbar {
-        float: none;
-        width: 100%;
-        min-height: 54px;
-        margin: 0 !important;
-    }
-
-    .skin-blue .main-sidebar {
-        width: min(280px, calc(100vw - 56px)) !important;
-        transform: translate(-280px, 0);
-        -webkit-transform: translate(-280px, 0);
-    }
-
-    .skin-blue.sidebar-open .main-sidebar,
-    body.skin-blue.sidebar-open .main-sidebar {
-        transform: translate(0, 0);
-        -webkit-transform: translate(0, 0);
-    }
-
-    .skin-blue .content-wrapper,
-    .skin-blue .right-side,
-    .skin-blue .main-footer {
-        width: 100%;
-        margin-left: 0 !important;
-    }
-
-    .skin-blue.sidebar-open .content-wrapper,
-    .skin-blue.sidebar-open .right-side,
-    .skin-blue.sidebar-open .main-footer,
-    body.skin-blue.sidebar-open .content-wrapper,
-    body.skin-blue.sidebar-open .right-side,
-    body.skin-blue.sidebar-open .main-footer {
-        transform: translate(280px, 0);
-        -webkit-transform: translate(280px, 0);
-    }
-
-    .skin-blue .content-header {
-        padding: 18px 16px 8px;
-    }
-
-    .skin-blue .content-header > h1 {
-        font-size: 23px;
-    }
-
-    .skin-blue .content {
-        padding: 13px 14px 24px;
-    }
-
-    .skin-blue .sidebar-menu {
-        padding-right: 12px;
-        padding-left: 12px;
-    }
-
-    .skin-blue .sidebar-menu > li {
-        margin-bottom: 11px;
-    }
-
-    .skin-blue .sidebar-menu > li > a {
-        min-height: 54px;
-        padding: 13px 12px;
-        font-size: 14px;
-    }
-
-    .skin-blue .content .row {
-        margin-right: -7px;
-        margin-left: -7px;
-    }
-
-    .skin-blue .content .row > [class*="col-"] {
-        padding-right: 7px;
-        padding-left: 7px;
-        margin-bottom: 14px;
-    }
-
-    .skin-blue .content .btn {
-        min-height: 48px;
-        padding: 10px 9px;
-        font-size: 14px;
-    }
-
-    body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) {
-        gap: 8px;
-        min-height: 58px;
-        margin: 9px 10px 11px;
-        padding: 8px 11px;
-        border-left-width: 6px !important;
-        border-radius: 14px !important;
-        box-shadow: 3px 3px 0 var(--xpc-ink) !important;
-    }
-
-    body:not(.skin-blue) a[href*="/server/"]:has(.status-bar):hover {
-        transform: none;
-        box-shadow: 3px 3px 0 var(--xpc-ink) !important;
-    }
-
-    body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) .icon {
-        width: 34px;
-        min-width: 34px;
-        height: 34px;
-        padding: 7px !important;
-        border-radius: 10px !important;
-    }
-
-    body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) p,
-    body:not(.skin-blue) a[href*="/server/"]:has(.status-bar) h3 {
-        font-size: 13px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-}
-
-
-/* -------------------------------------------------------------------------
-   XS-PEDIA COMIC THEME 1.2.0
-   Compact server navigation, comic server controls and browser theme settings.
-   ------------------------------------------------------------------------- */
 :root {
     --xpc-accent-gradient: linear-gradient(115deg, #2864e8 0%, #69d4eb 100%);
     --xpc-accent-gradient-strong: linear-gradient(115deg, #1746a2 0%, #2864e8 100%);
 }
-
-/* Keep selected accent colors consistent across legacy AdminLTE and client UI. */
-.skin-blue .main-header .logo,
-.skin-blue .main-header .navbar,
-.skin-blue .sidebar-menu > li.active > a,
-.skin-blue .sidebar-menu > li.menu-open > a,
-.skin-blue .content-header .label-primary,
-.skin-blue .pagination > .active > a,
-.skin-blue .pagination > .active > span,
-body:not(.skin-blue) .bg-primary-500,
-body:not(.skin-blue) .bg-primary-600 {
-    background: var(--xpc-accent-gradient) !important;
-}
-
-.skin-blue .sidebar-menu > li.active > a,
-.skin-blue .sidebar-menu > li.menu-open > a {
-    border-left-color: var(--xpc-ink) !important;
-}
-
-/* Optional user-picked wallpaper. It remains behind cards and console surfaces. */
 body:not(.skin-blue).xpc-wallpaper-active.xpc-server-page {
     background-color: #263747 !important;
     background-image:
@@ -927,267 +25,16 @@ body:not(.skin-blue).xpc-wallpaper-active.xpc-server-page {
     background-size: cover !important;
     background-attachment: fixed !important;
 }
-
 body:not(.skin-blue).xpc-wallpaper-active.xpc-server-page #app,
 body:not(.skin-blue).xpc-wallpaper-active.xpc-server-page #app > div,
 body:not(.skin-blue).xpc-wallpaper-active.xpc-server-page #app > div > div:first-child {
     background-color: transparent !important;
 }
-
-/* Pterodactyl's own tab strip stays in the DOM (React routing needs it) but is only reserved
-   as space here; the comic menu button is drawn in that space. */
-body:not(.skin-blue) .xpc-server-nav-hidden {
-    box-sizing: border-box !important;
-    height: 54px !important;
-    min-height: 54px !important;
-    max-height: 54px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    overflow: hidden !important;
-    visibility: hidden !important;
-}
-
-/* Server menu: comic hamburger button in the top-left. It opens a sidebar drawer
-   (same look as the admin sidebar) that lists Console -> Activity. */
-.xpc-server-menu-root {
-    position: absolute;
-    z-index: 99990;
-    width: 236px;
-    max-width: calc(100vw - 20px);
-    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-}
-
-.xpc-server-menu-trigger {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    width: 100% !important;
-    min-height: 42px !important;
-    padding: 6px 12px !important;
-    color: #fff !important;
-    text-align: left;
-    background: var(--xpc-accent-gradient) !important;
-    border: 2px solid var(--xpc-ink) !important;
-    border-radius: 12px !important;
-    box-shadow: 3px 3px 0 var(--xpc-ink) !important;
-    cursor: pointer;
-}
-
-.xpc-server-menu-bars {
-    display: grid;
-    flex: 0 0 22px;
-    gap: 4px;
-}
-
-.xpc-server-menu-bars i {
-    display: block;
-    height: 3px;
-    background: #fff;
-    border-radius: 2px;
-    box-shadow: 1px 1px 0 var(--xpc-ink);
-}
-
-.xpc-server-menu-current {
-    min-width: 0;
-    overflow: hidden;
-    font-size: 14px;
-    font-weight: 900;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-shadow: 1px 1px 0 var(--xpc-ink);
-}
-
-.xpc-server-drawer {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 99995;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-    width: min(280px, 84vw);
-    background-color: var(--xpc-navy);
-    background-image: radial-gradient(circle, rgba(105, 212, 235, .14) 1.2px, transparent 1.6px);
-    background-size: 14px 14px;
-    border-right: 4px solid var(--xpc-ink);
-    box-shadow: 8px 0 0 rgba(17, 24, 39, .35);
-    transform: translateX(-105%);
-    visibility: hidden;
-    transition: transform .22s ease, visibility .22s ease;
-    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-}
-
-.xpc-server-drawer.is-open {
-    transform: translateX(0);
-    visibility: visible;
-}
-
-.xpc-server-drawer-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    box-sizing: border-box;
-    min-height: 58px;
-    padding: 10px 12px 10px 18px;
-    color: var(--xpc-yellow);
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    background: var(--xpc-accent-gradient);
-    border-bottom: 4px solid var(--xpc-ink);
-    text-shadow: 2px 2px 0 var(--xpc-ink);
-}
-
-.xpc-server-drawer-close {
-    display: grid !important;
-    place-items: center;
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-    padding: 0 !important;
-    color: #172033 !important;
-    background: #ffffff !important;
-    border: 2px solid var(--xpc-ink) !important;
-    border-radius: 10px !important;
-    box-shadow: 2px 2px 0 var(--xpc-ink) !important;
-    font-size: 22px;
-    line-height: 1;
-}
-
-.xpc-server-drawer-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 18px 16px 28px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-.xpc-server-drawer-item {
-    display: flex !important;
-    align-items: center;
-    min-height: 48px;
-    padding: 10px 16px !important;
-    color: #172033 !important;
-    background: #ffffff !important;
-    border: 3px solid var(--xpc-ink) !important;
-    border-radius: 14px !important;
-    box-shadow: 3px 3px 0 var(--xpc-ink) !important;
-    font-size: 15px !important;
-    font-weight: 900 !important;
-    text-decoration: none !important;
-}
-
-.xpc-server-drawer-item.is-active {
-    color: #ffffff !important;
-    background: var(--xpc-accent-gradient) !important;
-}
-
-.xpc-server-drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 99994;
-    background: rgba(10, 20, 35, .5);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .2s ease;
-}
-
-.xpc-server-drawer-backdrop.is-open {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-/* The metrics become small comic cards without changing their live data. */
-body:not(.skin-blue) .xpc-metric-card {
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-    padding: 12px 14px !important;
-    color: #172033 !important;
-    background: rgba(255, 255, 255, .96) !important;
-    border: 2px solid var(--xpc-ink) !important;
-    border-left: 7px solid var(--xpc-blue) !important;
-    border-radius: 12px !important;
-    box-shadow: 3px 3px 0 var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue) .xpc-metric-card .text-neutral-50,
-body:not(.skin-blue) .xpc-metric-card .text-neutral-100,
-body:not(.skin-blue) .xpc-metric-card .text-gray-50,
-body:not(.skin-blue) .xpc-metric-card .text-gray-100 {
-    color: #172033 !important;
-}
-
-body:not(.skin-blue) .xpc-metric-card .text-neutral-300,
-body:not(.skin-blue) .xpc-metric-card .text-neutral-400,
-body:not(.skin-blue) .xpc-metric-card .text-gray-300,
-body:not(.skin-blue) .xpc-metric-card .text-gray-400 {
-    color: #52657a !important;
-}
-
-body:not(.skin-blue) .xpc-chart-card {
-    box-sizing: border-box !important;
-    margin: 14px 0 18px !important;
-    padding: 14px !important;
-    color: #172033 !important;
-    background: rgba(255, 255, 255, .96) !important;
-    border: 2px solid var(--xpc-ink) !important;
-    border-radius: 15px !important;
-    box-shadow: 4px 4px 0 var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue) .xpc-chart-card h1,
-body:not(.skin-blue) .xpc-chart-card h2,
-body:not(.skin-blue) .xpc-chart-card h3,
-body:not(.skin-blue) .xpc-chart-card h4 {
-    color: #172033 !important;
-    font-weight: 900 !important;
-}
-
-/* A framed terminal with comic edging; keep the terminal itself dark and legible. */
-body:not(.skin-blue) .xpc-console-frame {
-    box-sizing: border-box !important;
-    margin: 12px 14px 16px !important;
-    overflow: hidden !important;
-    border: 3px solid #090f18 !important;
-    border-radius: 12px !important;
-    box-shadow: 4px 4px 0 #090f18 !important;
-}
-
-body:not(.skin-blue) .xpc-console-frame .xterm,
-body:not(.skin-blue) .xpc-console-frame .xterm-screen,
-body:not(.skin-blue) .xpc-console-frame .terminal {
-    background: #111820 !important;
-}
-
-body:not(.skin-blue).xpc-server-page input:not([type="checkbox"]):not([type="radio"]),
-body:not(.skin-blue).xpc-server-page textarea {
-    border: 2px solid var(--xpc-ink) !important;
-    border-radius: 10px !important;
-    box-shadow: 2px 2px 0 var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue).xpc-server-page button,
-body:not(.skin-blue).xpc-server-page [role="button"] {
-    transition: transform .16s ease, filter .16s ease, box-shadow .16s ease !important;
-}
-
-body:not(.skin-blue).xpc-server-page button:focus-visible,
-body:not(.skin-blue).xpc-server-page a:focus-visible {
-    outline: 3px solid var(--xpc-yellow) !important;
-    outline-offset: 3px !important;
-}
-
-/* Admin sidebar item that opens the local appearance customizer. */
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item {
     margin: 14px 0 10px !important;
     padding-top: 12px !important;
     border-top: 2px dashed rgba(17, 24, 39, .55) !important;
 }
-
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item > a {
     position: relative;
     min-height: 58px !important;
@@ -1198,19 +45,16 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     border-radius: 12px !important;
     box-shadow: 3px 3px 0 var(--xpc-ink) !important;
 }
-
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item > a:hover {
     color: #172033 !important;
     background: var(--xpc-yellow) !important;
     transform: translate(-1px, -1px);
 }
-
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item > a > i {
     width: 25px;
     margin-right: 8px;
     color: var(--xpc-blue) !important;
 }
-
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item > a > small {
     display: block;
     padding-left: 34px;
@@ -1219,8 +63,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-weight: 900;
     letter-spacing: .1em;
 }
-
-/* Admin-only settings drawer/modal. */
 .xpc-theme-overlay {
     position: fixed;
     inset: 0;
@@ -1232,11 +74,9 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     background: rgba(8, 15, 27, .72);
     backdrop-filter: blur(5px);
 }
-
 .xpc-theme-overlay.xpc-open {
     display: flex;
 }
-
 .xpc-theme-dialog {
     box-sizing: border-box;
     width: min(560px, 100%);
@@ -1248,7 +88,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     border-radius: 19px;
     box-shadow: 7px 7px 0 #080f1b;
 }
-
 .xpc-theme-dialog-head,
 .xpc-theme-dialog-foot {
     display: flex;
@@ -1259,7 +98,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     background: var(--xpc-accent-gradient);
     border-bottom: 3px solid var(--xpc-ink);
 }
-
 .xpc-theme-kicker {
     display: block;
     color: rgba(255,255,255,.86);
@@ -1267,7 +105,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-weight: 900;
     letter-spacing: .16em;
 }
-
 .xpc-theme-dialog-head h2 {
     margin: 3px 0 0;
     color: #fff;
@@ -1275,7 +112,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-weight: 950;
     letter-spacing: -.03em;
 }
-
 .xpc-theme-close {
     width: 36px;
     height: 36px;
@@ -1288,11 +124,9 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-size: 24px;
     line-height: 1;
 }
-
 .xpc-theme-dialog-body {
     padding: 16px 18px 12px;
 }
-
 .xpc-theme-section {
     margin: 0 0 16px;
     padding: 14px;
@@ -1301,27 +135,23 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     border-radius: 13px;
     box-shadow: 3px 3px 0 var(--xpc-ink);
 }
-
 .xpc-theme-section h3 {
     margin: 0 0 4px;
     color: #172033;
     font-size: 15px;
     font-weight: 950;
 }
-
 .xpc-theme-section p {
     margin: 0 0 12px;
     color: #64748b;
     font-size: 12px;
     line-height: 1.45;
 }
-
 .xpc-theme-swatches {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 7px;
 }
-
 .xpc-swatch {
     display: flex;
     flex-direction: column;
@@ -1335,7 +165,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     border-radius: 9px;
     box-shadow: none !important;
 }
-
 .xpc-swatch span {
     display: block;
     width: 27px;
@@ -1345,17 +174,14 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     border-radius: 9px;
     box-shadow: 2px 2px 0 var(--xpc-ink);
 }
-
 .xpc-swatch small {
     font-size: 9px;
     font-weight: 800;
 }
-
 .xpc-swatch.is-selected {
     background: var(--xpc-accent-soft, #dbeafe);
     border-color: var(--xpc-ink);
 }
-
 .xpc-swatch[data-xpc-color="blue"] span { --xpc-swatch-color: #2864e8; }
 .xpc-swatch[data-xpc-color="purple"] span { --xpc-swatch-color: #7c3aed; }
 .xpc-swatch[data-xpc-color="red"] span { --xpc-swatch-color: #e43b4f; }
@@ -1363,7 +189,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
 .xpc-swatch[data-xpc-color="orange"] span { --xpc-swatch-color: #f07818; }
 .xpc-swatch[data-xpc-color="pink"] span { --xpc-swatch-color: #db2777; }
 .xpc-swatch[data-xpc-color="cyan"] span { --xpc-swatch-color: #0891b2; }
-
 .xpc-theme-check {
     display: flex;
     align-items: center;
@@ -1373,53 +198,11 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-size: 12px;
     font-weight: 800;
 }
-
 .xpc-theme-check input {
     width: 17px;
     height: 17px;
     accent-color: var(--xpc-blue);
 }
-
-.xpc-file-picker {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 12px;
-    color: #172033;
-    background: #f8fafc;
-    border: 2px dashed #64748b;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-.xpc-file-picker input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-}
-
-.xpc-file-icon {
-    display: grid;
-    place-items: center;
-    width: 39px;
-    height: 39px;
-    color: #fff;
-    background: var(--xpc-accent-gradient);
-    border: 2px solid var(--xpc-ink);
-    border-radius: 10px;
-    box-shadow: 2px 2px 0 var(--xpc-ink);
-    font-size: 23px;
-}
-
-.xpc-file-picker strong,
-.xpc-file-picker small {
-    display: block;
-}
-
-.xpc-file-picker strong { font-size: 12px; }
-.xpc-file-picker small { margin-top: 2px; color: #64748b; font-size: 10px; }
-
 .xpc-theme-preview {
     display: grid;
     place-items: center;
@@ -1435,7 +218,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-size: 11px;
     font-weight: 800;
 }
-
 .xpc-theme-preview .xpc-preview-label {
     max-width: 90%;
     padding: 5px 9px;
@@ -1446,7 +228,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
 .xpc-theme-clear {
     margin-top: 8px;
     padding: 7px 10px;
@@ -1458,7 +239,6 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-weight: 800;
     box-shadow: none !important;
 }
-
 .xpc-theme-note {
     margin: 4px 2px 8px;
     padding: 9px 11px;
@@ -1469,21 +249,18 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-size: 10px;
     line-height: 1.5;
 }
-
 .xpc-theme-feedback {
     min-height: 18px;
     color: #0d7047;
     font-size: 11px;
     font-weight: 800;
 }
-
 .xpc-theme-dialog-foot {
     justify-content: flex-end;
     background: #eef5ff;
     border-top: 2px solid var(--xpc-ink);
     border-bottom: 0;
 }
-
 .xpc-theme-cancel,
 .xpc-theme-save {
     min-height: 39px;
@@ -1494,109 +271,28 @@ body:not(.skin-blue).xpc-server-page a:focus-visible {
     font-weight: 900;
     box-shadow: 3px 3px 0 var(--xpc-ink);
 }
-
 .xpc-theme-cancel { color: #172033; background: #fff; }
 .xpc-theme-save { color: #fff; background: var(--xpc-accent-gradient); }
-
 @media (max-width: 767px) {
-    body:not(.skin-blue) .xpc-metric-card {
-        padding: 10px 11px !important;
-    }
-
-    .xpc-theme-overlay {
+.xpc-theme-overlay {
         align-items: flex-end;
         padding: 8px;
     }
-
-    .xpc-theme-dialog {
+.xpc-theme-dialog {
         width: 100%;
         max-height: 92vh;
         border-radius: 17px 17px 12px 12px;
     }
-
-    .xpc-theme-dialog-head,
-    .xpc-theme-dialog-body,
-    .xpc-theme-dialog-foot {
+.xpc-theme-dialog-head,
+.xpc-theme-dialog-body,
+.xpc-theme-dialog-foot {
         padding-left: 13px;
         padding-right: 13px;
     }
-
-    .xpc-theme-swatches { gap: 3px; }
-    .xpc-swatch span { width: 23px; height: 23px; }
-    .xpc-swatch small { font-size: 8px; }
+.xpc-theme-swatches { gap: 3px; }
+.xpc-swatch span { width: 23px; height: 23px; }
+.xpc-swatch small { font-size: 8px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    body:not(.skin-blue) .xpc-server-nav,
-    body:not(.skin-blue) .xpc-server-nav * {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-    }
-}
-
-
-/* Admin sidebar: plain native scrolling. No smooth-scroll and no extra transforms
-   (the sidebar's own open/close slide uses transform). A slim dark scrollbar keeps it quiet. */
-.skin-blue .main-sidebar,
-.skin-blue .sidebar {
-    scroll-behavior: auto !important;
-}
-
-.skin-blue .main-sidebar::-webkit-scrollbar,
-.skin-blue .sidebar::-webkit-scrollbar {
-    width: 5px;
-}
-
-.skin-blue .main-sidebar::-webkit-scrollbar-track,
-.skin-blue .sidebar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.skin-blue .main-sidebar::-webkit-scrollbar-thumb,
-.skin-blue .sidebar::-webkit-scrollbar-thumb {
-    background: rgba(17, 24, 39, .55);
-    border-radius: 5px;
-}
-
-@media (hover: none) {
-    .skin-blue .sidebar-menu > li > a:hover {
-        transform: none;
-    }
-}
-
-/* -------------------------------------------------------------------------
-   XS-Pedia Comic v1.4.2: server menu drawer, visible native uploads,
-   synchronized local appearance on login/list/server pages, and logo upload.
-   ------------------------------------------------------------------------- */
-
-/* Do not let theme nav styling affect FileManager or hide Pterodactyl's native
-   UploadButton. Make the original React button easy to find and tap. */
-body:not(.skin-blue).xpc-files-page #app .xpc-native-upload-control {
-    display: inline-flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 92px !important;
-    min-height: 38px !important;
-    padding: 8px 14px !important;
-    color: #fff !important;
-    background: var(--xpc-accent-gradient) !important;
-    border: 2px solid var(--xpc-ink) !important;
-    border-radius: 9px !important;
-    box-shadow: 3px 3px 0 var(--xpc-ink) !important;
-    font-size: 13px !important;
-    font-weight: 900 !important;
-    white-space: nowrap !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app .xpc-native-upload-control:hover {
-    filter: brightness(1.06);
-    transform: translate(-1px, -1px);
-}
-
-/* Wallpaper is shared by the login, server list, and every server subpage.
-   App roots are transparent so the selected image can be seen behind cards. */
 body:not(.skin-blue).xpc-wallpaper-active {
     min-height: 100vh;
     background-color: #20364a !important;
@@ -1608,22 +304,17 @@ body:not(.skin-blue).xpc-wallpaper-active {
     background-size: cover !important;
     background-attachment: fixed !important;
 }
-
 body:not(.skin-blue).xpc-wallpaper-active #app,
 body:not(.skin-blue).xpc-wallpaper-active #app > .xpc-wallpaper-app-root,
 body:not(.skin-blue).xpc-wallpaper-active #app > div.xpc-wallpaper-app-root {
     background-color: transparent !important;
     background-image: none !important;
 }
-
 body:not(.skin-blue).xpc-wallpaper-active .xpc-wallpaper-app-root > .bg-neutral-900,
 body:not(.skin-blue).xpc-wallpaper-active .xpc-wallpaper-app-root > .bg-neutral-950,
 body:not(.skin-blue).xpc-wallpaper-active .xpc-wallpaper-app-root > .bg-gray-900 {
     background-color: transparent !important;
 }
-
-/* Custom logo: a comic sticker placed in normal flow at the top of the login card, so it can
-   never drift outside the card. Pterodactyl's mascot is hidden while this is active. */
 .xpc-login-brand {
     box-sizing: border-box;
     display: flex;
@@ -1642,7 +333,6 @@ body:not(.skin-blue).xpc-wallpaper-active .xpc-wallpaper-app-root > .bg-gray-900
     box-shadow: 5px 5px 0 var(--xpc-ink);
     transform: rotate(-1.5deg);
 }
-
 .xpc-login-brand img {
     display: block;
     width: auto;
@@ -1652,7 +342,6 @@ body:not(.skin-blue).xpc-wallpaper-active .xpc-wallpaper-app-root > .bg-gray-900
     object-fit: contain;
     filter: drop-shadow(3px 3px 0 rgba(17, 24, 39, .75));
 }
-
 .xpc-logo-preview {
     display: flex;
     align-items: center;
@@ -1669,7 +358,6 @@ body:not(.skin-blue).xpc-wallpaper-active .xpc-wallpaper-app-root > .bg-gray-900
     font-size: 11px;
     font-weight: 800;
 }
-
 .xpc-logo-preview img {
     display: block;
     width: auto;
@@ -1677,213 +365,34 @@ body:not(.skin-blue).xpc-wallpaper-active .xpc-wallpaper-app-root > .bg-gray-900
     max-height: 72px;
     object-fit: contain;
 }
-
 .xpc-logo-preview span {
     max-width: 60%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
-/* Every admin accent surface follows the selected preset instead of keeping
-   the original fixed yellow/orange values. */
-.skin-blue .main-header .logo,
-.skin-blue .main-header .navbar,
-.skin-blue .main-header .navbar .sidebar-toggle,
-.skin-blue .main-header .navbar .nav > li > a:hover {
-    background: var(--xpc-accent-gradient) !important;
-}
-
-.skin-blue .main-sidebar,
-.skin-blue .left-side {
-    background: var(--xpc-accent-gradient-strong) !important;
-}
-
-.skin-blue .sidebar-menu > li.header {
-    color: #fff !important;
-    background: rgba(17,24,39,.94) !important;
-    border-top-color: rgba(255,255,255,.2) !important;
-}
-
-.skin-blue .sidebar-menu > li > a {
-    border-color: var(--xpc-blue-dark) !important;
-}
-
-.skin-blue .sidebar-menu > li > a:hover {
-    color: #172033 !important;
-    background: var(--xpc-accent-soft) !important;
-    border-color: var(--xpc-blue-dark) !important;
-}
-
-.skin-blue .sidebar-menu > li.active > a,
-.skin-blue .sidebar-menu > li.menu-open > a {
-    color: #fff !important;
-    background: var(--xpc-accent-gradient) !important;
-    border-color: var(--xpc-ink) !important;
-}
-
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item > a {
     border-color: var(--xpc-blue-dark) !important;
 }
-
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item > a:hover {
     color: #fff !important;
     background: var(--xpc-accent-gradient) !important;
 }
-
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item > a > i {
     color: var(--xpc-blue-dark) !important;
 }
-
 .skin-blue .sidebar-menu > li.xpc-theme-menu-item > a:hover > i {
     color: #fff !important;
 }
-
-/* Accent the client-side navigation/header buttons with the same 7-color
-   preset selected in the admin appearance dialog. */
-body:not(.skin-blue) #app button[type="submit"],
-body:not(.skin-blue) #app .bg-primary-500,
-body:not(.skin-blue) #app .bg-primary-600,
-body:not(.skin-blue) #app .bg-blue-500,
-body:not(.skin-blue) #app .bg-blue-600 {
-    background: var(--xpc-accent-gradient) !important;
-}
-
 @media (max-width: 767px) {
-    body:not(.skin-blue).xpc-files-page #app .xpc-native-upload-control {
-        min-height: 36px !important;
-        min-width: 86px !important;
-        padding: 7px 11px !important;
-        font-size: 12px !important;
-    }
-
-    .xpc-login-brand img {
+.xpc-login-brand img {
         max-width: min(150px, 48vw);
         max-height: 92px;
     }
 }
-
-/* -------------------------------------------------------------------------
-   XS-Pedia Comic v1.4.2: custom login logo replaces the mascot, comic top bar,
-   inset console frame on mobile.
-   ------------------------------------------------------------------------- */
-
-/* When a logo is set in Admin > Background & Theme, hide Pterodactyl's built-in
-   mascot on the login card and leave room for the logo at the top of the card. */
 body:not(.skin-blue).xpc-custom-login-logo #app img:not(.xpc-brand-img) {
     display: none !important;
 }
-
-
-/* Client top bar (logo, search, server list, account) in comic style. */
-body:not(.skin-blue) .xpc-comic-topbar {
-    position: relative;
-    z-index: 40;
-    background-color: var(--xpc-navy) !important;
-    background-image:
-        linear-gradient(115deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, 0) 55%),
-        radial-gradient(circle, rgba(105, 212, 235, .24) 1.2px, transparent 1.6px) !important;
-    background-size: auto, 12px 12px !important;
-    border-bottom: 4px solid var(--xpc-ink) !important;
-    box-shadow: 0 6px 0 rgba(17, 24, 39, .35) !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar .font-header {
-    display: inline-block;
-    color: var(--xpc-yellow) !important;
-    font-weight: 900 !important;
-    letter-spacing: .02em;
-    text-shadow: 3px 3px 0 var(--xpc-ink);
-    transform: rotate(-2deg);
-}
-
-body:not(.skin-blue) .xpc-comic-topbar a:not(.font-header),
-body:not(.skin-blue) .xpc-comic-topbar button {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    min-width: 34px;
-    height: 34px;
-    min-height: 34px;
-    padding: 0 !important;
-    color: #ffffff !important;
-    background: var(--xpc-accent-gradient) !important;
-    border: 2px solid var(--xpc-ink) !important;
-    border-radius: 12px !important;
-    box-shadow: 3px 3px 0 var(--xpc-ink) !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar a:not(.font-header):hover,
-body:not(.skin-blue) .xpc-comic-topbar button:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--xpc-ink) !important;
-    filter: brightness(1.08);
-}
-
-body:not(.skin-blue) .xpc-comic-topbar a[aria-current="page"],
-body:not(.skin-blue) .xpc-comic-topbar a.active {
-    color: var(--xpc-ink) !important;
-    background: var(--xpc-yellow) !important;
-}
-
-@media (max-width: 767px) {
-    body:not(.skin-blue) .xpc-console-frame {
-        margin: 10px 10px 14px !important;
-    }
-
-    body:not(.skin-blue) .xpc-comic-topbar .font-header {
-        font-size: 16px;
-    }
-}
-
-/* Top bar: icons stay in one row with no visible sideways scrollbar. */
-body:not(.skin-blue) .xpc-comic-topbar {
-    overflow-x: hidden !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar,
-body:not(.skin-blue) .xpc-comic-topbar * {
-    scrollbar-width: none !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar *::-webkit-scrollbar {
-    display: none !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar a:not(.font-header) svg {
-    width: 16px;
-    height: 16px;
-}
-
-/* Grey panels on server pages become light comic paper (marked by theme.js). */
-body:not(.skin-blue) .xpc-soft-panel {
-    background-color: #f5f9ff !important;
-    background-image: radial-gradient(circle, rgba(40, 100, 232, .12) 1.2px, transparent 1.6px) !important;
-    background-size: 14px 14px !important;
-}
-
-body:not(.skin-blue) .xpc-soft-panel p,
-body:not(.skin-blue) .xpc-soft-panel label,
-body:not(.skin-blue) .xpc-soft-panel small,
-body:not(.skin-blue) .xpc-soft-panel legend,
-body:not(.skin-blue) .xpc-soft-panel h3,
-body:not(.skin-blue) .xpc-soft-panel h4 {
-    color: #334155 !important;
-}
-
-/* Buttons whose text would disappear (light text on a light surface, or no surface at all).
-   theme.js adds these classes after checking the real colours behind each button. */
-body:not(.skin-blue) button.xpc-btn-dark-text {
-    color: #172033 !important;
-}
-
-body:not(.skin-blue) button.xpc-btn-accent {
-    color: #ffffff !important;
-    background: var(--xpc-accent-gradient) !important;
-}
-
-/* WhatsApp link dialog (admin sidebar > Link WhatsApp). */
 .xpc-wa-input {
     box-sizing: border-box;
     width: 100%;
@@ -1898,7 +407,6 @@ body:not(.skin-blue) button.xpc-btn-accent {
     font-size: 16px;
     font-weight: 800;
 }
-
 .xpc-wa-preview {
     margin-top: 10px;
     padding: 10px 12px;
@@ -1910,1853 +418,74 @@ body:not(.skin-blue) button.xpc-btn-accent {
     font-weight: 800;
     word-break: break-all;
 }
-
-
-
-/* -------------------------------------------------------------------------
-   XS-PEDIA COMIC 1.4.4 — real Pterodactyl file rows, readable breadcrumbs,
-   bold client navigation and clean comic-card spacing.
-   ------------------------------------------------------------------------- */
 :root {
     --xpc-file-ink: #111c2b;
     --xpc-file-paper: rgba(250, 252, 255, .98);
     --xpc-file-text: #1b2a3c;
     --xpc-file-muted: #52657b;
 }
-
-/* Client navbar is detected by theme.js and tagged as xpc-comic-topbar. */
-body:not(.skin-blue) .xpc-comic-topbar {
-    position: relative !important;
-    z-index: 50 !important;
-    color: #f8fbff !important;
-    background-color: #102b40 !important;
-    background-image:
-        linear-gradient(115deg, rgba(255,255,255,.07), rgba(255,255,255,0) 58%),
-        radial-gradient(circle, rgba(105,212,235,.24) 1.3px, transparent 1.7px) !important;
-    background-size: auto, 13px 13px !important;
-    border-bottom: 4px solid var(--xpc-file-ink) !important;
-    box-shadow: 0 5px 0 rgba(12, 22, 36, .34) !important;
-}
-body:not(.skin-blue) .xpc-comic-topbar,
-body:not(.skin-blue) .xpc-comic-topbar * {
-    font-weight: 900 !important;
-}
-body:not(.skin-blue) .xpc-comic-topbar .font-header,
-body:not(.skin-blue) .xpc-comic-topbar .xpc-brand-link,
-body:not(.skin-blue) .xpc-comic-topbar a.xpc-brand-link {
-    color: #ffda3d !important;
-    text-shadow: 2px 2px 0 #101b2a !important;
-}
-body:not(.skin-blue) .xpc-comic-topbar a:not(.font-header),
-body:not(.skin-blue) .xpc-comic-topbar button {
-    color: #ffffff !important;
-    font-weight: 900 !important;
-    text-shadow: 1px 1px 0 rgba(0,0,0,.28);
-}
-body:not(.skin-blue) .xpc-comic-topbar a:not(.font-header):hover,
-body:not(.skin-blue) .xpc-comic-topbar button:hover {
-    color: #152338 !important;
-    background: #ffda3d !important;
-}
-body:not(.skin-blue) .xpc-server-menu-trigger {
-    color: #ffffff !important;
-    font-weight: 900 !important;
-    text-shadow: 1px 1px 0 #111c2b !important;
-}
-
-/* File list: this is the actual Pterodactyl CSS-module selector (file_row),
-   mirrored by .xpc-file-row from theme.js for resilient matching. */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row,
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"],
-body:not(.skin-blue).xpc-files-page #app [class*="file-row"] {
-    box-sizing: border-box !important;
-    display: flex !important;
-    align-items: center !important;
-    position: relative !important;
-    min-height: 62px !important;
-    margin: 0 0 10px !important;
-    padding: 3px 5px 3px 0 !important;
-    color: var(--xpc-file-text) !important;
-    background-color: var(--xpc-file-paper) !important;
-    background-image: radial-gradient(circle, rgba(54,112,166,.12) 1.25px, transparent 1.55px) !important;
-    background-size: 17px 17px !important;
-    border: 2px solid var(--xpc-file-ink) !important;
-    border-radius: 14px !important;
-    box-shadow: 4px 4px 0 var(--xpc-file-ink) !important;
-    overflow: hidden !important;
-    transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row:hover,
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"]:hover,
-body:not(.skin-blue).xpc-files-page #app [class*="file-row"]:hover {
-    color: #101c2c !important;
-    background-color: #fff8df !important;
-    transform: translate(-1px, -1px) !important;
-    box-shadow: 5px 5px 0 var(--xpc-file-ink) !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row:has(input[type="checkbox"]:checked) {
-    border-color: #1d5fd0 !important;
-    box-shadow: 4px 4px 0 #1d5fd0 !important;
-}
-
-/* The clickable details region includes file/folder icon, name and metadata. */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-details,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"],
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"] [class*="details"] {
-    display: flex !important;
-    align-items: center !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    min-height: 54px !important;
-    color: var(--xpc-file-text) !important;
-    text-decoration: none !important;
-    font-size: 14px !important;
-    font-weight: 900 !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-details,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"] {
-    padding-top: 7px !important;
-    padding-bottom: 7px !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-details > div,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"] > div {
-    color: var(--xpc-file-text) !important;
-    font-weight: 900 !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-details > div:nth-child(2),
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"] > div:nth-child(2) {
-    color: #19283b !important;
-    font-size: 14px !important;
-    font-weight: 900 !important;
-    letter-spacing: .005em;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-details > div:nth-child(3),
-body:not(.skin-blue).xpc-files-page #app .xpc-file-details > div:nth-child(4),
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"] > div:nth-child(3),
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"] > div:nth-child(4) {
-    color: var(--xpc-file-muted) !important;
-    font-size: 11px !important;
-    font-weight: 800 !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-details svg,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"] svg {
-    color: #536b84 !important;
-    filter: drop-shadow(1px 1px 0 rgba(17,28,43,.13));
-}
-
-/* Checkbox and overflow menu stay compact, visible and easy to tap. */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row > label {
-    z-index: 3 !important;
-    background: transparent !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row input[type="checkbox"],
-body:not(.skin-blue).xpc-files-page #app input[type="checkbox"] {
-    accent-color: #2864e8 !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row > button,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [role="button"] {
-    color: #334b65 !important;
-    font-weight: 900 !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row button:hover,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [role="button"]:hover {
-    color: #172033 !important;
-    background: #ffda3d !important;
-}
-
-/* Breadcrumbs and action bar sit on their own paper panels above the wallpaper. */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-breadcrumb {
-    box-sizing: border-box !important;
-    display: flex !important;
-    align-items: center !important;
-    flex: 0 1 auto !important;
-    min-height: 42px !important;
-    max-width: 100% !important;
-    margin: 2px 10px 12px 0 !important;
-    padding: 6px 11px !important;
-    color: #24384f !important;
-    background: rgba(249,252,255,.96) !important;
-    border: 2px solid var(--xpc-file-ink) !important;
-    border-radius: 12px !important;
-    box-shadow: 3px 3px 0 var(--xpc-file-ink) !important;
-    font-size: 13px !important;
-    font-weight: 900 !important;
-    text-shadow: none !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-breadcrumb a,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-breadcrumb span {
-    color: #20364f !important;
-    font-weight: 900 !important;
-    text-decoration: none !important;
-    text-shadow: none !important;
-    white-space: nowrap !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-breadcrumb a:hover {
-    color: #1458bc !important;
-    text-decoration: underline !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-actions {
-    align-items: center !important;
-    gap: 10px !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-actions button,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-actions a {
-    font-size: 14px !important;
-    font-weight: 900 !important;
-    letter-spacing: .01em;
-    text-shadow: none !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-actions button:focus-visible,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row a:focus-visible {
-    outline: 3px solid #ffd02f !important;
-    outline-offset: 2px !important;
-}
-body:not(.skin-blue).xpc-files-page #app p,
-body:not(.skin-blue).xpc-files-page #app label,
-body:not(.skin-blue).xpc-files-page #app small {
-    font-weight: 800;
-}
-
-@media (max-width: 640px) {
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-row,
-    body:not(.skin-blue).xpc-files-page #app [class*="file_row"] {
-        min-height: 59px !important;
-        margin-bottom: 9px !important;
-        border-radius: 12px !important;
-        box-shadow: 3px 3px 0 var(--xpc-file-ink) !important;
-    }
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-details,
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"] {
-        padding-left: 8px !important;
-        padding-right: 7px !important;
-        font-size: 13px !important;
-    }
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-breadcrumb {
-        min-height: 40px !important;
-        margin-right: 8px !important;
-        padding: 5px 8px !important;
-        font-size: 12px !important;
-    }
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-actions {
-        gap: 8px !important;
-    }
-}
-
-
-/* XS-PEDIA COMIC 1.4.5 — outer comic frame around the COMPLETE file list.
-   The wrapper is the existing Pterodactyl list parent, marked by theme.js. */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel {
-    box-sizing: border-box !important;
-    display: flow-root !important;
-    width: 100% !important;
-    margin: 12px 0 20px !important;
-    padding: 12px !important;
-    background-color: rgba(246, 250, 255, .96) !important;
-    background-image:
-        radial-gradient(circle, rgba(45, 101, 157, .15) 1.35px, transparent 1.7px),
-        linear-gradient(145deg, rgba(255,255,255,.8), rgba(232,242,255,.7)) !important;
-    background-size: 18px 18px, auto !important;
-    border: 3px solid #101b2a !important;
-    border-radius: 21px !important;
-    box-shadow: 6px 6px 0 #101b2a, 0 10px 24px rgba(8, 20, 36, .20) !important;
-    position: relative !important;
-    isolation: isolate !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 5px !important;
-    border: 1px dashed rgba(35, 75, 115, .25) !important;
-    border-radius: 14px !important;
-    pointer-events: none !important;
-    z-index: -1 !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > .xpc-file-row,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file_row"],
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file-row"] {
-    margin: 0 0 9px !important;
-    border: 2px solid #101b2a !important;
-    border-radius: 12px !important;
-    box-shadow: 3px 3px 0 #101b2a !important;
-    background-color: rgba(255,255,255,.98) !important;
-    background-image: radial-gradient(circle, rgba(54,112,166,.12) 1.2px, transparent 1.55px) !important;
-    background-size: 17px 17px !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > .xpc-file-row:last-child,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file_row"]:last-child,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file-row"]:last-child {
-    margin-bottom: 0 !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel .xpc-file-details,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel .xpc-file-details * {
-    color: #17283d !important;
-    font-weight: 900 !important;
-    text-shadow: none !important;
-}
-@media (max-width: 640px) {
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel {
-        margin-top: 10px !important;
-        padding: 9px !important;
-        border-width: 3px !important;
-        border-radius: 17px !important;
-        box-shadow: 4px 4px 0 #101b2a, 0 7px 18px rgba(8,20,36,.18) !important;
-    }
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > .xpc-file-row,
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file_row"],
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file-row"] {
-        margin-bottom: 8px !important;
-        border-radius: 10px !important;
-        box-shadow: 2px 2px 0 #101b2a !important;
-    }
-}
-/* XS-PEDIA COMIC v1.4.7 — CSS-only file-list frame.
-   No DOM, navigation, React, or server-menu changes. */
-
-/* The outer paper panel wraps the complete sibling list, not the breadcrumb.
-   :has() covers Pterodactyl CSS-module naming variants while the class selector
-   remains a fallback for the existing marker from the original theme.js. */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel,
-body:not(.skin-blue).xpc-files-page #app *:has(> .xpc-file-row ~ .xpc-file-row),
-body:not(.skin-blue).xpc-files-page #app *:has(> [class*="file_row"] ~ [class*="file_row"]),
-body:not(.skin-blue).xpc-files-page #app *:has(> [class*="file-row"] ~ [class*="file-row"]),
-body:not(.skin-blue).xpc-files-page #app *:has(> [class*="fileRow"] ~ [class*="fileRow"]) {
-    box-sizing: border-box !important;
-    width: auto !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 12px 0 22px !important;
-    padding: 13px !important;
-    background-color: rgba(249, 252, 255, .97) !important;
-    background-image:
-        radial-gradient(circle, rgba(45, 101, 157, .16) 1.35px, transparent 1.75px),
-        linear-gradient(145deg, rgba(255, 255, 255, .88), rgba(232, 242, 255, .78)) !important;
-    background-size: 18px 18px, auto !important;
-    border: 3px solid #101b2a !important;
-    border-radius: 21px !important;
-    box-shadow: 5px 5px 0 #101b2a, 0 8px 20px rgba(8, 20, 36, .16) !important;
-    position: relative !important;
-}
-
-/* File and folder rows keep their own smaller comic cards inside the frame. */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > .xpc-file-row,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file_row"],
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file-row"],
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="fileRow"],
-body:not(.skin-blue).xpc-files-page #app *:has(> .xpc-file-row ~ .xpc-file-row) > .xpc-file-row,
-body:not(.skin-blue).xpc-files-page #app *:has(> [class*="file_row"] ~ [class*="file_row"]) > [class*="file_row"],
-body:not(.skin-blue).xpc-files-page #app *:has(> [class*="file-row"] ~ [class*="file-row"]) > [class*="file-row"],
-body:not(.skin-blue).xpc-files-page #app *:has(> [class*="fileRow"] ~ [class*="fileRow"]) > [class*="fileRow"] {
-    box-sizing: border-box !important;
-    display: flex !important;
-    align-items: center !important;
-    min-width: 0 !important;
-    min-height: 62px !important;
-    margin: 0 0 10px !important;
-    padding: 4px 7px 4px 0 !important;
-    color: #17283d !important;
-    background-color: rgba(255, 255, 255, .99) !important;
-    background-image: radial-gradient(circle, rgba(54, 112, 166, .13) 1.2px, transparent 1.6px) !important;
-    background-size: 17px 17px !important;
-    border: 2px solid #101b2a !important;
-    border-radius: 13px !important;
-    box-shadow: 3px 3px 0 #101b2a !important;
-    overflow: visible !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > .xpc-file-row:last-child,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file_row"]:last-child,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file-row"]:last-child,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="fileRow"]:last-child {
-    margin-bottom: 0 !important;
-}
-
-/* Strong, readable file names and controls on top of custom wallpapers. */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel .xpc-file-details,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel .xpc-file-details *,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel [class*="details"],
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel [class*="details"] * {
-    color: #17283d !important;
-    font-weight: 900 !important;
-    text-shadow: none !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel button,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel [role="button"] {
-    color: #263b52 !important;
-    font-weight: 900 !important;
-    opacity: 1 !important;
-}
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel input[type="checkbox"] {
-    accent-color: #2864e8 !important;
-}
-
-@media (max-width: 640px) {
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel,
-    body:not(.skin-blue).xpc-files-page #app *:has(> .xpc-file-row ~ .xpc-file-row),
-    body:not(.skin-blue).xpc-files-page #app *:has(> [class*="file_row"] ~ [class*="file_row"]),
-    body:not(.skin-blue).xpc-files-page #app *:has(> [class*="file-row"] ~ [class*="file-row"]),
-    body:not(.skin-blue).xpc-files-page #app *:has(> [class*="fileRow"] ~ [class*="fileRow"]) {
-        margin: 10px 0 18px !important;
-        padding: 9px !important;
-        border-width: 3px !important;
-        border-radius: 17px !important;
-        box-shadow: 4px 4px 0 #101b2a, 0 6px 16px rgba(8, 20, 36, .15) !important;
-    }
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > .xpc-file-row,
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file_row"],
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="file-row"],
-    body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > [class*="fileRow"],
-    body:not(.skin-blue).xpc-files-page #app *:has(> .xpc-file-row ~ .xpc-file-row) > .xpc-file-row,
-    body:not(.skin-blue).xpc-files-page #app *:has(> [class*="file_row"] ~ [class*="file_row"]) > [class*="file_row"],
-    body:not(.skin-blue).xpc-files-page #app *:has(> [class*="file-row"] ~ [class*="file-row"]) > [class*="file-row"],
-    body:not(.skin-blue).xpc-files-page #app *:has(> [class*="fileRow"] ~ [class*="fileRow"]) > [class*="fileRow"] {
-        min-height: 59px !important;
-        margin-bottom: 8px !important;
-        border-radius: 11px !important;
-        box-shadow: 3px 3px 0 #101b2a !important;
-    }
-}
-
-
-/* XS-PEDIA COMIC FILE CARDS — v1.4.8
-   Target only repeated file/folder rows and their immediate list container.
-   No server menu, navbar, breadcrumb, or application layout changes. */
-body.xpc-files-page #app .xpc-file-row,
-body.xpc-files-page #app [class*="file_row"],
-body.xpc-files-page #app [class*="file-row"],
-body.xpc-files-page #app [class*="fileRow"] {
-    box-sizing: border-box !important;
-    min-height: 64px !important;
-    margin: 0 0 10px !important;
-    padding: 5px 9px !important;
-    color: #17283d !important;
-    background-color: #fffdf4 !important;
-    background-image:
-        radial-gradient(circle, rgba(39, 91, 145, .19) 1.35px, transparent 1.7px),
-        linear-gradient(135deg, rgba(255,255,255,.98), rgba(231,244,255,.96)) !important;
-    background-size: 16px 16px, auto !important;
-    border: 3px solid #111c2b !important;
-    border-radius: 15px !important;
-    box-shadow: 4px 4px 0 #111c2b !important;
-    opacity: 1 !important;
-    transition: transform .15s ease, box-shadow .15s ease !important;
-}
-body.xpc-files-page #app .xpc-file-row:hover,
-body.xpc-files-page #app [class*="file_row"]:hover,
-body.xpc-files-page #app [class*="file-row"]:hover,
-body.xpc-files-page #app [class*="fileRow"]:hover {
-    background-color: #fff4cf !important;
-    background-image:
-        radial-gradient(circle, rgba(39, 91, 145, .2) 1.35px, transparent 1.7px),
-        linear-gradient(135deg, #fffdf4, #fff0c7) !important;
-    transform: translate(-1px, -1px) !important;
-    box-shadow: 5px 5px 0 #111c2b !important;
-}
-body.xpc-files-page #app .xpc-file-row:last-child,
-body.xpc-files-page #app [class*="file_row"]:last-child,
-body.xpc-files-page #app [class*="file-row"]:last-child,
-body.xpc-files-page #app [class*="fileRow"]:last-child {
-    margin-bottom: 0 !important;
-}
-
-/* One large comic frame around the complete repeated list. */
-body.xpc-files-page #app .xpc-file-list-panel,
-body.xpc-files-page #app div:has(> .xpc-file-row + .xpc-file-row),
-body.xpc-files-page #app div:has(> [class*="file_row"] + [class*="file_row"]),
-body.xpc-files-page #app div:has(> [class*="file-row"] + [class*="file-row"]),
-body.xpc-files-page #app div:has(> [class*="fileRow"] + [class*="fileRow"]) {
-    box-sizing: border-box !important;
-    display: flow-root !important;
-    padding: 14px !important;
-    margin: 12px 0 22px !important;
-    background-color: rgba(244, 249, 255, .97) !important;
-    background-image:
-        radial-gradient(circle, rgba(36, 91, 148, .2) 1.5px, transparent 1.9px),
-        linear-gradient(145deg, rgba(255,255,255,.94), rgba(222,237,255,.9)) !important;
-    background-size: 18px 18px, auto !important;
-    border: 4px solid #111c2b !important;
-    border-radius: 22px !important;
-    box-shadow: 7px 7px 0 #111c2b, 0 10px 22px rgba(8,20,36,.2) !important;
-}
-body.xpc-files-page #app .xpc-file-row *,
-body.xpc-files-page #app [class*="file_row"] *,
-body.xpc-files-page #app [class*="file-row"] *,
-body.xpc-files-page #app [class*="fileRow"] * {
-    font-weight: 850 !important;
-    text-shadow: none !important;
-}
-body.xpc-files-page #app .xpc-file-row [class*="details"],
-body.xpc-files-page #app [class*="file_row"] [class*="details"],
-body.xpc-files-page #app [class*="file-row"] [class*="details"],
-body.xpc-files-page #app [class*="fileRow"] [class*="details"] {
-    color: #17283d !important;
-    opacity: 1 !important;
-}
-@media (max-width: 640px) {
-    body.xpc-files-page #app .xpc-file-list-panel,
-    body.xpc-files-page #app div:has(> .xpc-file-row + .xpc-file-row),
-    body.xpc-files-page #app div:has(> [class*="file_row"] + [class*="file_row"]),
-    body.xpc-files-page #app div:has(> [class*="file-row"] + [class*="file-row"]),
-    body.xpc-files-page #app div:has(> [class*="fileRow"] + [class*="fileRow"]) {
-        padding: 10px !important;
-        border-width: 3px !important;
-        border-radius: 18px !important;
-        box-shadow: 5px 5px 0 #111c2b !important;
-    }
-    body.xpc-files-page #app .xpc-file-row,
-    body.xpc-files-page #app [class*="file_row"],
-    body.xpc-files-page #app [class*="file-row"],
-    body.xpc-files-page #app [class*="fileRow"] {
-        min-height: 59px !important;
-        margin-bottom: 9px !important;
-        border-width: 2px !important;
-        border-radius: 12px !important;
-        box-shadow: 3px 3px 0 #111c2b !important;
-    }
-}
-
-
-
-/* =========================================================================
-   XS-PEDIA COMIC v1.5.0 — FULL 3D COMIC UI ACROSS ALL SERVER TABS & PAGES
-   (Console, Files, Databases, Schedules, Users, Backups, Network, Startup,
-    Settings, Activity + SubNavigation Strip + Popups/Modals)
-   ========================================================================= */
-
-/* 1. BARISAN TAB MENU SERVER (Console -> Files -> ... -> Activity + External Icon) */
-body:not(.skin-blue) #app div[class*="SubNavigation"],
-body:not(.skin-blue) #app nav[class*="SubNavigation"] {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 244, 255, 0.96) 100%) !important;
-    background-image: radial-gradient(circle, rgba(40, 100, 232, 0.14) 1.3px, transparent 1.7px) !important;
-    background-size: 16px 16px !important;
-    border-bottom: 3.5px solid #101b2a !important;
-    box-shadow: 0 5px 0 rgba(16, 27, 42, 0.25) !important;
-}
-
-body:not(.skin-blue) #app div[class*="SubNavigation"] > div,
-body:not(.skin-blue) #app nav[class*="SubNavigation"] > div {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 10px 14px !important;
-    overflow-x: auto !important;
-}
-
-body:not(.skin-blue) #app div[class*="SubNavigation"] a,
-body:not(.skin-blue) #app nav[class*="SubNavigation"] a {
-    position: relative !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    padding: 0 15px !important;
-    margin: 2px 0 6px !important;
-    color: #101b2a !important;
-    font-weight: 900 !important;
-    font-size: 13px !important;
-    letter-spacing: 0.02em !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-    background: linear-gradient(180deg, #ffffff 0%, #e4edf8 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-bottom-width: 2.5px !important;
-    border-radius: 12px !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 7px 11px rgba(10, 20, 35, 0.24),
-        inset 0 2px 0 #ffffff,
-        inset 0 -2px 0 rgba(16, 27, 42, 0.12) !important;
-    transform: translateY(-2px) !important;
-    transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s ease, background 0.12s ease !important;
-}
-
-body:not(.skin-blue) #app div[class*="SubNavigation"] a:hover,
-body:not(.skin-blue) #app nav[class*="SubNavigation"] a:hover {
-    color: #101b2a !important;
-    background: linear-gradient(180deg, #fff6bd 0%, #ffd83b 100%) !important;
-    transform: translateY(-3px) !important;
-    box-shadow:
-        0 6px 0 #101b2a,
-        0 9px 14px rgba(10, 20, 35, 0.3),
-        inset 0 2px 0 rgba(255, 255, 255, 0.85) !important;
-}
-
-body:not(.skin-blue) #app div[class*="SubNavigation"] a.active,
-body:not(.skin-blue) #app div[class*="SubNavigation"] a[aria-current="page"],
-body:not(.skin-blue) #app nav[class*="SubNavigation"] a.active,
-body:not(.skin-blue) #app nav[class*="SubNavigation"] a[aria-current="page"] {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #101b2a !important;
-    background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 50%), var(--xpc-accent-gradient) !important;
-    border-color: #101b2a !important;
-    box-shadow:
-        0 5px 0 #0b1420,
-        0 7px 12px rgba(10, 20, 35, 0.32),
-        inset 0 2px 1px rgba(255, 255, 255, 0.5) !important;
-}
-
-body:not(.skin-blue) #app div[class*="SubNavigation"] a:active,
-body:not(.skin-blue) #app nav[class*="SubNavigation"] a:active {
-    transform: translateY(2px) !important;
-    box-shadow:
-        0 1px 0 #101b2a,
-        inset 0 2px 3px rgba(10, 20, 35, 0.38) !important;
-}
-
-/* 2. TOMBOL IKON POJOK KANAN TOPBAR (Layers, Gear, Theme/Account, Logout) */
-body:not(.skin-blue) .xpc-comic-topbar a:not(.font-header):not(.xpc-brand-link),
-body:not(.skin-blue) .xpc-comic-topbar button {
-    position: relative !important;
-    width: 38px !important;
-    min-width: 38px !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 12px !important;
-    background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 48%), var(--xpc-accent-gradient) !important;
-    box-shadow:
-        0 4px 0 #0d1624,
-        0 6px 10px rgba(0, 0, 0, 0.35),
-        inset 0 2px 1px rgba(255, 255, 255, 0.45),
-        inset 0 -2px 2px rgba(10, 20, 35, 0.35) !important;
-    transform: translateY(-2px) !important;
-    transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s ease, filter 0.12s ease !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar a:not(.font-header):not(.xpc-brand-link):hover,
-body:not(.skin-blue) .xpc-comic-topbar button:hover {
-    color: #152338 !important;
-    background: linear-gradient(180deg, #fff5b8 0%, #ffd83b 100%) !important;
-    transform: translateY(-3px) !important;
-    box-shadow:
-        0 5px 0 #0d1624,
-        0 8px 14px rgba(0, 0, 0, 0.4),
-        inset 0 2px 1px rgba(255, 255, 255, 0.7) !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar a:not(.font-header):not(.xpc-brand-link):active,
-body:not(.skin-blue) .xpc-comic-topbar button:active {
-    transform: translateY(2px) !important;
-    box-shadow:
-        0 1px 0 #0d1624,
-        inset 0 2px 3px rgba(10, 20, 35, 0.45) !important;
-}
-
-/* 3. SEMUA PANEL CARD DI DALAM HALAMAN SERVER
-   (Settings: SFTP Details, Debug Information, Change Server Details, Reinstall Server;
-    Startup: Startup Command, Docker Image, Variables;
-    Network: Allocations; Databases; Schedules; Users; Backups; Activity) */
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-700,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-800,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-900,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-700,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-800,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-900,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"],
-body:not(.skin-blue).xpc-server-page #app [class*="GreyRowBox"] {
-    color: #152338 !important;
-    background-color: rgba(255, 255, 255, 0.97) !important;
-    background-image:
-        radial-gradient(circle, rgba(40, 100, 232, 0.13) 1.35px, transparent 1.7px),
-        linear-gradient(180deg, #ffffff 0%, #f1f7ff 100%) !important;
-    background-size: 16px 16px, auto !important;
-    border: 3px solid #101b2a !important;
-    border-radius: 18px !important;
-    box-shadow:
-        0 6px 0 #101b2a,
-        0 10px 18px rgba(10, 20, 35, 0.22) !important;
-}
-
-/* Header Card (misalnya bar gelap "SFTP DETAILS", "DEBUG INFORMATION", "CHANGE SERVER DETAILS") */
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] > div:first-child,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-900.border-b,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-900.border-b,
-body:not(.skin-blue).xpc-server-page #app div[class*="border-b"][class*="bg-neutral-900"],
-body:not(.skin-blue).xpc-server-page #app div[class*="border-b"][class*="bg-gray-900"] {
-    color: #ffffff !important;
-    background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 55%), var(--xpc-accent-gradient) !important;
-    border-bottom: 3px solid #101b2a !important;
-    border-radius: 14px 14px 0 0 !important;
-    text-shadow: 1.5px 1.5px 0 #101b2a !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] > div:first-child p,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] > div:first-child span,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-900.border-b p,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-900.border-b p {
-    color: #ffffff !important;
-    font-weight: 900 !important;
-    letter-spacing: 0.04em !important;
-    text-shadow: 1.5px 1.5px 0 #101b2a !important;
-}
-
-/* Teks di dalam body card agar tetap tajam dan jelas terbaca di atas kertas komik putih */
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-700 p,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-800 p,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-700 p,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-800 p,
-body:not(.skin-blue).xpc-server-page #app [class*="GreyRowBox"] p,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] > div:last-child p,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] > div:last-child label,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] > div:last-child span {
-    color: #152338 !important;
-}
-
-/* Blok Kode / Server ID / Badge NODE di halaman Settings & Startup */
-body:not(.skin-blue).xpc-server-page #app code,
-body:not(.skin-blue).xpc-server-page #app pre {
-    color: #ffda3d !important;
-    background: #132236 !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 11px !important;
-    box-shadow: 0 3px 0 #09111c !important;
-    font-weight: 800 !important;
-}
-
-/* 4. SEMUA TOMBOL AKSI DI SELURUH TAB SERVER JADI KOMIK 3D TIMBUL
-   (Start, Restart, Stop, Create Directory, Upload, New File, Launch SFTP,
-    Create Database, Create Schedule, New User, Create Backup, Create Allocation, dst.) */
-body:not(.skin-blue).xpc-server-page #app button:not(.xpc-server-menu-trigger):not(.xpc-server-drawer-close),
-body:not(.skin-blue).xpc-server-page #app a[role="button"],
-body:not(.skin-blue).xpc-server-page #app .xpc-native-upload-control {
-    position: relative !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 13px !important;
-    font-weight: 900 !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        0 6px 10px rgba(10, 20, 35, 0.24),
-        inset 0 2px 1px rgba(255, 255, 255, 0.38),
-        inset 0 -2px 2px rgba(10, 20, 35, 0.25) !important;
-    transform: translateY(-2px) !important;
-    transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s ease, filter 0.12s ease !important;
-}
-
-/* Tombol netral / sekunder (mis. Create Directory, Launch SFTP) */
-body:not(.skin-blue).xpc-server-page #app button:not([type="submit"]):not([class*="bg-red"]):not([class*="bg-green"]):not([class*="bg-emerald"]):not([class*="bg-yellow"]):not([class*="bg-amber"]):not([class*="bg-blue"]):not([class*="bg-primary"]):not(.xpc-native-upload-control):not(.xpc-btn-accent) {
-    color: #152338 !important;
-    background: linear-gradient(180deg, #ffffff 0%, #e1ebf7 100%) !important;
-    text-shadow: none !important;
-}
-
-/* Tombol utama / Upload / Submit */
-body:not(.skin-blue).xpc-server-page #app button[type="submit"],
-body:not(.skin-blue).xpc-server-page #app .xpc-native-upload-control,
-body:not(.skin-blue).xpc-server-page #app .xpc-btn-accent,
-body:not(.skin-blue).xpc-server-page #app button[class*="bg-primary"],
-body:not(.skin-blue).xpc-server-page #app button[class*="bg-blue"] {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #101b2a !important;
-    background: linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0) 50%), var(--xpc-accent-gradient) !important;
-}
-
-/* Tombol hijau (Start / Save) */
-body:not(.skin-blue).xpc-server-page #app button[class*="bg-green"],
-body:not(.skin-blue).xpc-server-page #app button[class*="bg-emerald"] {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #101b2a !important;
-    background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%) !important;
-}
-
-/* Tombol kuning / oranye (Restart / Warning) */
-body:not(.skin-blue).xpc-server-page #app button[class*="bg-yellow"],
-body:not(.skin-blue).xpc-server-page #app button[class*="bg-amber"] {
-    color: #101b2a !important;
-    text-shadow: none !important;
-    background: linear-gradient(180deg, #fef08a 0%, #facc15 60%, #eab308 100%) !important;
-}
-
-/* Tombol merah (Stop / Kill / Delete / Reinstall) */
-body:not(.skin-blue).xpc-server-page #app button[class*="bg-red"] {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #101b2a !important;
-    background: linear-gradient(180deg, #fb7185 0%, #e11d48 60%, #be123c 100%) !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app button:not(.xpc-server-menu-trigger):not(.xpc-server-drawer-close):hover,
-body:not(.skin-blue).xpc-server-page #app a[role="button"]:hover,
-body:not(.skin-blue).xpc-server-page #app .xpc-native-upload-control:hover {
-    transform: translateY(-3px) !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 8px 14px rgba(10, 20, 35, 0.3),
-        inset 0 2px 1px rgba(255, 255, 255, 0.5) !important;
-    filter: brightness(1.04) !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app button:not(.xpc-server-menu-trigger):not(.xpc-server-drawer-close):active,
-body:not(.skin-blue).xpc-server-page #app a[role="button"]:active,
-body:not(.skin-blue).xpc-server-page #app .xpc-native-upload-control:active {
-    transform: translateY(2px) !important;
-    box-shadow:
-        0 1px 0 #101b2a,
-        inset 0 2px 3px rgba(10, 20, 35, 0.38) !important;
-}
-
-/* 5. INPUT FORM DI DALAM HALAMAN SERVER (Server Address, Username, Server Name, Command Input) */
-body:not(.skin-blue).xpc-server-page #app input:not([type="checkbox"]):not([type="radio"]),
-body:not(.skin-blue).xpc-server-page #app select,
-body:not(.skin-blue).xpc-server-page #app textarea {
-    color: #101b2a !important;
-    font-weight: 800 !important;
-    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 13px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        inset 0 2px 4px rgba(16, 27, 42, 0.08) !important;
-}
-
-/* 6. DAFTAR FILE & FOLDER DI TAB FILES (3D COMIC CARDS) */
-body.xpc-files-page #app .xpc-file-list-panel,
-body.xpc-files-page #app div:has(> .xpc-file-row + .xpc-file-row),
-body.xpc-files-page #app div:has(> [class*="file_row"] + [class*="file_row"]),
-body.xpc-files-page #app div:has(> [class*="file-row"] + [class*="file-row"]),
-body.xpc-files-page #app div:has(> [class*="fileRow"] + [class*="fileRow"]) {
-    background-color: rgba(244, 249, 255, 0.96) !important;
-    border: 3.5px solid #101b2a !important;
-    border-radius: 22px !important;
-    box-shadow:
-        0 7px 0 #101b2a,
-        0 12px 24px rgba(8, 20, 36, 0.25) !important;
-}
-
-body.xpc-files-page #app .xpc-file-row,
-body.xpc-files-page #app [class*="file_row"],
-body.xpc-files-page #app [class*="file-row"],
-body.xpc-files-page #app [class*="fileRow"] {
-    background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 14px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        0 5px 8px rgba(16, 27, 42, 0.16),
-        inset 0 2px 0 #ffffff !important;
-    transform: translateY(-1px) !important;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease !important;
-}
-
-body.xpc-files-page #app .xpc-file-row:hover,
-body.xpc-files-page #app [class*="file_row"]:hover,
-body.xpc-files-page #app [class*="file-row"]:hover,
-body.xpc-files-page #app [class*="fileRow"]:hover {
-    background: linear-gradient(180deg, #fff8cc 0%, #ffe875 100%) !important;
-    transform: translateY(-2px) !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 7px 12px rgba(16, 27, 42, 0.22),
-        inset 0 2px 0 rgba(255, 255, 255, 0.85) !important;
-}
-
-body.xpc-files-page #app .xpc-file-row:active,
-body.xpc-files-page #app [class*="file_row"]:active,
-body.xpc-files-page #app [class*="file-row"]:active,
-body.xpc-files-page #app [class*="fileRow"]:active {
-    transform: translateY(2px) !important;
-    box-shadow: 0 1px 0 #101b2a !important;
-}
-
-/* Breadcrumb / home / container / jadi pil 3D timbul */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-breadcrumb {
-    background: linear-gradient(180deg, #ffffff 0%, #e6effa 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 13px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        inset 0 2px 0 #ffffff !important;
-}
-
-/* 7. KARTU STATISTIK & GRAFIK DI TAB CONSOLE (Address, Uptime, CPU, Memory, Disk, Network) */
-body:not(.skin-blue).xpc-server-page #app .xpc-metric-card,
-body:not(.skin-blue).xpc-server-page #app .xpc-chart-card {
-    background: linear-gradient(180deg, #ffffff 0%, #eef6ff 100%) !important;
-    border: 3px solid #101b2a !important;
-    border-left: 7px solid var(--xpc-blue) !important;
-    border-radius: 16px !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 8px 14px rgba(10, 20, 35, 0.2),
-        inset 0 2px 0 #ffffff !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app .xpc-console-frame {
-    border: 3.5px solid #101b2a !important;
-    border-radius: 16px !important;
-    box-shadow:
-        0 6px 0 #101b2a,
-        0 10px 20px rgba(0, 0, 0, 0.35) !important;
-}
-
-/* =========================================================================
-   XS-PEDIA COMIC v1.5.4 — FULL STABILIZATION & 3D REFINEMENT:
-   1. Area hitam / gelap (seperti kotak Startup Command / blok gelap) distabilkan
-      agar kontras & jelas terbaca.
-   2. Tab Activity: background & tiap baris aktivitas diperjelas & dipisahkan
-      dengan kartu 3D komik agar semua teks terbaca jelas.
-   3. Tab Files: daftar file & folder dibuat jadi kartu 3D komik dengan jarak
-      antar baris lega, sedangkan teks di dalam editor file tetap polos.
-   4. Console Log: bingkai terminal & input diselaraskan 3D komik.
-   5. Tab Network: alokasi port / IP / baris jaringan distabilkan jadi kartu 3D
-      komik yang rapi dan berjarak.
-   6. Tombol: Start = BIRU, Restart = ABU-ABU, Stop = MERAH, New File = BIRU.
-   ========================================================================= */
-
-/* 0. RESET AGAR BARIS/TEKS DI DALAM FILE EDITOR TIDAK JADI KOTAK 3D */
-body:not(.skin-blue) #app .CodeMirror-line,
-body:not(.skin-blue) #app .CodeMirror-lines > div > pre,
-body:not(.skin-blue) #app .view-line,
-body:not(.skin-blue) #app .monaco-editor .view-lines > div,
-body:not(.skin-blue) #app [class*="CodeMirror"] pre {
-    background: transparent !important;
-    background-image: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-    min-height: 0 !important;
-}
-
-body:not(.skin-blue) #app .CodeMirror,
-body:not(.skin-blue) #app .monaco-editor {
-    border: 3px solid #101b2a !important;
-    border-radius: 14px !important;
-    box-shadow: 0 5px 0 #101b2a !important;
-    overflow: hidden !important;
-}
-
-/* 1. STABILISASI AREA HITAM / GELAP DI SERVER PAGE (Startup Command, dll.) */
-body:not(.skin-blue).xpc-server-page #app .bg-black,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-950,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-950,
-body:not(.skin-blue).xpc-server-page #app [class*="StartupCommand"] div:not(.xterm):not(.xterm-screen):not(.terminal),
-body:not(.skin-blue).xpc-server-page #app [class*="startup"] pre:not(.xterm *),
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] pre:not(.xterm *) {
-    color: #f8fafc !important;
-    background: #162232 !important;
-    background-image: none !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 12px !important;
-    box-shadow: 0 4px 0 #101b2a !important;
-    opacity: 1 !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app [class*="StartupCommand"] *,
-body:not(.skin-blue).xpc-server-page #app [class*="startup"] code,
-body:not(.skin-blue).xpc-server-page #app [class*="startup"] pre {
-    color: #f8fafc !important;
-    opacity: 1 !important;
-}
-
-/* 2. STABILISASI TAB ACTIVITY (SEMUA TEKS JELAS + KARTU 3D BERJARAK) */
-body:not(.skin-blue) #app [class*="ActivityLog"],
-body:not(.skin-blue) #app [class*="activity"] {
-    color: #101b2a !important;
-}
-
-body:not(.skin-blue) #app [class*="ActivityLog"] > div,
-body:not(.skin-blue) #app [class*="ActivityLogItem"],
-body:not(.skin-blue) #app [class*="activity-row"],
-body:not(.skin-blue) #app [class*="activity_row"] {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 14px !important;
-    margin-bottom: 12px !important;
-    padding: 10px 12px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        0 6px 12px rgba(10, 20, 35, 0.16) !important;
-    opacity: 1 !important;
-}
-
-body:not(.skin-blue) #app [class*="ActivityLog"] *,
-body:not(.skin-blue) #app [class*="ActivityLogItem"] * {
-    color: #101b2a !important;
-    opacity: 1 !important;
-    text-shadow: none !important;
-}
-
-body:not(.skin-blue) #app [class*="ActivityLog"] a,
-body:not(.skin-blue) #app [class*="ActivityLogItem"] a {
-    color: #1d4ed8 !important;
-    font-weight: 900 !important;
-}
-
-/* 3. TAB FILES: DAFTAR FILE & FOLDER 3D RINGKAS + JARAK LEGA */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel,
-body:not(.skin-blue).xpc-files-page #app div:has(> .xpc-file-row),
-body:not(.skin-blue).xpc-files-page #app div:has(> [class*="file_row"]),
-body:not(.skin-blue).xpc-files-page #app div:has(> [class*="file-row"]),
-body:not(.skin-blue).xpc-files-page #app div:has(> [class*="fileRow"]) {
-    background: linear-gradient(180deg, rgba(247, 251, 255, 0.96) 0%, rgba(229, 241, 255, 0.96) 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 16px !important;
-    padding: 12px 10px !important;
-    margin-top: 14px !important;
-    margin-bottom: 18px !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 8px 16px rgba(10, 20, 35, 0.2) !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row,
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"],
-body:not(.skin-blue).xpc-files-page #app [class*="file-row"],
-body:not(.skin-blue).xpc-files-page #app [class*="fileRow"],
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > div:not(:has(.CodeMirror)):not(:has(.monaco-editor)),
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > a {
-    box-sizing: border-box !important;
-    display: flex !important;
-    align-items: center !important;
-    min-height: 48px !important;
-    height: auto !important;
-    margin-top: 0 !important;
-    margin-bottom: 12px !important;
-    padding: 6px 10px !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    color: #101b2a !important;
-    background: linear-gradient(180deg, #ffffff 0%, #ebf3ff 100%) !important;
-    background-image:
-        radial-gradient(circle, rgba(40, 100, 232, 0.11) 1.1px, transparent 1.5px),
-        linear-gradient(180deg, #ffffff 0%, #ebf3ff 100%) !important;
-    background-size: 16px 16px, auto !important;
-    border: 2px solid #101b2a !important;
-    border-radius: 12px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        0 5px 8px rgba(10, 20, 35, 0.16),
-        inset 0 1.5px 0 #ffffff !important;
-    transform: translateY(-1px) !important;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row:last-child,
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"]:last-child,
-body:not(.skin-blue).xpc-files-page #app [class*="file-row"]:last-child,
-body:not(.skin-blue).xpc-files-page #app [class*="fileRow"]:last-child {
-    margin-bottom: 0 !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row *,
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"] *,
-body:not(.skin-blue).xpc-files-page #app [class*="file-row"] *,
-body:not(.skin-blue).xpc-files-page #app [class*="fileRow"] *,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > div:not(:has(.CodeMirror)) *,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > a * {
-    color: #101b2a !important;
-    opacity: 1 !important;
-    text-shadow: none !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row svg,
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"] svg,
-body:not(.skin-blue).xpc-files-page #app [class*="file-row"] svg,
-body:not(.skin-blue).xpc-files-page #app [class*="fileRow"] svg,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > div:not(:has(.CodeMirror)) svg,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > a svg {
-    color: #1e3a5f !important;
-    fill: currentColor !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row:hover,
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"]:hover,
-body:not(.skin-blue).xpc-files-page #app [class*="file-row"]:hover,
-body:not(.skin-blue).xpc-files-page #app [class*="fileRow"]:hover,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > div:not(:has(.CodeMirror)):hover,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel > a:hover {
-    background: linear-gradient(180deg, #fff8cc 0%, #ffe66d 100%) !important;
-    transform: translateY(-2px) !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 7px 12px rgba(10, 20, 35, 0.22) !important;
-}
-
-/* 4. CONSOLE LOG: BINGKAI 3D KOMIK + TEKS LOG TETAP JELAS */
-body:not(.skin-blue).xpc-server-page #app [class*="Console"] > div:has(.xterm),
-body:not(.skin-blue).xpc-server-page #app .xpc-console-frame {
-    background: #111820 !important;
-    border: 3px solid #101b2a !important;
-    border-radius: 16px !important;
-    padding: 6px !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 9px 18px rgba(0, 0, 0, 0.32) !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app [class*="Console"] input[placeholder*="command" i],
-body:not(.skin-blue).xpc-server-page #app [class*="Console"] input[type="text"] {
-    margin-top: 10px !important;
-    background: #ffffff !important;
-    color: #101b2a !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 12px !important;
-    box-shadow: 0 3px 0 #101b2a !important;
-}
-
-/* 5. TAB NETWORK: KARTU ALOKASI / PORT / IP 3D KOMIK BERJARAK */
-body:not(.skin-blue).xpc-server-page #app [class*="AllocationRow"],
-body:not(.skin-blue).xpc-server-page #app [class*="allocation"] {
-    background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 14px !important;
-    margin-bottom: 12px !important;
-    padding: 10px 14px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        0 6px 12px rgba(10, 20, 35, 0.18) !important;
-    opacity: 1 !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app [class*="AllocationRow"] *,
-body:not(.skin-blue).xpc-server-page #app [class*="allocation"] * {
-    color: #101b2a !important;
-    opacity: 1 !important;
-    text-shadow: none !important;
-}
-
-/* 6. TOMBOL AKSI: NEW FILE = BIRU, START = BIRU, RESTART = ABU-ABU, STOP = MERAH */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-actions,
-body:not(.skin-blue).xpc-files-page #app div:has(> a[href*="/files/new"]) {
-    gap: 12px !important;
-    row-gap: 12px !important;
-    margin-bottom: 14px !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app a[href*="/files/new"],
-body:not(.skin-blue).xpc-files-page #app button:has(a[href*="/files/new"]),
-body:not(.skin-blue).xpc-files-page #app .xpc-file-actions a[href*="/files/new"],
-body:not(.skin-blue).xpc-files-page #app .xpc-file-actions button:nth-of-type(2) {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #0d1f47 !important;
-    background: linear-gradient(180deg, #60a5fa 0%, #2563eb 58%, #1d4ed8 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 12px !important;
-    font-weight: 900 !important;
-    box-shadow:
-        0 4px 0 #0d1f47,
-        0 6px 10px rgba(10, 20, 35, 0.25),
-        inset 0 2px 1px rgba(255, 255, 255, 0.45) !important;
-    transform: translateY(-1px) !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app a[href*="/files/new"] *,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-actions a[href*="/files/new"] * {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #0d1f47 !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app div[class*="PowerControls"],
-body:not(.skin-blue).xpc-server-page #app div[class*="power"] {
-    gap: 10px !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app div[class*="PowerControls"] button,
-body:not(.skin-blue).xpc-server-page #app div[class*="power"] button {
-    border: 2.5px solid #101b2a !important;
-    border-radius: 13px !important;
-    font-weight: 900 !important;
-    transform: translateY(-1px) !important;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease !important;
-}
-
-/* Tombol START -> BIRU 3D */
-body:not(.skin-blue).xpc-server-page #app div[class*="PowerControls"] button:first-child,
-body:not(.skin-blue).xpc-server-page #app div[class*="power"] button:first-child {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #0d1f47 !important;
-    background: linear-gradient(180deg, #60a5fa 0%, #2563eb 58%, #1d4ed8 100%) !important;
-    box-shadow:
-        0 4px 0 #0d1f47,
-        0 6px 10px rgba(10, 20, 35, 0.25),
-        inset 0 2px 1px rgba(255, 255, 255, 0.45) !important;
-}
-
-/* Tombol RESTART -> ABU-ABU 3D */
-body:not(.skin-blue).xpc-server-page #app div[class*="PowerControls"] button:nth-child(2),
-body:not(.skin-blue).xpc-server-page #app div[class*="power"] button:nth-child(2) {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #1f2937 !important;
-    background: linear-gradient(180deg, #9ca3af 0%, #6b7280 58%, #4b5563 100%) !important;
-    box-shadow:
-        0 4px 0 #1f2937,
-        0 6px 10px rgba(10, 20, 35, 0.25),
-        inset 0 2px 1px rgba(255, 255, 255, 0.4) !important;
-}
-
-/* Tombol STOP -> MERAH 3D */
-body:not(.skin-blue).xpc-server-page #app div[class*="PowerControls"] button:last-child,
-body:not(.skin-blue).xpc-server-page #app div[class*="power"] button:last-child {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #450a0a !important;
-    background: linear-gradient(180deg, #fb7185 0%, #e11d48 58%, #be123c 100%) !important;
-    box-shadow:
-        0 4px 0 #450a0a,
-        0 6px 10px rgba(10, 20, 35, 0.25),
-        inset 0 2px 1px rgba(255, 255, 255, 0.45) !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app div[class*="PowerControls"] button:hover,
-body:not(.skin-blue).xpc-server-page #app div[class*="power"] button:hover {
-    transform: translateY(-2px) !important;
-    filter: brightness(1.05) !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app div[class*="PowerControls"] button:active,
-body:not(.skin-blue).xpc-server-page #app div[class*="power"] button:active {
-    transform: translateY(2px) !important;
-    box-shadow: 0 1px 0 #101b2a !important;
-}
-
-/* 7. JARAK LEGA ANTAR KARTU / ELEMEN DI HALAMAN SERVER */
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"],
-body:not(.skin-blue).xpc-server-page #app .xpc-metric-card,
-body:not(.skin-blue).xpc-server-page #app .xpc-chart-card {
-    margin-bottom: 16px !important;
-}
-
-/* 8. ADMIN PANEL (body.skin-blue) — 3D KOMIK STABIL & BERJARAK */
-body.skin-blue .main-header .logo,
-body.skin-blue .main-header .navbar {
-    background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%), var(--xpc-accent-gradient) !important;
-    border-bottom: 3.5px solid #101b2a !important;
-    box-shadow: 0 4px 0 rgba(16, 27, 42, 0.28) !important;
-}
-
-body.skin-blue .box,
-body.skin-blue .small-box,
-body.skin-blue .info-box,
-body.skin-blue .nav-tabs-custom {
-    background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%) !important;
-    border: 3px solid #101b2a !important;
-    border-radius: 16px !important;
-    margin-bottom: 18px !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 8px 16px rgba(10, 20, 35, 0.18) !important;
-}
-
-body.skin-blue .box-header {
-    color: #ffffff !important;
-    background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 55%), var(--xpc-accent-gradient) !important;
-    border-bottom: 3px solid #101b2a !important;
-    border-radius: 13px 13px 0 0 !important;
-    text-shadow: 1.5px 1.5px 0 #101b2a !important;
-}
-
-body.skin-blue .box-header .box-title {
-    color: #ffffff !important;
-    font-weight: 900 !important;
-}
-
-body.skin-blue .sidebar-menu > li {
-    margin-bottom: 12px !important;
-}
-
-body.skin-blue .sidebar-menu > li > a {
-    background: linear-gradient(180deg, #ffffff 0%, #e7f0fb 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 13px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        0 6px 10px rgba(16, 27, 42, 0.18),
-        inset 0 2px 0 #ffffff !important;
-}
-
-body.skin-blue .sidebar-menu > li.active > a,
-body.skin-blue .sidebar-menu > li.menu-open > a {
-    color: #ffffff !important;
-    text-shadow: 1.5px 1.5px 0 #101b2a !important;
-    background: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0) 50%), var(--xpc-accent-gradient) !important;
-}
-
-
-/* =========================================================================
-   XS-PEDIA COMIC v1.5.5 — HOTFIX STABILITAS & 3D
-   (Startup Command / Kotak Hitam, Activity Log, Files 3D, Console Log, Network)
-   ========================================================================= */
-
-/* 1. FIX AREA HITAM (Startup Command, Blok Kode, Kotak Gelap) */
-body:not(.skin-blue).xpc-server-page #app .bg-black,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-900,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-950,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-900,
-body:not(.skin-blue).xpc-server-page #app .bg-gray-950,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] .bg-black,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] pre,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] code {
-    background: #131d2b !important;
-    background-color: #131d2b !important;
-    color: #f8fafc !important;
-    -webkit-text-fill-color: #f8fafc !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 12px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        inset 0 2px 4px rgba(0, 0, 0, 0.45) !important;
-    opacity: 1 !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app .bg-black *,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-900 *,
-body:not(.skin-blue).xpc-server-page #app .bg-neutral-950 *,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] pre *,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] code * {
-    color: #f8fafc !important;
-    -webkit-text-fill-color: #f8fafc !important;
-    opacity: 1 !important;
-}
-
-/* 2. FIX TAB ACTIVITY -> Semua Teks Gelap Tajam + Kartu 3D Berjarak */
-body:not(.skin-blue).xpc-activity-page #app [class*="ContentBox"] > div > div,
-body:not(.skin-blue).xpc-activity-page #app div[class*="grid"] > div.flex,
-body:not(.skin-blue) #app div:has(> div > img[src*="gravatar"]),
-body:not(.skin-blue) #app div:has(> div > div > svg + span):has(span[title]) {
-    background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 14px !important;
-    margin-bottom: 12px !important;
-    padding: 12px 14px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        0 6px 12px rgba(10, 20, 35, 0.16) !important;
-    opacity: 1 !important;
-}
-
-body:not(.skin-blue).xpc-activity-page #app *,
-body:not(.skin-blue) #app div:has(> div > img[src*="gravatar"]) * {
-    color: #101b2a !important;
-    -webkit-text-fill-color: #101b2a !important;
-    opacity: 1 !important;
-    text-shadow: none !important;
-}
-
-body:not(.skin-blue).xpc-activity-page #app strong,
-body:not(.skin-blue).xpc-activity-page #app code,
-body:not(.skin-blue).xpc-activity-page #app a,
-body:not(.skin-blue).xpc-activity-page #app span[class*="font-mono"],
-body:not(.skin-blue) #app div:has(> div > img[src*="gravatar"]) strong,
-body:not(.skin-blue) #app div:has(> div > img[src*="gravatar"]) code {
-    color: #1d4ed8 !important;
-    -webkit-text-fill-color: #1d4ed8 !important;
-    font-weight: 800 !important;
-}
-
-/* 3. FIX TAB FILES -> Item File & Folder Menjadi Kartu 3D Komik Terpisah & Berjarak */
-body:not(.skin-blue).xpc-files-page #app div:has(> div > a[href*="/files/edit"]),
-body:not(.skin-blue).xpc-files-page #app div:has(> a[href*="/files#"]),
-body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 4px 0 !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app div:has(> a[href*="/files/edit"]),
-body:not(.skin-blue).xpc-files-page #app div:has(> a[href*="/files#"]),
-body:not(.skin-blue).xpc-files-page #app div[class*="style_file_row"],
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row {
-    display: flex !important;
-    align-items: center !important;
-    background: linear-gradient(180deg, #ffffff 0%, #ebf3ff 100%) !important;
-    background-image:
-        radial-gradient(circle, rgba(40, 100, 232, 0.12) 1.1px, transparent 1.5px),
-        linear-gradient(180deg, #ffffff 0%, #ebf3ff 100%) !important;
-    background-size: 16px 16px, auto !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 14px !important;
-    margin-bottom: 12px !important;
-    padding: 8px 12px !important;
-    min-height: 50px !important;
-    box-shadow:
-        0 4px 0 #101b2a,
-        0 6px 10px rgba(10, 20, 35, 0.18),
-        inset 0 2px 0 #ffffff !important;
-    transform: translateY(-1px) !important;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app div:has(> a[href*="/files/edit"]):hover,
-body:not(.skin-blue).xpc-files-page #app div:has(> a[href*="/files#"]):hover,
-body:not(.skin-blue).xpc-files-page #app div[class*="style_file_row"]:hover,
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row:hover {
-    background: linear-gradient(180deg, #fff8cc 0%, #ffe66d 100%) !important;
-    transform: translateY(-2px) !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 8px 14px rgba(10, 20, 35, 0.24) !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app div:has(> a[href*="/files/edit"]) *,
-body:not(.skin-blue).xpc-files-page #app div:has(> a[href*="/files#"]) * {
-    color: #101b2a !important;
-    opacity: 1 !important;
-}
-
-/* 4. FIX CONSOLE LOG -> Bingkai Terminal Hitam 3D Komik + Input Command 3D */
-body:not(.skin-blue).xpc-server-page #app div:has(> div > .xterm),
-body:not(.skin-blue).xpc-server-page #app div:has(> .xterm),
-body:not(.skin-blue).xpc-server-page #app .xterm-viewport {
-    border-radius: 14px !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app div:has(> div > .xterm) {
-    background: #111820 !important;
-    border: 3.5px solid #101b2a !important;
-    border-radius: 18px !important;
-    padding: 8px !important;
-    margin-bottom: 14px !important;
-    box-shadow:
-        0 6px 0 #101b2a,
-        0 10px 20px rgba(0, 0, 0, 0.35) !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app div:has(> div > .xterm) input,
-body:not(.skin-blue).xpc-server-page #app input[placeholder*="command" i] {
-    background: #ffffff !important;
-    color: #101b2a !important;
-    -webkit-text-fill-color: #101b2a !important;
-    border: 2.5px solid #101b2a !important;
-    border-radius: 12px !important;
-    margin-top: 8px !important;
-    box-shadow: 0 3px 0 #101b2a !important;
-}
-
-/* 5. FIX TAB NETWORK -> Kartu Alokasi IP, Port, Notes & Tombol 3D Komik Berjarak */
-body:not(.skin-blue).xpc-network-page #app [class*="TitledGreyBox"],
-body:not(.skin-blue).xpc-network-page #app [class*="ContentBox"] > div > div:has(code),
-body:not(.skin-blue).xpc-network-page #app [class*="ContentBox"] > div > div:has(textarea) {
-    background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%) !important;
-    border: 3px solid #101b2a !important;
-    border-radius: 16px !important;
-    margin-bottom: 16px !important;
-    padding: 14px !important;
-    box-shadow:
-        0 5px 0 #101b2a,
-        0 8px 16px rgba(10, 20, 35, 0.2),
-        inset 0 2px 0 #ffffff !important;
-}
-
-body:not(.skin-blue).xpc-network-page #app code {
-    background: #e2e8f0 !important;
-    color: #101b2a !important;
-    -webkit-text-fill-color: #101b2a !important;
-    border: 2px solid #101b2a !important;
-    border-radius: 8px !important;
-    padding: 3px 8px !important;
-    font-weight: 900 !important;
-    box-shadow: 0 2px 0 #101b2a !important;
-}
-
-body:not(.skin-blue).xpc-network-page #app p,
-body:not(.skin-blue).xpc-network-page #app span,
-body:not(.skin-blue).xpc-network-page #app label,
-body:not(.skin-blue).xpc-network-page #app h2,
-body:not(.skin-blue).xpc-network-page #app h3 {
-    color: #101b2a !important;
-    opacity: 1 !important;
-}
-
-
-/* =========================================================================
-   XS-PEDIA COMIC v1.5.6 — HOTFIX PATCH
-   ========================================================================= */
-
-/* 1. HEADER TOPBAR PUTIH SOLID & MENGIKUTI WARNA AKSEN SISTEM */
-body:not(.skin-blue) .xpc-comic-topbar {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    border-bottom: 3px solid var(--xpc-blue, #2864e8) !important;
-    box-shadow: 0 4px 0 #111827 !important;
-    opacity: 1 !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar .font-header,
-body:not(.skin-blue) .xpc-comic-topbar a.xpc-brand-link {
-    color: var(--xpc-blue, #2864e8) !important;
-    text-shadow: 1px 1px 0 #111827 !important;
-}
-
-body:not(.skin-blue) .xpc-comic-topbar svg {
-    color: #111827 !important;
-}
-
-/* 2. PERBAIKI AREA HITAM / GELAP (Startup Command, Server ID, Node Badge) */
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] pre,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] code,
-body:not(.skin-blue).xpc-server-page #app [class*="startup"] pre,
-body:not(.skin-blue).xpc-server-page #app [class*="startup"] code {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
-    border: 2.5px solid #111827 !important;
-    border-radius: 10px !important;
-    box-shadow: 0 3px 0 #111827 !important;
-    text-shadow: none !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] pre *,
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] code * {
-    background: transparent !important;
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
-}
-
-/* Header Card (SFTP DETAILS, STARTUP COMMAND, dll) ikuti warna sistem */
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] > div:first-child {
-    background: var(--xpc-accent-gradient, var(--xpc-blue, #2864e8)) !important;
-    border-bottom: 2.5px solid #111827 !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app [class*="TitledGreyBox"] > div:first-child p {
-    color: #ffffff !important;
-    text-shadow: 1px 1px 0 #111827 !important;
-}
-
-/* 3. TOMBOL POWER: START (BIRU), RESTART (ABU-ABU), STOP (MERAH) */
-body:not(.skin-blue).xpc-server-page #app div:has(> button:nth-child(3)) button:nth-child(1),
-body:not(.skin-blue).xpc-server-page #app button.xpc-power-start {
-    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%) !important;
-    color: #ffffff !important;
-    border: 2.5px solid #111827 !important;
-    box-shadow: 0 4px 0 #111827 !important;
-    text-shadow: 1px 1px 0 #111827 !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app div:has(> button:nth-child(3)) button:nth-child(2),
-body:not(.skin-blue).xpc-server-page #app button.xpc-power-restart {
-    background: linear-gradient(180deg, #9ca3af 0%, #4b5563 100%) !important;
-    color: #ffffff !important;
-    border: 2.5px solid #111827 !important;
-    box-shadow: 0 4px 0 #111827 !important;
-    text-shadow: 1px 1px 0 #111827 !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app div:has(> button:nth-child(3)) button:nth-child(3),
-body:not(.skin-blue).xpc-server-page #app button.xpc-power-stop {
-    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%) !important;
-    color: #ffffff !important;
-    border: 2.5px solid #111827 !important;
-    box-shadow: 0 4px 0 #111827 !important;
-    text-shadow: 1px 1px 0 #111827 !important;
-}
-
-body:not(.skin-blue).xpc-server-page #app button.xpc-power-start:active,
-body:not(.skin-blue).xpc-server-page #app button.xpc-power-restart:active,
-body:not(.skin-blue).xpc-server-page #app button.xpc-power-stop:active {
-    transform: translateY(3px) !important;
-    box-shadow: 0 1px 0 #111827 !important;
-}
-
-/* 4. TAB NETWORK: SEMUA KOTAK (HOSTNAME, PORT, NOTES, PRIMARY) JADI 3D */
-body:not(.skin-blue).xpc-network-page #app [class*="GreyRowBox"],
-body:not(.skin-blue).xpc-network-page #app [class*="ContentBox"] > div > div {
-    background: #ffffff !important;
-    border: 2.5px solid #111827 !important;
-    border-radius: 14px !important;
-    box-shadow: 0 4px 0 #111827 !important;
-}
-
-body:not(.skin-blue).xpc-network-page #app code,
-body:not(.skin-blue).xpc-network-page #app textarea,
-body:not(.skin-blue).xpc-network-page #app input {
-    background: #ffffff !important;
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
-    border: 2.5px solid #111827 !important;
-    border-radius: 10px !important;
-    box-shadow: 0 3px 0 #111827 !important;
-    padding: 6px 10px !important;
-}
-
-/* 5. TAB FILES: PERKECIL KOTAK BARIS FILE & FOLDER AGAR RINGKAS */
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row,
-body:not(.skin-blue).xpc-files-page #app [class*="fileRow"],
-body:not(.skin-blue).xpc-files-page #app [class*="file_row"] {
-    padding: 6px 12px !important;
-    min-height: 44px !important;
-    margin-bottom: 8px !important;
-    border-radius: 11px !important;
-    border-width: 2px !important;
-    box-shadow: 0 3px 0 #111827 !important;
-    max-width: 100% !important;
-}
-
-body:not(.skin-blue).xpc-files-page #app .xpc-file-row [class*="details"],
-body:not(.skin-blue).xpc-files-page #app [class*="fileRow"] [class*="details"] {
-    padding-top: 2px !important;
-    padding-bottom: 2px !important;
-    font-size: 13px !important;
-}
-
-
-/* ==========================================================================
-   XS-PEDIA COMIC THEME — STABILIZATION & UNIVERSAL COMIC BUTTONS PATCH
-   Fixes light/dark contrast issues on Server, Dashboard & Admin pages,
-   and applies consistent 3D comic-book styling to all buttons.
-   ========================================================================== */
-
-/* 1. Stabilize Page Backgrounds & Prevent Invisible Light-on-Light Text */
-body:not(.skin-blue) h1,
-body:not(.skin-blue) h2,
-body:not(.skin-blue) h3,
-body:not(.skin-blue) h4,
-body:not(.skin-blue) [class*="PageContentBlock"] h1,
-body:not(.skin-blue) [class*="PageContentBlock"] h2,
-body:not(.skin-blue) [class*="PageContentBlock"] h3 {
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
-    font-weight: 900 !important;
-}
-
-body:not(.skin-blue) #app > div > div > p,
-body:not(.skin-blue) #app [class*="PageContentBlock"] > p,
-body:not(.skin-blue) #app [class*="PageContentBlock"] label,
-body:not(.skin-blue) #app [class*="SubNavigation"] + div h1,
-body:not(.skin-blue) #app [class*="SubNavigation"] + div h2,
-body:not(.skin-blue) #app .text-neutral-100,
-body:not(.skin-blue) #app .text-neutral-200,
-body:not(.skin-blue) #app .text-neutral-300,
-body:not(.skin-blue) #app .text-neutral-400,
-body:not(.skin-blue) #app .text-gray-100,
-body:not(.skin-blue) #app .text-gray-200,
-body:not(.skin-blue) #app .text-gray-300,
-body:not(.skin-blue) #app .text-gray-400 {
-    color: #1e293b !important;
-    -webkit-text-fill-color: #1e293b !important;
-}
-
-/* Keep light text strictly inside dark cards (e.g. server row / empty card) */
-body:not(.skin-blue) #app [class*="GreyRowBox"],
-body:not(.skin-blue) #app [class*="GreyRowBox"] *,
-body:not(.skin-blue) #app [class*="ServerRow"],
-body:not(.skin-blue) #app [class*="ServerRow"] *,
-body:not(.skin-blue) #app .bg-neutral-700,
-body:not(.skin-blue) #app .bg-neutral-700 *,
-body:not(.skin-blue) #app .bg-neutral-800,
-body:not(.skin-blue) #app .bg-neutral-800 *,
-body:not(.skin-blue) #app .bg-gray-700,
-body:not(.skin-blue) #app .bg-gray-700 *,
-body:not(.skin-blue) #app .bg-gray-800,
-body:not(.skin-blue) #app .bg-gray-800 * {
-    color: #f8fafc !important;
-    -webkit-text-fill-color: #f8fafc !important;
-}
-
-/* Comic border & shadow on dark cards for visual stability */
-body:not(.skin-blue) #app [class*="GreyRowBox"],
-body:not(.skin-blue) #app [class*="ServerRow"],
-body:not(.skin-blue) #app .bg-neutral-700.rounded,
-body:not(.skin-blue) #app .bg-gray-700.rounded {
-    border: 2.5px solid #111827 !important;
-    border-radius: 14px !important;
-    box-shadow: 4px 4px 0 #111827 !important;
-}
-
-/* 2. Universal Comic-Book Button Style (All Buttons & Link-Buttons) */
-body:not(.skin-blue) button:not([role="switch"]):not([class*="Toggle"]),
-body:not(.skin-blue) a[role="button"],
-body:not(.skin-blue) a[class*="Button"],
-body:not(.skin-blue) input[type="submit"],
-body:not(.skin-blue) input[type="button"],
-body:not(.skin-blue) .btn {
-    border: 2.5px solid #111827 !important;
-    border-radius: 12px !important;
-    box-shadow: 0 3.5px 0 #111827 !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.01em !important;
-    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease !important;
-    cursor: pointer !important;
-}
-
-body:not(.skin-blue) button:not([role="switch"]):not([class*="Toggle"]):hover,
-body:not(.skin-blue) a[role="button"]:hover,
-body:not(.skin-blue) a[class*="Button"]:hover,
-body:not(.skin-blue) input[type="submit"]:hover,
-body:not(.skin-blue) input[type="button"]:hover,
-body:not(.skin-blue) .btn:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4.5px 0 #111827 !important;
-    filter: brightness(1.04) !important;
-}
-
-body:not(.skin-blue) button:not([role="switch"]):not([class*="Toggle"]):active,
-body:not(.skin-blue) a[role="button"]:active,
-body:not(.skin-blue) a[class*="Button"]:active,
-body:not(.skin-blue) input[type="submit"]:active,
-body:not(.skin-blue) input[type="button"]:active,
-body:not(.skin-blue) .btn:active {
-    transform: translateY(2.5px) !important;
-    box-shadow: 0 1px 0 #111827 !important;
-}
-
-/* Fix invisible text on Primary / Blue Buttons (like inside "Belum ada server") */
-body:not(.skin-blue) button.bg-primary-500,
-body:not(.skin-blue) button.bg-primary-600,
-body:not(.skin-blue) button.bg-blue-500,
-body:not(.skin-blue) button.bg-blue-600,
-body:not(.skin-blue) button[class*="primary"],
-body:not(.skin-blue) a.bg-primary-500,
-body:not(.skin-blue) a.bg-primary-600,
-body:not(.skin-blue) a.bg-blue-500,
-body:not(.skin-blue) a.bg-blue-600,
-body:not(.skin-blue) a[class*="Button__Primary"],
-body:not(.skin-blue) .btn-primary {
-    background-color: #2864e8 !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-body:not(.skin-blue) button.bg-primary-500 *,
-body:not(.skin-blue) button.bg-primary-600 *,
-body:not(.skin-blue) button.bg-blue-500 *,
-body:not(.skin-blue) button.bg-blue-600 *,
-body:not(.skin-blue) a.bg-primary-500 *,
-body:not(.skin-blue) a.bg-blue-600 *,
-body:not(.skin-blue) a[class*="Button__Primary"] * {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-/* Comic Danger / Red Buttons */
-body:not(.skin-blue) button.bg-red-500,
-body:not(.skin-blue) button.bg-red-600,
-body:not(.skin-blue) button[class*="danger"],
-body:not(.skin-blue) .btn-danger {
-    background-color: #ef4444 !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-/* Comic Success / Green Buttons */
-body:not(.skin-blue) button.bg-green-500,
-body:not(.skin-blue) button.bg-green-600,
-body:not(.skin-blue) .btn-success {
-    background-color: #10b981 !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-/* 3. Stabilize Admin Dropdown Menu & Navigation Bar */
-body:not(.skin-blue) [role="menu"],
-body:not(.skin-blue) [class*="DropdownMenu"] {
-    border: 2.5px solid #111827 !important;
-    border-radius: 14px !important;
-    box-shadow: 4px 4px 0 #111827 !important;
-}
-
-/* Comic style on toggle switch track */
-body:not(.skin-blue) button[role="switch"],
-body:not(.skin-blue) [class*="Toggle"] > input + label {
-    border: 2px solid #111827 !important;
-    box-shadow: 0 2px 0 #111827 !important;
-}
-
-/* Keep footer readable on light background */
-body:not(.skin-blue) footer,
-body:not(.skin-blue) footer p,
-body:not(.skin-blue) [class*="Footer"] {
-    color: #334155 !important;
-    -webkit-text-fill-color: #334155 !important;
-}
-
-
-/* ===== XS-PEDIA COMIC 1.6.0: tanpa latar putih, kotak & tombol komik ===== */
 html body:not(.skin-blue):not(#_):not(#_):not(.xpc-wallpaper-active) {
     background-color:#142b40 !important;
     background-image:radial-gradient(circle,rgba(105,212,235,.14) 1.4px,transparent 1.8px) !important;
     background-size:25px 25px !important;
 }
-html body:not(.skin-blue):not(#_):not(#_) #app > div, html body:not(.skin-blue):not(#_):not(#_) #app > div > div:not(.xpc-comic-topbar), html body:not(.skin-blue):not(#_):not(#_) main, html body:not(.skin-blue):not(#_):not(#_) [class*="PageContentBlock"], html body:not(.skin-blue):not(#_):not(#_) [class*="ContentContainer"] {
-    background-color:transparent !important; background-image:none !important; box-shadow:none !important;
-}
-html body:not(.skin-blue):not(#_):not(#_) #app > div > div:not(.xpc-comic-topbar) { border-bottom:0 !important; }
 
-/* Teks di atas latar gelap */
-html body:not(.skin-blue):not(#_):not(#_) :is(h1,h2,h3,h4) { color:#ffd02f !important; -webkit-text-fill-color:#ffd02f !important; text-shadow:2px 2px 0 #111827 !important; }
-html body:not(.skin-blue):not(#_):not(#_) :is(p,label,footer,footer *,[class*="text-neutral-"],[class*="text-gray-"]) { color:#e2eefb !important; -webkit-text-fill-color:#e2eefb !important; }
+/* ===== XS-PEDIA COMIC 1.8.0 (skin bersih, warna lewat token panel) ===== */
+html:root, html.dark {
+  color-scheme:dark;
+  --background:#142b40; --foreground:#f1f6fd;
+  --card:#1d3a56; --card-foreground:#f1f6fd;
+  --popover:#27496a; --popover-foreground:#f1f6fd;
+  --muted:#16314a; --muted-foreground:#b9cde2;
+  --secondary:#2f5274; --secondary-foreground:#fff;
+  --primary:var(--xpc-user-accent,#2864e8); --primary-foreground:#fff;
+  --accent:#ffd02f; --accent-foreground:#111827;
+  --border:#08131f; --input:#08131f; --ring:#69d4eb;
+}
+html, body { max-width:100%; overflow-x:clip; }
+body { background-color:#142b40; background-image:radial-gradient(circle,rgba(105,212,235,.13) 1.4px,transparent 1.8px); background-size:25px 25px; }
+body:not(.xpc-wallpaper-active) #app { background:transparent; }
 
-/* Kotak server & panel: kertas komik */
-html body:not(.skin-blue):not(#_):not(#_) :is([class*="GreyRowBox"],[class*="ServerRow"],a[href^="/server/"],[class*="border-dashed"],[class*="TitledGreyBox"],[data-slot="card"],.bg-white) {
-    background-color:#fffaf0 !important;
-    background-image:radial-gradient(circle,rgba(40,100,232,.14) 1.2px,transparent 1.6px) !important;
-    background-size:14px 14px !important;
-    border:3px solid #111827 !important; border-radius:16px !important;
-    box-shadow:6px 6px 0 #05101c !important;
-}
-html body:not(.skin-blue):not(#_):not(#_) :is([class*="GreyRowBox"],[class*="ServerRow"],a[href^="/server/"],[class*="border-dashed"],[class*="TitledGreyBox"],[data-slot="card"],.bg-white) :is(h1,h2,h3,h4,p,span,label,div,small) {
-    color:#111827 !important; -webkit-text-fill-color:#111827 !important; text-shadow:none !important;
-}
+/* Cegah isi keluar layar */
+#app *, #app *::before, #app *::after { box-sizing:border-box; }
+#app :is(div,section,main,form,fieldset) { min-width:0; }
+#app :is(pre,pre code) { white-space:pre-wrap!important; overflow-wrap:anywhere; max-width:100%; }
+#app :is(p,h1,h2,h3,a,code,span) { overflow-wrap:break-word; }
+#app :is(img,svg,canvas,video) { max-width:100%; }
+#app :is(input,select,textarea) { max-width:100%; }
 
-/* Semua tombol bergaya komik */
-html body:not(.skin-blue):not(#_):not(#_) :is(button:not([role="switch"]),a[role="button"],a[class*="Button"],input[type="submit"],input[type="button"],.btn) {
-    border:3px solid #111827 !important; border-radius:12px !important;
-    box-shadow:0 4px 0 #05101c,inset 0 2px 0 rgba(255,255,255,.45) !important;
-    background-color:#ffd02f !important; background-image:none !important;
-    color:#111827 !important; -webkit-text-fill-color:#111827 !important;
-    text-shadow:none !important; font-weight:900 !important;
-    transform:none !important; touch-action:manipulation;
-    transition:transform .08s,box-shadow .08s,filter .08s !important;
-}
-html body:not(.skin-blue):not(#_):not(#_) :is(button,a[role="button"],.btn) :is(span,div,svg) { color:inherit !important; -webkit-text-fill-color:currentColor !important; }
-html body:not(.skin-blue):not(#_):not(#_) :is(button[class*="primary"],button[class*="blue-"],a[class*="primary"],a[class*="blue-"],button[type="submit"],.xpc-power-start) {
-    background-color:#2864e8 !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
-}
-html body:not(.skin-blue):not(#_):not(#_) :is(button[class*="danger"],button[class*="red-"],button[class*="destructive"],.xpc-power-stop) {
-    background-color:#e5383b !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
-}
-html body:not(.skin-blue):not(#_):not(#_) :is(button:not([role="switch"]),a[role="button"],a[class*="Button"],input[type="submit"],.btn):active {
-    transform:translateY(3px) !important; box-shadow:0 1px 0 #05101c !important;
-}
-html body:not(.skin-blue):not(#_):not(#_) :is(button,a):disabled { opacity:.55 !important; }
-html body:not(.skin-blue):not(#_):not(#_) :is(button,a,input,select):focus-visible { outline:3px solid #69d4eb !important; outline-offset:3px !important; }
+#app :is(h1,h2,h3) { font-weight:900; text-shadow:none; }
 
-/* Menu navigasi/admin yang berupa tautan */
-html body:not(.skin-blue):not(#_):not(#_) :is(nav,[role="menu"],[class*="SubNavigation"]) a {
-    background-color:#fffaf0 !important; color:#111827 !important; -webkit-text-fill-color:#111827 !important;
-    border:2.5px solid #111827 !important; border-radius:12px !important; box-shadow:0 3px 0 #05101c !important;
-    margin:0 4px 8px 0;
-}
-html body:not(.skin-blue):not(#_):not(#_) :is(nav,[role="menu"],[class*="SubNavigation"]) a:is([aria-current="page"],.active) { background-color:#ffd02f !important; }
+/* Panel komik: hanya kartu asli panel, tidak bertumpuk */
+#app .bg-card:not(a):not(button) { border:3px solid #08131f; border-radius:14px; box-shadow:4px 4px 0 #05101c; }
+#app a.bg-card { border:3px solid #08131f; border-radius:14px; box-shadow:4px 4px 0 #05101c; }
+#app .bg-card .bg-card { border-width:2px; box-shadow:none; }
+#app .bg-card > .bg-muted:first-child { border-radius:11px 11px 0 0; border-bottom:3px solid #08131f; background:#ffd02f; }
+#app .bg-card > .bg-muted:first-child :is(h2,h3,p,span,svg) { color:#111827; }
 
-/* ===== XS-PEDIA COMIC 1.7.0: navbar geser & kartu informasi ===== */
-html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) {display:block!important;width:100%!important;overflow:visible!important;background:#0f2236!important;border:0!important;border-bottom:3px solid #05101c!important;border-radius:0!important;box-shadow:none!important;padding:0!important;height:auto!important;opacity:1!important;visibility:visible!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > button {display:none!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div {display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:12px 14px 16px!important;margin:0!important;max-width:100%!important;background:transparent!important;border:0!important;box-shadow:none!important;height:auto!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > span:last-child {display:none!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > a[data-nav-item] {display:inline-flex!important;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:10px 16px!important;white-space:nowrap!important;background:#fffaf0!important;color:#111827!important;-webkit-text-fill-color:#111827!important;border:3px solid #05101c!important;border-radius:12px!important;box-shadow:0 4px 0 #05101c!important;font-weight:900!important;text-shadow:none!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > a[data-nav-item]:is([data-status="active"],[aria-current="page"],.active) {background:#ffd02f!important}
-html body:not(.skin-blue):not(#_):not(#_) #xpc-server-menu-root,
-html body:not(.skin-blue):not(#_):not(#_) .xpc-server-drawer,
-html body:not(.skin-blue):not(#_):not(#_) .xpc-server-menu-backdrop {display:none!important}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 {gap:14px!important;padding:2px 4px 6px 0}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div {--c:#2864e8;position:relative!important;min-width:0;display:flex!important;align-items:center;gap:8px;padding:0 0 12px!important;overflow:hidden!important;background:#fffaf0!important;border:3px solid #05101c!important;border-radius:14px!important;box-shadow:4px 4px 0 #05101c!important}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(2) {--c:#7c3aed}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(3) {--c:#e5383b}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(4) {--c:#0e8a5f}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(5) {--c:#c2540a}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(n+6) {--c:#0e7490}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:last-child:nth-child(odd) {grid-column:1/-1!important}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div * {background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;margin:0!important;padding:0!important;opacity:1!important}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div *::before,
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div *::after,
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div::before,
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div::after {content:none!important}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div > div:not(:last-child) {display:none!important}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div > div:last-child {flex:1;min-width:0;width:100%}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div p:first-child {background:var(--c)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:12px!important;font-weight:900!important;padding:7px 12px!important;border-bottom:3px solid #05101c!important;margin-bottom:8px!important}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div p:nth-child(2) {color:#111827!important;-webkit-text-fill-color:#111827!important;font-size:21px!important;font-weight:900!important;padding:0 12px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div span {display:block;color:#475569!important;-webkit-text-fill-color:#475569!important;font-size:12px!important;padding:0 12px!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) {background:#fffaf0!important;border:3px solid #05101c!important;border-radius:14px!important;box-shadow:4px 4px 0 #05101c!important;padding:0!important;overflow:hidden!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) > div {background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) > div:first-child {display:flex!important;justify-content:space-between;align-items:center;padding:10px 14px!important;background:#ffd02f!important;border-bottom:3px solid #05101c!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) h3 {color:#111827!important;-webkit-text-fill-color:#111827!important;text-shadow:none!important;margin:0!important;font-size:15px!important}
-html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) > div:last-child {padding:10px!important}
-html body:not(.skin-blue):not(#_):not(#_) button *,
-html body:not(.skin-blue):not(#_):not(#_) a[data-nav-item] * {text-shadow:none!important}
+/* Tombol */
+#app button:not([role="switch"]):not([role="checkbox"]):not([role^="menuitem"]):not([role="option"]), #app a[role="button"] { border:2.5px solid #05101c; border-radius:11px; box-shadow:0 3px 0 #05101c; font-weight:800; text-shadow:none; }
+#app button:not([role="switch"]):active { transform:translateY(2px); box-shadow:0 1px 0 #05101c; }
+#app :is(button,a,input,select,textarea):focus-visible { outline:3px solid #69d4eb; outline-offset:2px; }
+
+/* Input */
+#app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea) { background-color:#0f2236; color:#f1f6fd; border:2.5px solid #05101c; border-radius:10px; }
+#app ::placeholder { color:#8fa9c4; }
+
+/* Bar atas */
+#app .xpc-comic-topbar { background:#0f2236; border-bottom:4px solid #05101c; }
+#app .xpc-comic-topbar .font-header { color:#ffd02f; text-shadow:2px 2px 0 #05101c; }
+
+/* Navbar geser */
+#app div:has(> button[aria-controls] + div > a[data-nav-item]) { display:block; width:100%; overflow:hidden; background:#0f2236; border-bottom:3px solid #05101c; border-radius:0; box-shadow:none; padding:0; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item]) > button, #app div:has(> button[aria-controls] + div > a[data-nav-item]) > div > span:last-child { display:none!important; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item]) > div { display:flex!important; flex-direction:row!important; flex-wrap:nowrap; justify-content:flex-start; gap:10px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; padding:12px 14px 15px; margin:0; max-width:100%; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item]) > div > a[data-nav-item] { display:inline-flex!important; flex:0 0 auto; margin:0!important; padding:9px 15px; white-space:nowrap; background:#27496a; color:#fff; border:2.5px solid #05101c; border-radius:11px; box-shadow:0 3px 0 #05101c!important; font-weight:900; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item]) > div > a[data-nav-item]:is([data-status="active"],[aria-current="page"],.active) { background:#ffd02f; color:#111827; }
+
+/* Kartu informasi server */
+#app div.grid.grid-cols-6 { gap:12px; }
+#app div.grid.grid-cols-6 > div { border:3px solid #08131f; border-radius:14px; box-shadow:4px 4px 0 #05101c; background:#1d3a56; overflow:hidden; }
+#app div.grid.grid-cols-6 > div:last-child:nth-child(odd) { grid-column:1/-1; }
+#app div.grid.grid-cols-6 p:first-of-type { color:#ffd02f; font-weight:900; font-size:12px; }
+#app div.grid.grid-cols-6 p:nth-of-type(2) { color:#fff; font-weight:900; font-size:20px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

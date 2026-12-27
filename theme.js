@@ -610,8 +610,8 @@
             if (frame) frame.classList.add('xpc-console-frame');
         });
 
-        markServerNavigation();
-        softenGreyPanels();
+        // markServerNavigation(); dinonaktifkan: mengubah warna/menu secara paksa
+        // softenGreyPanels(); dinonaktifkan: mengubah warna/menu secara paksa
         fixFileManagerControls();
     }
 
@@ -880,7 +880,7 @@
         markClientTopbar();
         fixFileManagerControls();
         markFileManagerElements();
-        fixButtonContrast();
+        // fixButtonContrast(); dinonaktifkan: mengubah warna/menu secara paksa
         if (!document.body.classList.contains('skin-blue')) applyBrandLogo();
     }
 
