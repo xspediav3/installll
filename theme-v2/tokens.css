@@ -773,3 +773,39 @@ html body:not(.skin-blue):not(#_):not(#_) :is(nav,[role="menu"],[class*="SubNavi
     margin:0 4px 8px 0;
 }
 html body:not(.skin-blue):not(#_):not(#_) :is(nav,[role="menu"],[class*="SubNavigation"]) a:is([aria-current="page"],.active) { background-color:#ffd02f !important; }
+
+/* ===== XS-PEDIA COMIC 1.7.0: navbar geser & kartu informasi ===== */
+html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) {display:block!important;width:100%!important;overflow:visible!important;background:#0f2236!important;border:0!important;border-bottom:3px solid #05101c!important;border-radius:0!important;box-shadow:none!important;padding:0!important;height:auto!important;opacity:1!important;visibility:visible!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > button {display:none!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div {display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:12px 14px 16px!important;margin:0!important;max-width:100%!important;background:transparent!important;border:0!important;box-shadow:none!important;height:auto!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > span:last-child {display:none!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > a[data-nav-item] {display:inline-flex!important;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:10px 16px!important;white-space:nowrap!important;background:#fffaf0!important;color:#111827!important;-webkit-text-fill-color:#111827!important;border:3px solid #05101c!important;border-radius:12px!important;box-shadow:0 4px 0 #05101c!important;font-weight:900!important;text-shadow:none!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > a[data-nav-item]:is([data-status="active"],[aria-current="page"],.active) {background:#ffd02f!important}
+html body:not(.skin-blue):not(#_):not(#_) #xpc-server-menu-root,
+html body:not(.skin-blue):not(#_):not(#_) .xpc-server-drawer,
+html body:not(.skin-blue):not(#_):not(#_) .xpc-server-menu-backdrop {display:none!important}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 {gap:14px!important;padding:2px 4px 6px 0}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div {--c:#2864e8;position:relative!important;min-width:0;display:flex!important;align-items:center;gap:8px;padding:0 0 12px!important;overflow:hidden!important;background:#fffaf0!important;border:3px solid #05101c!important;border-radius:14px!important;box-shadow:4px 4px 0 #05101c!important}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(2) {--c:#7c3aed}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(3) {--c:#e5383b}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(4) {--c:#0e8a5f}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(5) {--c:#c2540a}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:nth-child(n+6) {--c:#0e7490}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div:last-child:nth-child(odd) {grid-column:1/-1!important}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div * {background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;margin:0!important;padding:0!important;opacity:1!important}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div *::before,
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div *::after,
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div::before,
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div::after {content:none!important}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div > div:not(:last-child) {display:none!important}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div > div:last-child {flex:1;min-width:0;width:100%}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div p:first-child {background:var(--c)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:12px!important;font-weight:900!important;padding:7px 12px!important;border-bottom:3px solid #05101c!important;margin-bottom:8px!important}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div p:nth-child(2) {color:#111827!important;-webkit-text-fill-color:#111827!important;font-size:21px!important;font-weight:900!important;padding:0 12px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body:not(.skin-blue):not(#_):not(#_) div.grid.grid-cols-6 > div span {display:block;color:#475569!important;-webkit-text-fill-color:#475569!important;font-size:12px!important;padding:0 12px!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) {background:#fffaf0!important;border:3px solid #05101c!important;border-radius:14px!important;box-shadow:4px 4px 0 #05101c!important;padding:0!important;overflow:hidden!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) > div {background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) > div:first-child {display:flex!important;justify-content:space-between;align-items:center;padding:10px 14px!important;background:#ffd02f!important;border-bottom:3px solid #05101c!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) h3 {color:#111827!important;-webkit-text-fill-color:#111827!important;text-shadow:none!important;margin:0!important;font-size:15px!important}
+html body:not(.skin-blue):not(#_):not(#_) div:has(> div > h3):has(> div > :is(div,svg,canvas) :is(svg,canvas), > div > :is(svg,canvas)) > div:last-child {padding:10px!important}
+html body:not(.skin-blue):not(#_):not(#_) button *,
+html body:not(.skin-blue):not(#_):not(#_) a[data-nav-item] * {text-shadow:none!important}
