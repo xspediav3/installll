@@ -1,5 +1,4 @@
-
-/* ===== XS-PEDIA COMIC 1.8.0 (skin bersih, warna lewat token panel) ===== */
+/* ===== XS-PEDIA COMIC 1.9.0 (skin bersih, warna lewat token panel) ===== */
 html:root, html.dark {
   color-scheme:dark;
   --background:#142b40; --foreground:#f1f6fd;
@@ -12,7 +11,7 @@ html:root, html.dark {
   --border:#08131f; --input:#08131f; --ring:#69d4eb;
 }
 html, body { max-width:100%; overflow-x:clip; }
-body { background-color:#142b40; background-image:radial-gradient(circle,rgba(105,212,235,.13) 1.4px,transparent 1.8px); background-size:25px 25px; }
+body { background-color:var(--background); background-image:radial-gradient(circle,var(--x-dot) 1.4px,transparent 1.8px); background-size:25px 25px; }
 body:not(.xpc-wallpaper-active) #app { background:transparent; }
 
 /* Cegah isi keluar layar */
@@ -38,23 +37,54 @@ body:not(.xpc-wallpaper-active) #app { background:transparent; }
 #app :is(button,a,input,select,textarea):focus-visible { outline:3px solid #69d4eb; outline-offset:2px; }
 
 /* Input */
-#app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea) { background-color:#0f2236; color:#f1f6fd; border:2.5px solid #05101c; border-radius:10px; }
+#app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea) { background-color:var(--x-bar); color:var(--foreground); border:2.5px solid #05101c; border-radius:10px; }
 #app ::placeholder { color:#8fa9c4; }
 
 /* Bar atas */
-#app .xpc-comic-topbar { background:#0f2236; border-bottom:4px solid #05101c; }
+#app .xpc-comic-topbar { background:var(--x-bar); border-bottom:4px solid #05101c; }
 #app .xpc-comic-topbar .font-header { color:#ffd02f; text-shadow:2px 2px 0 #05101c; }
 
 /* Navbar geser */
-#app div:has(> button[aria-controls] + div > a[data-nav-item]) { display:block; width:100%; overflow:hidden; background:#0f2236; border-bottom:3px solid #05101c; border-radius:0; box-shadow:none; padding:0; }
-#app div:has(> button[aria-controls] + div > a[data-nav-item]) > button, #app div:has(> button[aria-controls] + div > a[data-nav-item]) > div > span:last-child { display:none!important; }
-#app div:has(> button[aria-controls] + div > a[data-nav-item]) > div { display:flex!important; flex-direction:row!important; flex-wrap:nowrap; justify-content:flex-start; gap:10px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; padding:12px 14px 15px; margin:0; max-width:100%; }
-#app div:has(> button[aria-controls] + div > a[data-nav-item]) > div > a[data-nav-item] { display:inline-flex!important; flex:0 0 auto; margin:0!important; padding:9px 15px; white-space:nowrap; background:#27496a; color:#fff; border:2.5px solid #05101c; border-radius:11px; box-shadow:0 3px 0 #05101c!important; font-weight:900; }
-#app div:has(> button[aria-controls] + div > a[data-nav-item]) > div > a[data-nav-item]:is([data-status="active"],[aria-current="page"],.active) { background:#ffd02f; color:#111827; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) { display:block; width:100%; overflow:hidden; background:var(--x-bar); border-bottom:3px solid #05101c; border-radius:0; box-shadow:none; padding:0; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > button, #app div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > span:last-child { display:none!important; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div { display:flex!important; flex-direction:row!important; flex-wrap:nowrap; justify-content:flex-start; gap:10px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; padding:12px 14px 15px; margin:0; max-width:100%; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > a[data-nav-item] { display:inline-flex!important; flex:0 0 auto; margin:0!important; padding:9px 15px; white-space:nowrap; background:var(--x-chip); color:var(--foreground); border:2.5px solid #05101c; border-radius:11px; box-shadow:0 3px 0 #05101c!important; font-weight:900; }
+#app div:has(> button[aria-controls] + div > a[data-nav-item][href*="/server/"]) > div > a[data-nav-item]:is([data-status="active"],[aria-current="page"],.active) { background:#ffd02f; color:#111827; }
 
 /* Kartu informasi server */
 #app div.grid.grid-cols-6 { gap:12px; }
-#app div.grid.grid-cols-6 > div { border:3px solid #08131f; border-radius:14px; box-shadow:4px 4px 0 #05101c; background:#1d3a56; overflow:hidden; }
+#app div.grid.grid-cols-6 > div { border:3px solid #08131f; border-radius:14px; box-shadow:4px 4px 0 #05101c; background:var(--card); overflow:hidden; }
 #app div.grid.grid-cols-6 > div:last-child:nth-child(odd) { grid-column:1/-1; }
-#app div.grid.grid-cols-6 p:first-of-type { color:#ffd02f; font-weight:900; font-size:12px; }
-#app div.grid.grid-cols-6 p:nth-of-type(2) { color:#fff; font-weight:900; font-size:20px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#app div.grid.grid-cols-6 p:first-of-type { color:var(--x-label); font-weight:900; font-size:12px; }
+#app div.grid.grid-cols-6 p:nth-of-type(2) { color:var(--foreground); font-weight:900; font-size:20px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+html:root { --x-bar:#0f2236; --x-chip:#27496a; --x-label:#ffd02f; --x-dot:rgba(105,212,235,.13); }
+
+/* Kartu statistik: garis warna di kiri */
+#app div.grid.grid-cols-6 > div { --c:#3b82f6; position:relative; padding:10px 8px 10px 16px; }
+#app div.grid.grid-cols-6 > div:nth-child(2) { --c:#8b5cf6; } #app div.grid.grid-cols-6 > div:nth-child(3) { --c:#e5383b; } #app div.grid.grid-cols-6 > div:nth-child(4) { --c:#0e9f6e; } #app div.grid.grid-cols-6 > div:nth-child(5) { --c:#d9600b; } #app div.grid.grid-cols-6 > div:nth-child(n+6) { --c:#0891b2; }
+#app div.grid.grid-cols-6 > div > div:not(:last-child) { display:none; }
+
+/* Kartu grafik */
+#app div.bg-popover:has(> div > h3) { border:3px solid #08131f; border-radius:14px; box-shadow:4px 4px 0 #05101c; overflow:hidden; padding-top:0; }
+#app div.bg-popover:has(> div > h3) > div:first-child { background:#ffd02f; border-bottom:3px solid #08131f; }
+#app div.bg-popover:has(> div > h3) h3 { color:#111827; }
+
+/* Admin: kotak di halaman ringkasan disembunyikan, menu dropdown tetap */
+#app div.grid:has(> a[href="/panel/users"]),
+#app div.grid:has(> a[href="https://pterodactyl.io"]),
+#app div:has(+ div.grid > a[href="https://pterodactyl.io"]) { display:none!important; }
+
+/* ===== TEMA TERANG ===== */
+html:root[data-xpc-theme="light"] { color-scheme:light; --background:#e8f4ff; --foreground:#111827; --card:#fffaf0; --card-foreground:#111827; --popover:#fffaf0; --popover-foreground:#111827; --muted:#e3eefa; --muted-foreground:#44546a; --secondary:#d7e6f7; --secondary-foreground:#111827; --border:#111827; --input:#111827; --x-bar:#ffffff; --x-chip:#fffaf0; --x-label:#1d4ed8; --x-dot:rgba(40,100,232,.2); }
+html:root[data-xpc-theme="light"] #app .xpc-comic-topbar .font-header { color:#2864e8; text-shadow:1px 1px 0 #111827; }
+html:root[data-xpc-theme="light"] #app ::placeholder { color:#64748b; }
+html:root[data-xpc-theme="light"] #app div.grid.grid-cols-6 > div { display:block; padding:0 0 10px; }
+html:root[data-xpc-theme="light"] #app div.grid.grid-cols-6 p:first-of-type { background:var(--c); color:#fff; padding:7px 12px; margin:0 0 8px; border-bottom:3px solid #08131f; }
+html:root[data-xpc-theme="light"] #app div.grid.grid-cols-6 p:nth-of-type(2), html:root[data-xpc-theme="light"] #app div.grid.grid-cols-6 span { padding:0 12px; }
+
+/* Konsol tetap gelap di kedua tema agar teksnya terbaca */
+#app :is(.xterm,.xterm-viewport), #app div:has(> .xterm) { background-color:#1f2933!important; }
+
+/* Tombol ganti tema */
+#xpc-mode { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:9999; padding:10px 14px; background:#ffd02f; color:#111827; font:900 13px sans-serif; border:3px solid #111827; border-radius:14px; box-shadow:0 4px 0 #111827; cursor:pointer; }
