@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 THEME_NAME="XS-Pedia Comic"
 THEME_ID="xs-pedia-comic"
-THEME_VERSION="1.8.0"
+THEME_VERSION="1.9.0"
 RAW_BASE="${RAW_BASE:-https://raw.githubusercontent.com/xspediav3/installll/refs/heads/main}"
 
 say()  { printf '\033[1;36m[XS-PEDIA]\033[0m %s\n' "$*"; }
@@ -72,13 +72,37 @@ fi
 PANEL_DIR="$(cd "$PANEL_DIR" 2>/dev/null && pwd)" || die "Direktori panel tidak ditemukan. Jalankan dengan PANEL_DIR=/path/pterodactyl."
 [[ -f "$PANEL_DIR/artisan" ]] || die "File artisan tidak ditemukan di $PANEL_DIR. Pastikan PANEL_DIR mengarah ke root Pterodactyl."
 
+uninstall_theme() {
+    local f found=0
+    local start='XS-PEDIA COMIC THEME START' end='XS-PEDIA COMIC THEME END'
+    while IFS= read -r f; do
+        grep -q "$end" "$f" || { echo "[WARN ] Marker tidak lengkap, dilewati: $f" >&2; continue; }
+        sed -i "/$start/,/$end/d" "$f"
+        echo "[  OK  ] Tema dicabut dari $f"
+        found=1
+    done < <(grep -rl "$start" "$PANEL_DIR/resources/views" 2>/dev/null || true)
+
+    if [[ -d "$PANEL_DIR/themes/xs-pedia-comic" ]]; then
+        (cd "$PANEL_DIR" && php artisan p:theme:reset >/dev/null 2>&1) || true
+        rm -rf "$PANEL_DIR/themes/xs-pedia-comic"
+        found=1
+    fi
+    [[ -d "$PANEL_DIR/public/themes/xs-pedia-comic" ]] && found=1
+    rm -rf "$PANEL_DIR/public/themes/xs-pedia-comic"
+    rm -f "$PANEL_DIR/.xs-pedia-comic-backup/method"
+    (cd "$PANEL_DIR" && php artisan view:clear >/dev/null 2>&1) || echo "[WARN ] Jalankan manual: php artisan view:clear" >&2
+
+    if grep -rq "$start" "$PANEL_DIR/resources/views" 2>/dev/null; then
+        echo "[ERROR] Tema masih tersisa. Cek izin tulis folder panel." >&2
+        return 1
+    fi
+    if (( found )); then echo "[  OK  ] Tema sudah dihapus. Bersihkan cache browser."
+    else echo "[WARN ] Tema tidak ditemukan di $PANEL_DIR." >&2; fi
+}
+
 if [[ "$ACTION" == "2" ]]; then
-    tmp="$(mktemp)"
-    trap 'rm -f "$tmp"' EXIT
-    loading "Mengambil uninstaller"
-    curl --fail --silent --show-error --location --retry 3 "$RAW_BASE/uninstall.sh" -o "$tmp" || die "Gagal mengunduh uninstall.sh."
     loading "Menghapus tema"
-    PANEL_DIR="$PANEL_DIR" bash "$tmp"
+    uninstall_theme
     exit 0
 fi
 

@@ -1,74 +1,39 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-THEME_ID="xs-pedia-comic"
-command -v php >/dev/null 2>&1 || { echo "[ERROR] PHP CLI tidak ditemukan." >&2; exit 1; }
-command -v python3 >/dev/null 2>&1 || { echo "[ERROR] python3 tidak ditemukan." >&2; exit 1; }
-
-if [[ -n "${PANEL_DIR:-}" ]]; then
-    :
-elif [[ -f "$PWD/artisan" ]]; then
-    PANEL_DIR="$PWD"
-else
-    PANEL_DIR="/var/www/pterodactyl"
+if [[ -z "${PANEL_DIR:-}" ]]; then
+    for d in "$PWD" /var/www/pterodactyl /app; do
+        [[ -f "$d/artisan" ]] && { PANEL_DIR="$d"; break; }
+    done
 fi
-PANEL_DIR="$(cd "$PANEL_DIR" 2>/dev/null && pwd)" || { echo "[ERROR] Direktori panel tidak ditemukan." >&2; exit 1; }
-[[ -f "$PANEL_DIR/artisan" ]] || { echo "[ERROR] File artisan tidak ditemukan di $PANEL_DIR." >&2; exit 1; }
+[[ -f "${PANEL_DIR:-}/artisan" ]] || { echo "[ERROR] Panel tidak ditemukan. Jalankan dengan PANEL_DIR=/path/panel" >&2; exit 1; }
 
-BACKUP_DIR="$PANEL_DIR/.xs-pedia-comic-backup"
-METHOD=""
-[[ -f "$BACKUP_DIR/method" ]] && METHOD="$(cat "$BACKUP_DIR/method")"
+uninstall_theme() {
+    local f found=0
+    local start='XS-PEDIA COMIC THEME START' end='XS-PEDIA COMIC THEME END'
+    while IFS= read -r f; do
+        grep -q "$end" "$f" || { echo "[WARN ] Marker tidak lengkap, dilewati: $f" >&2; continue; }
+        sed -i "/$start/,/$end/d" "$f"
+        echo "[  OK  ] Tema dicabut dari $f"
+        found=1
+    done < <(grep -rl "$start" "$PANEL_DIR/resources/views" 2>/dev/null || true)
 
-if [[ "$METHOD" == "v2" ]]; then
-    echo "[XS-PEDIA] Mengembalikan tema bawaan Pterodactyl 2.x..."
-    (cd "$PANEL_DIR" && php artisan p:theme:reset) || echo "[WARN] p:theme:reset gagal; lanjut memulihkan backup."
-    rm -rf "$PANEL_DIR/themes/$THEME_ID"
-    [[ -f "$BACKUP_DIR/v2/theme-dir-existed" ]] && cp -a "$BACKUP_DIR/v2/previous-theme-dir" "$PANEL_DIR/themes/$THEME_ID"
-    if [[ -f "$BACKUP_DIR/v2/theme-css-existed" ]]; then
-        mkdir -p "$PANEL_DIR/public/assets"
-        cp -a "$BACKUP_DIR/v2/public-assets/theme.css" "$PANEL_DIR/public/assets/theme.css"
+    if [[ -d "$PANEL_DIR/themes/xs-pedia-comic" ]]; then
+        (cd "$PANEL_DIR" && php artisan p:theme:reset >/dev/null 2>&1) || true
+        rm -rf "$PANEL_DIR/themes/xs-pedia-comic"
+        found=1
     fi
-    if [[ -f "$BACKUP_DIR/v2/theme-assets-existed" ]]; then
-        rm -rf "$PANEL_DIR/public/assets/theme"
-        cp -a "$BACKUP_DIR/v2/public-assets/theme" "$PANEL_DIR/public/assets/theme"
-    fi
-elif [[ "$METHOD" == "v1" ]]; then
-    echo "[XS-PEDIA] Menghapus asset dari layout Pterodactyl 1.x..."
-    python3 - \
-      "$PANEL_DIR/resources/views/templates/wrapper.blade.php" \
-      "$PANEL_DIR/resources/views/layouts/admin.blade.php" <<'PY'
-import pathlib, re, sys
-pattern = re.compile(
-    r'<!-- XS-PEDIA COMIC THEME START -->.*?<!-- XS-PEDIA COMIC THEME END -->[ \t]*\r?\n?',
-    flags=re.DOTALL,
-)
-for raw_path in sys.argv[1:]:
-    path = pathlib.Path(raw_path)
-    if not path.is_file():
-        print(f'[skip] Tidak ditemukan: {path}')
-        continue
-    content = path.read_text(encoding='utf-8')
-    updated, count = pattern.subn('', content, count=1)
-    if count:
-        path.write_text(updated, encoding='utf-8')
-        print(f'[removed] {path}')
-    else:
-        print(f'[skip] Marker tema tidak ada: {path}')
-PY
-    theme_dir="$PANEL_DIR/public/themes/$THEME_ID"
-    rm -rf "$theme_dir"
-    backup_v1="$BACKUP_DIR/v1/public/themes/$THEME_ID"
-    if [[ -f "$BACKUP_DIR/v1/css-existed" || -f "$BACKUP_DIR/v1/js-existed" ]]; then
-        mkdir -p "$theme_dir"
-        [[ -f "$BACKUP_DIR/v1/css-existed" ]] && cp -a "$backup_v1/theme.css" "$theme_dir/theme.css"
-        [[ -f "$BACKUP_DIR/v1/js-existed" ]] && cp -a "$backup_v1/theme.js" "$theme_dir/theme.js"
-    fi
-else
-    echo "[WARN] Metode instalasi tidak tercatat. Tidak ada file yang dihapus otomatis."
-    echo "       Backup (bila ada): $BACKUP_DIR"
-    exit 1
-fi
+    [[ -d "$PANEL_DIR/public/themes/xs-pedia-comic" ]] && found=1
+    rm -rf "$PANEL_DIR/public/themes/xs-pedia-comic"
+    rm -f "$PANEL_DIR/.xs-pedia-comic-backup/method"
+    (cd "$PANEL_DIR" && php artisan view:clear >/dev/null 2>&1) || echo "[WARN ] Jalankan manual: php artisan view:clear" >&2
 
-(cd "$PANEL_DIR" && php artisan view:clear >/dev/null 2>&1) || true
-rm -f "$BACKUP_DIR/method"
-echo "[OK] XS-Pedia Comic Theme sudah dilepas. Backup asli tetap disimpan di: $BACKUP_DIR"
+    if grep -rq "$start" "$PANEL_DIR/resources/views" 2>/dev/null; then
+        echo "[ERROR] Tema masih tersisa. Cek izin tulis folder panel." >&2
+        return 1
+    fi
+    if (( found )); then echo "[  OK  ] Tema sudah dihapus. Bersihkan cache browser."
+    else echo "[WARN ] Tema tidak ditemukan di $PANEL_DIR." >&2; fi
+}
+
+uninstall_theme

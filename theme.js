@@ -919,3 +919,28 @@
     window.addEventListener('resize', refresh);
     document.addEventListener('click', handleBrandClick, true);
 }());
+
+// Tombol ganti tema gelap / terang (pilihan disimpan di browser)
+(function () {
+    var root = document.documentElement, mode = 'dark';
+    try { mode = localStorage.getItem('xpc-mode') === 'light' ? 'light' : 'dark'; } catch (e) {}
+    function apply(button) {
+        root.setAttribute('data-xpc-theme', mode);
+        if (button) button.textContent = mode === 'dark' ? '\u2600 Terang' : '\u263E Gelap';
+    }
+    apply();
+    function mount() {
+        if (document.getElementById('xpc-mode')) return;
+        var button = document.createElement('button');
+        button.id = 'xpc-mode';
+        button.type = 'button';
+        button.addEventListener('click', function () {
+            mode = mode === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('xpc-mode', mode); } catch (e) {}
+            apply(button);
+        });
+        document.body.appendChild(button);
+        apply(button);
+    }
+    if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
