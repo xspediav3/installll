@@ -562,3 +562,47 @@ body.xpc-wallpaper-active #app :is(.bg-card,table,.xpc-info) :is(h1,h2,h3,p){tex
 .xpc-loading{position:fixed;inset:0;z-index:100001;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(8,15,27,.8);color:#fff;font:900 15px sans-serif}
 .xpc-loading i{width:46px;height:46px;border:6px solid #fff;border-top-color:#ffd02f;border-radius:50%;animation:xpc-spin .8s linear infinite}
 @keyframes xpc-spin{to{transform:rotate(360deg)}}
+
+/* ===== 2.2.0: tombol tabel ===== */
+#app td.xpc-has-info{width:auto!important;max-width:none!important}
+#app tbody td:not(.xpc-has-info){width:1%;white-space:nowrap}
+#app tbody td:not(.xpc-has-info) :is(button,a){display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;width:40px!important;min-width:40px!important;height:40px!important;padding:0!important;color:var(--foreground)!important}
+#app tbody td:not(.xpc-has-info) :is(button,a) svg{display:block!important;width:18px!important;height:18px!important;min-width:18px;max-width:none!important;flex:none}
+/* pemutar musik */
+#xpc-dock .xpc-player{width:350px;background:#fff;color:#17122b;border-color:#17122b;border-radius:22px;box-shadow:5px 6px 0 #17122b;padding:14px}
+.xpc-top,.xpc-mid{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xpc-pill{background:#ffd23f;border:2px solid #17122b;border-radius:99px;padding:3px 12px}
+#xpc-dock .xpc-top button{min-width:32px;min-height:30px;padding:2px 6px;background:#fff;border-width:2px;box-shadow:0 2px 0 #17122b;border-radius:99px}
+.xpc-meta{flex:1;min-width:0;margin-top:6px}
+.xpc-player .xpc-title{font-size:17px;font-weight:900}
+.xpc-artist{color:#625c78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xpc-dock .xpc-mid button{flex:none;width:44px;height:44px;min-width:0;padding:0;border-radius:50%;background:#fff;color:#17122b;box-shadow:2px 3px 0 #17122b}
+#xpc-dock .xpc-mid button[data-a=play]{width:54px;height:54px;background:#c6ff3d}
+.xpc-player .xpc-time{align-items:center;gap:10px;margin:12px 0 0;font-size:12px}
+.xpc-player .xpc-time input[type=range]{flex:1;min-width:0;margin:0;height:24px;background:transparent;-webkit-appearance:none;appearance:none}
+.xpc-player input[type=range]::-webkit-slider-runnable-track{height:10px;background:#e4defa;border:2px solid #17122b;border-radius:99px}
+.xpc-player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;background:#c6ff3d;border:3px solid #17122b;border-radius:50%}
+.xpc-theme-dialog input[type=text]{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px;border:2px solid #111827;border-radius:10px;font-size:15px;color:#111827;background:#fff}
+.xpc-tracks div{display:block;padding:10px 0}
+.xpc-tracks button{margin-right:8px;padding:6px 12px;border:2px solid #111827;border-radius:9px;background:#ffd02f;color:#111827;font-weight:800}
+/* login XS-Pedia */
+html body.xpc-xs-login:not(.skin-blue):not(.xpc-wallpaper-active){background-color:#e0f2fe!important;background-image:radial-gradient(circle,#93c5fd 2px,transparent 2.5px)!important;background-size:24px 24px!important}
+body.xpc-xs-login #xpc-mode{display:none}
+body.xpc-xs-login #app{padding-bottom:80px}
+body.xpc-xs-login #app h2{display:none!important}
+body.xpc-xs-login #app form{display:block;width:min(420px,calc(100vw - 32px));margin:24px auto!important;padding:28px 24px!important;background:#fff!important;border:3px solid #111827!important;border-radius:26px!important;box-shadow:8px 9px 0 #111827!important;color:#111827}
+body.xpc-xs-login #app form div:not([class^="xpc-"]){background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;width:100%!important;max-width:100%!important}
+body.xpc-xs-login #app form>:not(.xpc-xs-head) :is(svg,img){display:none!important}
+body.xpc-xs-login #app form :is(label,p,a){color:#111827!important;text-transform:none!important;letter-spacing:0!important;font-weight:800;text-shadow:none!important}
+body.xpc-xs-login #app form a{color:#2563eb!important}
+body.xpc-xs-login #app form input:is(.xpc-xs-user,.xpc-xs-pass){width:100%!important;height:52px;padding:0 44px!important;background:#f9fafb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234b5563'%3E%3Ccircle cx='12' cy='7' r='5'/%3E%3Cpath d='M3 22c0-12 18-12 18 0z'/%3E%3C/svg%3E") 14px center/18px no-repeat!important;color:#111827!important;border:3px solid #111827!important;border-radius:14px!important}
+body.xpc-xs-login #app form input.xpc-xs-pass{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234b5563'%3E%3Cpath d='M7 10V7a5 5 0 0110 0v3h2v12H5V10zm2 0h6V7a3 3 0 00-6 0z'/%3E%3C/svg%3E")!important}
+body.xpc-xs-login #app form button[type=submit]{width:100%!important;min-height:56px;background:#2563eb!important;color:#fff!important;border:3px solid #111827!important;border-radius:16px!important;box-shadow:4px 5px 0 #111827!important;text-transform:none!important;font-size:17px}
+body.xpc-xs-login #app form .xpc-xs-eye{position:absolute;right:8px;margin-top:-44px;width:36px;height:36px;padding:0;background:transparent;border:0!important;box-shadow:none!important;cursor:pointer}
+.xpc-xs-head{text-align:center;margin-bottom:22px}
+.xpc-xs-brand{display:flex;align-items:center;justify-content:center;gap:12px}
+body.xpc-xs-login #app form .xpc-xs-brand img{display:block;width:60px;height:60px;object-fit:contain;border:3px solid #111827;border-radius:14px;box-shadow:3px 3px 0 #111827;background:#fff}
+.xpc-xs-brand img[hidden]{display:none!important}
+.xpc-xs-brand strong{font:400 40px Bangers,Impact,sans-serif;font-style:italic;color:#2563eb;text-shadow:3px 3px 0 #facc15}
+.xpc-xs-tab{margin:20px 0;padding:12px;background:#facc15;border:3px solid #111827;border-radius:16px;box-shadow:4px 5px 0 #111827;font-weight:900;font-size:17px}
+.xpc-xs-title{font:400 36px/1.1 Bangers,Impact,sans-serif;font-style:italic;text-transform:uppercase}

@@ -119,7 +119,7 @@
 
     function applyBrandLogo() {
         var oldLogo = document.querySelector('.xpc-login-brand');
-        var customLogo = isLoginPage() && Boolean(settings.logo) && !document.body.classList.contains('skin-blue');
+        var customLogo = false; // logo login dipasang oleh modul login di bawah
         // A custom logo replaces Pterodactyl's mascot (hidden through CSS).
         document.body.classList.toggle('xpc-custom-login-logo', customLogo);
         if (!customLogo) {
@@ -995,7 +995,7 @@
         return db('readonly', function (s) {
             s.openCursor().onsuccess = function (e) {
                 var c = e.target.result;
-                if (c) { list.push({ id: c.key, name: c.value.name, blob: c.value.blob }); c.continue(); }
+                if (c) { list.push({ id: c.key, name: c.value.name, title: c.value.title, artist: c.value.artist, blob: c.value.blob }); c.continue(); }
             };
         }).then(function () { return list; });
     }
@@ -1018,9 +1018,11 @@
         player.hidden = !has || !open;
         document.getElementById('xpc-music-toggle').hidden = !has;
         if (!has) return;
-        q('.xpc-title').textContent = tracks[index].name;
+        q('.xpc-title').textContent = tracks[index].title || tracks[index].name.replace(/\.mp3$/i, '');
+        q('.xpc-artist').textContent = tracks[index].artist || 'Tanpa nama pembuat';
         q('[data-a=prev]').hidden = q('[data-a=next]').hidden = tracks.length < 2;
-        q('[data-a=play]').textContent = audio.paused ? '▶ Putar' : '❚❚ Pause';
+        q('[data-a=play]').textContent = audio.paused ? '▶' : '❚❚';
+        q('[data-a=play]').setAttribute('aria-label', audio.paused ? 'Putar' : 'Pause');
         q('[data-a=mute]').textContent = audio.muted ? '🔇' : '🔊';
     }
     function reload() {
@@ -1052,11 +1054,21 @@
         if (!box) return;
         box.textContent = tracks.length ? '' : 'Belum ada musik.';
         tracks.forEach(function (t) {
-            var row = document.createElement('div'), del = document.createElement('button');
-            row.textContent = t.name;
-            del.type = 'button'; del.textContent = 'Hapus';
+            var row = document.createElement('div'), title = document.createElement('input'), artist = document.createElement('input');
+            var save = document.createElement('button'), del = document.createElement('button');
+            title.type = artist.type = 'text';
+            title.value = t.title || t.name.replace(/\.mp3$/i, ''); title.placeholder = 'Judul lagu';
+            artist.value = t.artist || ''; artist.placeholder = 'Pembuat lagu';
+            save.type = del.type = 'button'; save.textContent = 'Simpan judul'; del.textContent = 'Hapus';
+            save.onclick = function () {
+                t.title = title.value.trim(); t.artist = artist.value.trim();
+                db('readwrite', function (s) { s.put({ name: t.name, title: t.title, artist: t.artist, blob: t.blob }, t.id); })
+                    .then(function () { save.textContent = 'Tersimpan ✓'; paint(); })
+                    .catch(function () { save.textContent = 'Gagal, coba lagi'; });
+            };
             del.onclick = function () { db('readwrite', function (s) { s.delete(t.id); }).then(reload); };
-            row.appendChild(del); box.appendChild(row);
+            [title, artist, save, del].forEach(function (el) { row.appendChild(el); });
+            box.appendChild(row);
         });
     }
 
@@ -1082,13 +1094,13 @@
             mark();
             body.insertBefore(el, first);
         });
-        var music = section('Musik (MP3)', '<p>Bisa pilih lebih dari satu file, maksimal 20 MB per lagu. Langsung tersimpan. Gradasi tertutup jika foto background dipakai.</p><input type="file" accept="audio/mpeg,.mp3" multiple><p class="xpc-msg" role="status"></p><div class="xpc-tracks"></div>');
+        var music = section('Musik (MP3)', '<p>Bisa pilih lebih dari satu file, maksimal 20 MB per lagu. Langsung tersimpan. Gradasi tertutup jika foto background dipakai.</p><input type="text" class="xpc-new-title" placeholder="Judul lagu (opsional)"><input type="text" class="xpc-new-artist" placeholder="Pembuat lagu (opsional)"><input type="file" accept="audio/mpeg,.mp3" multiple><p class="xpc-msg" role="status"></p><div class="xpc-tracks"></div>');
         body.insertBefore(music, body.querySelector('.xpc-theme-note'));
-        var input = music.querySelector('input'), msg = music.querySelector('.xpc-msg');
+        var input = music.querySelector('input[type=file]'), msg = music.querySelector('.xpc-msg');
         input.onchange = function () {
             var all = Array.prototype.slice.call(input.files);
             var good = all.filter(function (f) { return /\.mp3$|audio\/mpeg/i.test(f.name + ' ' + f.type) && f.size <= 20971520; });
-            db('readwrite', function (s) { good.forEach(function (f) { s.add({ name: f.name, blob: f }); }); })
+            db('readwrite', function (s) { good.forEach(function (f) { s.add({ name: f.name, title: good.length === 1 ? music.querySelector('.xpc-new-title').value.trim() : '', artist: music.querySelector('.xpc-new-artist').value.trim(), blob: f }); }); })
                 .then(function () { msg.textContent = good.length + ' lagu ditambahkan, ' + (all.length - good.length) + ' ditolak.'; input.value = ''; return reload(); })
                 .catch(function () { msg.textContent = 'Gagal menyimpan. Penyimpanan browser penuh atau diblokir.'; });
         };
@@ -1123,8 +1135,9 @@
         player = document.createElement('div');
         player.className = 'xpc-player';
         player.hidden = true;
-        player.innerHTML = '<div class="xpc-title"></div><input type="range" min="0" max="0" step="1" value="0" aria-label="Posisi lagu"><div class="xpc-time"><span class="xpc-cur">0:00</span><span class="xpc-dur">0:00</span></div>' +
-            '<div class="xpc-row"><button type="button" data-a="prev" aria-label="Sebelumnya">⏮</button><button type="button" data-a="play"></button><button type="button" data-a="next" aria-label="Berikutnya">⏭</button><button type="button" data-a="mute" aria-label="Bisukan atau bunyikan"></button><button type="button" data-a="hide" aria-label="Sembunyikan">✕</button></div>';
+        player.innerHTML = '<div class="xpc-top"><span class="xpc-pill">♪ Musik</span><span><button type="button" data-a="mute" aria-label="Bisukan atau bunyikan"></button> <button type="button" data-a="hide" aria-label="Sembunyikan">✕</button></span></div>' +
+            '<div class="xpc-mid"><div class="xpc-meta"><div class="xpc-title"></div><div class="xpc-artist"></div></div><button type="button" data-a="prev" aria-label="Sebelumnya">⏮&#xFE0E;</button><button type="button" data-a="play"></button><button type="button" data-a="next" aria-label="Berikutnya">⏭&#xFE0E;</button></div>' +
+            '<div class="xpc-time"><span class="xpc-cur">0:00</span><input type="range" min="0" max="0" step="1" value="0" aria-label="Posisi lagu"><span class="xpc-dur">0:00</span></div>';
         dock.insertBefore(player, dock.firstChild);
         var row = document.createElement('div');
         row.className = 'xpc-row';
@@ -1229,6 +1242,63 @@
             cell.classList.add('xpc-has-info');
             cell.appendChild(box);
         });
+    }
+    var queued = false;
+    new MutationObserver(function () {
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(function () { queued = false; render(); });
+    }).observe(document.body, { childList: true, subtree: true });
+    render();
+}());
+
+// Halaman login bergaya XS-Pedia (tanpa tombol Daftar)
+(function () {
+    'use strict';
+    function rename(el, from, to) {
+        if (!el) return;
+        var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+        while ((n = walk.nextNode())) if (from.test(n.nodeValue.trim())) n.nodeValue = to;
+    }
+    function render() {
+        var pass = document.querySelector('#app input[name="password"], #app input[type="password"]');
+        var form = /^\/(auth|login)/.test(location.pathname) && pass && pass.closest('form');
+        document.body.classList.toggle('xpc-xs-login', Boolean(form));
+        if (!form) return;
+        var head = form.querySelector('.xpc-xs-head');
+        if (!head) {
+            head = document.createElement('div');
+            head.className = 'xpc-xs-head';
+            head.innerHTML = '<div class="xpc-xs-brand"><img alt=""><strong>XS-PEDIA</strong></div><div class="xpc-xs-tab">Masuk</div><div class="xpc-xs-title">Masuk ke akun XS-Pedia</div>';
+            form.insertBefore(head, form.firstChild);
+            var font = document.createElement('link');
+            font.rel = 'stylesheet';
+            font.href = 'https://fonts.googleapis.com/css2?family=Bangers&display=swap';
+            document.head.appendChild(font);
+        }
+        var logo = '';
+        try { logo = JSON.parse(localStorage.getItem('xspedia-comic-theme-settings-v1')).logo || ''; } catch (e) {}
+        var img = head.querySelector('img');
+        img.hidden = !logo;
+        if (logo && img.getAttribute('src') !== logo) img.src = logo;
+        var user = form.querySelector('input:not([type="password"]):not([type="checkbox"]):not([type="hidden"])');
+        if (user && !user.placeholder) user.placeholder = 'Masukkan username atau email';
+        if (user) user.classList.add('xpc-xs-user');
+        pass.classList.add('xpc-xs-pass');
+        if (!pass.placeholder) pass.placeholder = 'Masukkan password';
+        Array.prototype.forEach.call(form.querySelectorAll('label'), function (l) { rename(l, /^username or email$/i, 'Username atau Email'); });
+        rename(form.querySelector('button[type="submit"]'), /^(login|sign in)$/i, 'Masuk Sekarang');
+        rename(form.parentElement, /^forgot password\??$/i, 'Lupa password?');
+        if (!form.querySelector('.xpc-xs-eye')) {
+            var eye = document.createElement('button');
+            eye.type = 'button';
+            eye.className = 'xpc-xs-eye';
+            eye.textContent = '👁';
+            eye.setAttribute('aria-label', 'Lihat password');
+            eye.onclick = function () { var p = form.querySelector('.xpc-xs-pass'); p.type = p.type === 'password' ? 'text' : 'password'; };
+            pass.parentElement.style.position = 'relative';
+            pass.insertAdjacentElement('afterend', eye);
+        }
     }
     var queued = false;
     new MutationObserver(function () {
