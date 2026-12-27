@@ -700,7 +700,12 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
                 settingsSnapshot = cloneSettings();
                 applySettings();
-                feedback('Tampilan dan logo berhasil disimpan di browser ini.');
+                var wait = document.createElement('div');
+                wait.className = 'xpc-loading';
+                wait.setAttribute('role', 'status');
+                wait.innerHTML = '<i></i>Menyimpan tampilan...';
+                document.body.appendChild(wait);
+                window.setTimeout(function () { wait.remove(); feedback(''); closeSettings(); }, 1200);
             } catch (error) {
                 feedback('Penyimpanan browser penuh. Gunakan foto/logo yang lebih kecil atau hapus file lama.');
             }
@@ -1097,11 +1102,16 @@
         if (gear && gear.hidden === onAdmin) gear.hidden = !onAdmin;
         Array.prototype.forEach.call(document.querySelectorAll('a[href$="/panel/users"],a[href$="/admin/users"]'), function (a) {
             var menu = a.closest('[role="menu"], nav');
-            if (!menu || a.closest('.skin-blue .main-sidebar') || a.parentElement.querySelector('.xpc-page-link')) return;
-            var link = a.cloneNode(false);
-            link.classList.add('xpc-page-link');
+            if (!menu || a.closest('.skin-blue .main-sidebar')) return;
+            Array.prototype.forEach.call(a.parentElement.children, function (item) {
+                if (item.tagName === 'A') item.classList.add('xpc-menu-item');
+            });
+            if (a.parentElement.querySelector('.xpc-page-link')) return;
+            var link = a.cloneNode(false), icon = a.querySelector('svg');
+            link.classList.add('xpc-page-link', 'xpc-menu-item');
             link.setAttribute('href', '#xpc-tampilan');
-            link.textContent = 'Tampilan & Musik';
+            if (icon) link.appendChild(icon.cloneNode(true));
+            link.appendChild(document.createTextNode('Tampilan & Musik'));
             link.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openPage(); });
             a.parentElement.appendChild(link);
         });
@@ -1144,3 +1154,87 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+// Teks baris pada halaman admin Users dan Servers, diambil dari data React baris itu
+(function () {
+    'use strict';
+    function find(value, test, depth, seen) {
+        if (!value || typeof value !== 'object' || Array.isArray(value) || value.nodeType || value.$$typeof || seen.indexOf(value) > -1 || seen.length > 400) return null;
+        seen.push(value);
+        var data = value.attributes || value;
+        if (test(data)) return data;
+        if (!depth) return null;
+        for (var key in value) {
+            if (key === 'children' || key.charAt(0) === '_') continue;
+            var hit = find(value[key], test, depth - 1, seen);
+            if (hit) return hit;
+        }
+        return null;
+    }
+    function rowData(row, test) {
+        var key = Object.keys(row).filter(function (k) { return k.indexOf('__reactFiber$') === 0; })[0];
+        if (!key) return null;
+        // isi baris dulu, lalu paling jauh 3 induknya
+        var queue = [row[key]], count = 0, fiber, hit;
+        while (queue.length && count++ < 150) {
+            fiber = queue.shift();
+            hit = find(fiber.memoizedProps, test, 3, []);
+            if (hit) return hit;
+            if (fiber.child) queue.push(fiber.child);
+            if (fiber !== row[key] && fiber.sibling) queue.push(fiber.sibling);
+        }
+        for (fiber = row[key].return, count = 0; fiber && count < 3; fiber = fiber.return, count++) {
+            hit = find(fiber.memoizedProps, test, 2, []);
+            if (hit) return hit;
+        }
+        return null;
+    }
+    function isUser(d) { return typeof d.email === 'string' && typeof d.username === 'string'; }
+    function isServer(d) { return typeof d.name === 'string' && Boolean(d.identifier || d.uuid) && !d.email; }
+    function line(box, tag, text) {
+        if (!text) return;
+        var el = document.createElement(tag);
+        el.textContent = text;
+        box.appendChild(el);
+    }
+    function render() {
+        var match = location.pathname.match(/^\/(?:panel|admin)\/(users|servers)\/?$/);
+        if (!match) return;
+        var users = match[1] === 'users';
+        Array.prototype.forEach.call(document.querySelectorAll('#app tbody tr'), function (row) {
+            var d = rowData(row, users ? isUser : isServer);
+            if (!d) return;
+            var cell = Array.prototype.filter.call(row.cells, function (c) { return !c.querySelector('input, [role="checkbox"]'); })[0];
+            if (!cell) return;
+            var signature = JSON.stringify([d.email, d.username, d.name, d.uuid, d.rootAdmin, d.root_admin]);
+            var box = cell.querySelector('.xpc-info');
+            if (box && box.getAttribute('data-sig') === signature) return;
+            if (box) box.remove();
+            box = document.createElement('div');
+            box.className = 'xpc-info';
+            box.setAttribute('data-sig', signature);
+            if (users) {
+                line(box, 'b', d.username);
+                line(box, 'small', d.email);
+                line(box, 'small', [d.firstName || d.name_first || d.first_name, d.lastName || d.name_last || d.last_name].filter(Boolean).join(' '));
+                if (d.rootAdmin || d.root_admin) line(box, 'em', '👑 Admin');
+            } else {
+                var owner = d.user || d.owner || (d.relationships && d.relationships.user) || {};
+                owner = owner.attributes || owner;
+                line(box, 'b', d.name);
+                line(box, 'small', owner.email || owner.username);
+                line(box, 'small', 'ID: ' + (d.identifier || String(d.uuid).slice(0, 8)));
+                line(box, 'small', d.description);
+            }
+            cell.classList.add('xpc-has-info');
+            cell.appendChild(box);
+        });
+    }
+    var queued = false;
+    new MutationObserver(function () {
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(function () { queued = false; render(); });
+    }).observe(document.body, { childList: true, subtree: true });
+    render();
+}());
