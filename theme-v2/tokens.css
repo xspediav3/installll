@@ -714,3 +714,62 @@ body:not(.skin-blue).xpc-files-page #app .xpc-file-list-panel .xpc-file-details 
         box-shadow: 2px 2px 0 #101b2a !important;
     }
 }
+
+
+/* ===== XS-PEDIA COMIC 1.6.0: tanpa latar putih, kotak & tombol komik ===== */
+html body:not(.skin-blue):not(#_):not(#_):not(.xpc-wallpaper-active) {
+    background-color:#142b40 !important;
+    background-image:radial-gradient(circle,rgba(105,212,235,.14) 1.4px,transparent 1.8px) !important;
+    background-size:25px 25px !important;
+}
+html body:not(.skin-blue):not(#_):not(#_) #app > div, html body:not(.skin-blue):not(#_):not(#_) #app > div > div:not(.xpc-comic-topbar), html body:not(.skin-blue):not(#_):not(#_) main, html body:not(.skin-blue):not(#_):not(#_) [class*="PageContentBlock"], html body:not(.skin-blue):not(#_):not(#_) [class*="ContentContainer"] {
+    background-color:transparent !important; background-image:none !important; box-shadow:none !important;
+}
+html body:not(.skin-blue):not(#_):not(#_) #app > div > div:not(.xpc-comic-topbar) { border-bottom:0 !important; }
+
+/* Teks di atas latar gelap */
+html body:not(.skin-blue):not(#_):not(#_) :is(h1,h2,h3,h4) { color:#ffd02f !important; -webkit-text-fill-color:#ffd02f !important; text-shadow:2px 2px 0 #111827 !important; }
+html body:not(.skin-blue):not(#_):not(#_) :is(p,label,footer,footer *,[class*="text-neutral-"],[class*="text-gray-"]) { color:#e2eefb !important; -webkit-text-fill-color:#e2eefb !important; }
+
+/* Kotak server & panel: kertas komik */
+html body:not(.skin-blue):not(#_):not(#_) :is([class*="GreyRowBox"],[class*="ServerRow"],a[href^="/server/"],[class*="border-dashed"],[class*="TitledGreyBox"],[data-slot="card"],.bg-white) {
+    background-color:#fffaf0 !important;
+    background-image:radial-gradient(circle,rgba(40,100,232,.14) 1.2px,transparent 1.6px) !important;
+    background-size:14px 14px !important;
+    border:3px solid #111827 !important; border-radius:16px !important;
+    box-shadow:6px 6px 0 #05101c !important;
+}
+html body:not(.skin-blue):not(#_):not(#_) :is([class*="GreyRowBox"],[class*="ServerRow"],a[href^="/server/"],[class*="border-dashed"],[class*="TitledGreyBox"],[data-slot="card"],.bg-white) :is(h1,h2,h3,h4,p,span,label,div,small) {
+    color:#111827 !important; -webkit-text-fill-color:#111827 !important; text-shadow:none !important;
+}
+
+/* Semua tombol bergaya komik */
+html body:not(.skin-blue):not(#_):not(#_) :is(button:not([role="switch"]),a[role="button"],a[class*="Button"],input[type="submit"],input[type="button"],.btn) {
+    border:3px solid #111827 !important; border-radius:12px !important;
+    box-shadow:0 4px 0 #05101c,inset 0 2px 0 rgba(255,255,255,.45) !important;
+    background-color:#ffd02f !important; background-image:none !important;
+    color:#111827 !important; -webkit-text-fill-color:#111827 !important;
+    text-shadow:none !important; font-weight:900 !important;
+    transform:none !important; touch-action:manipulation;
+    transition:transform .08s,box-shadow .08s,filter .08s !important;
+}
+html body:not(.skin-blue):not(#_):not(#_) :is(button,a[role="button"],.btn) :is(span,div,svg) { color:inherit !important; -webkit-text-fill-color:currentColor !important; }
+html body:not(.skin-blue):not(#_):not(#_) :is(button[class*="primary"],button[class*="blue-"],a[class*="primary"],a[class*="blue-"],button[type="submit"],.xpc-power-start) {
+    background-color:#2864e8 !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
+}
+html body:not(.skin-blue):not(#_):not(#_) :is(button[class*="danger"],button[class*="red-"],button[class*="destructive"],.xpc-power-stop) {
+    background-color:#e5383b !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
+}
+html body:not(.skin-blue):not(#_):not(#_) :is(button:not([role="switch"]),a[role="button"],a[class*="Button"],input[type="submit"],.btn):active {
+    transform:translateY(3px) !important; box-shadow:0 1px 0 #05101c !important;
+}
+html body:not(.skin-blue):not(#_):not(#_) :is(button,a):disabled { opacity:.55 !important; }
+html body:not(.skin-blue):not(#_):not(#_) :is(button,a,input,select):focus-visible { outline:3px solid #69d4eb !important; outline-offset:3px !important; }
+
+/* Menu navigasi/admin yang berupa tautan */
+html body:not(.skin-blue):not(#_):not(#_) :is(nav,[role="menu"],[class*="SubNavigation"]) a {
+    background-color:#fffaf0 !important; color:#111827 !important; -webkit-text-fill-color:#111827 !important;
+    border:2.5px solid #111827 !important; border-radius:12px !important; box-shadow:0 3px 0 #05101c !important;
+    margin:0 4px 8px 0;
+}
+html body:not(.skin-blue):not(#_):not(#_) :is(nav,[role="menu"],[class*="SubNavigation"]) a:is([aria-current="page"],.active) { background-color:#ffd02f !important; }
