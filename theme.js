@@ -1383,6 +1383,16 @@
         var links = drop ? drop.box.querySelectorAll('a[href]') : document.querySelectorAll('#app a[data-nav-item]');
         var mark = logo(bar);
         if (mark) { mark.title = 'Kembali ke dashboard'; mark.onclick = function () { close(); location.assign('/'); }; panel.appendChild(mark); }
+        // Akun dan Dashboard di atas, lalu sekat
+        var items = Array.prototype.filter.call(bar.querySelectorAll('a[href], button'), function (n) { return !n.classList.contains('xpc-brand-link'); });
+        var account = items.filter(function (n, i) { return label(n, i, items.length) === 'Akun'; })[0];
+        item(panel, account ? account.querySelector('img, svg') || account.firstElementChild : '👤', 'Akun', function () { close(); if (account) press(account); else location.assign('/account'); });
+        item(panel, '🏠', 'Dashboard', function () {
+            close();
+            var home = document.querySelector('#app .xpc-comic-topbar a[href="/"]:not(.xpc-brand-link)');
+            if (home) home.click(); else location.assign('/');
+        });
+        panel.appendChild(el('hr', 'xpc-side-divider'));
         var hasLook = false;
         Array.prototype.forEach.call(links, function (a) {
             if (a.getAttribute('href') === '#xpc-tampilan') hasLook = true;
