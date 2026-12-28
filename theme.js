@@ -1308,3 +1308,92 @@
     }).observe(document.body, { childList: true, subtree: true });
     render();
 }());
+
+// 2.3.0: sidebar (tombol garis 3) dan kotak kosong memanjang
+(function () {
+    'use strict';
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    // Klik tombol asli, supaya fungsi panel tetap sama
+    function press(node) {
+        if (node.getAttribute('aria-haspopup') && window.PointerEvent) node.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+        else node.click();
+    }
+    function label(node, i, total) {
+        var svg = node.querySelector('svg'), href = node.getAttribute('href') || '';
+        var hint = [href, node.getAttribute('aria-label'), node.title, svg && svg.getAttribute('class')].join(' ').toLowerCase();
+        var map = [[/search/, 'Cari'], [/log-?out|sign-?out/, 'Keluar'], [/moon|sun|theme/, 'Ganti tema'], [/admin/, 'Admin'], [/account|profile/, 'Akun'], [/layers|server|dashboard|^\/ /, 'Server']];
+        for (var m = 0; m < map.length; m++) if (map[m][0].test(hint)) return map[m][1];
+        return node.getAttribute('aria-label') || node.title || node.textContent.trim() ||
+            (total === 6 ? ['Cari', 'Server', 'Admin', 'Akun', 'Ganti tema', 'Keluar'][i] : 'Menu ' + (i + 1));
+    }
+    function close() { var s = document.getElementById('xpc-side'); if (s) s.remove(); }
+    function open(bar) {
+        close();
+        var wrap = el('div'), panel = el('nav'), brand = bar.querySelector('.xpc-brand-link');
+        wrap.id = 'xpc-side';
+        wrap.onclick = function (e) { if (e.target === wrap) close(); };
+        var shut = el('button', 'xpc-side-close', '✕ Tutup'); shut.type = 'button'; shut.onclick = close;
+        panel.appendChild(shut);
+        var items = Array.prototype.filter.call(bar.querySelectorAll('a[href], button'), function (n) { return n.id !== 'xpc-burger' && n !== brand; });
+        items.forEach(function (node, i) {
+            var b = el('button', 'xpc-side-item'), icon = node.querySelector('img, svg') || node.firstElementChild;
+            b.type = 'button';
+            var box = el('span', 'xpc-side-icon'); if (icon) box.appendChild(icon.cloneNode(true));
+            b.appendChild(box); b.appendChild(el('span', '', label(node, i, items.length)));
+            b.onclick = function () { close(); press(node); };
+            panel.appendChild(b);
+        });
+        wrap.appendChild(panel);
+        document.body.appendChild(wrap);
+    }
+    function sidebar() {
+        var bar = document.querySelector('#app .xpc-comic-topbar');
+        if (!bar || bar.querySelectorAll('a[href], button').length < 2) return;
+        bar.classList.add('xpc-sidenav-bar');
+        if (getComputedStyle(bar).position === 'static') bar.style.position = 'relative';
+        if (bar.querySelector('#xpc-burger')) return;
+        var burger = el('button', '', '☰');
+        burger.id = 'xpc-burger'; burger.type = 'button'; burger.setAttribute('aria-label', 'Buka menu');
+        burger.onclick = function (e) { e.stopPropagation(); open(bar); };
+        bar.appendChild(burger);
+    }
+    function emptyBox() {
+        var title = Array.prototype.filter.call(document.querySelectorAll('#app h1, #app h2, #app h3, #app h4, #app p, #app div'), function (n) {
+            return !n.children.length && !n.closest('.xpc-empty-row') && n.textContent.trim() === 'No servers yet';
+        })[0];
+        // Lepas gaya lama kalau daftar server sudah terisi
+        Array.prototype.forEach.call(document.querySelectorAll('.xpc-empty'), function (c) {
+            if (title && c.contains(title)) return;
+            c.classList.remove('xpc-empty');
+            var old = c.querySelector('.xpc-empty-row'); if (old) old.remove();
+        });
+        if (!title || title.closest('.xpc-empty')) return;
+        function findNew(n) { return Array.prototype.filter.call(n.querySelectorAll('a, button'), function (b) { return /new server/i.test(b.textContent); })[0]; }
+        var card = title.parentElement;
+        while (card.parentElement && card.parentElement.id !== 'app' && !findNew(card) && card.parentElement.textContent.indexOf('Showing') < 0 && card.parentElement.querySelectorAll('h1').length === 0) card = card.parentElement;
+        while (parseFloat(getComputedStyle(card).borderTopWidth) === 0 && card.parentElement.children.length === 1 && card.parentElement.id !== 'app') card = card.parentElement;
+        var native = findNew(card), row = el('div', 'xpc-empty-row'), text = el('div', 'xpc-empty-text');
+        text.appendChild(el('strong', '', 'No servers yet'));
+        text.appendChild(el('small', '', 'Server kamu akan muncul di sini.'));
+        row.appendChild(el('span', 'xpc-empty-icon', '▤'));
+        row.appendChild(text);
+        if (native) {
+            var add = el('button', 'xpc-empty-new', '+ New server'); add.type = 'button';
+            add.onclick = function () { press(native); };
+            row.appendChild(add);
+        }
+        card.classList.add('xpc-empty');
+        card.appendChild(row);
+    }
+    var queued = false;
+    function run() { queued = false; if (!document.body.classList.contains('skin-blue')) { sidebar(); emptyBox(); } }
+    function queue() { if (!queued) { queued = true; window.requestAnimationFrame(run); } }
+    function start() {
+        new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        window.addEventListener('popstate', close);
+        window.addEventListener('load', queue);
+        queue();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+}());

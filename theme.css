@@ -606,3 +606,23 @@ body.xpc-xs-login #app form .xpc-xs-brand img{display:block;width:60px;height:60
 .xpc-xs-brand strong{font:400 40px Bangers,Impact,sans-serif;font-style:italic;color:#2563eb;text-shadow:3px 3px 0 #facc15}
 .xpc-xs-tab{margin:20px 0;padding:12px;background:#facc15;border:3px solid #111827;border-radius:16px;box-shadow:4px 5px 0 #111827;font-weight:900;font-size:17px}
 .xpc-xs-title{font:400 36px/1.1 Bangers,Impact,sans-serif;font-style:italic;text-transform:uppercase}
+
+/* ===== 2.3.0: sidebar + kotak kosong ===== */
+#app .xpc-sidenav-bar{min-height:60px}
+#app .xpc-sidenav-bar>:not(#xpc-burger){opacity:0!important;pointer-events:none!important}
+#app .xpc-sidenav-bar>:not(#xpc-burger) *{pointer-events:none!important}
+#xpc-burger{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:46px;height:44px;font-size:24px;background:#ffd02f;color:#111827;border:3px solid #111827;border-radius:12px;box-shadow:0 3px 0 #111827;cursor:pointer;z-index:2}
+#xpc-side{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55)}
+#xpc-side nav{box-sizing:border-box;width:250px;max-width:82vw;height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px;background:var(--card,#1d3a56);color:var(--card-foreground,#fff);border-right:4px solid #05101c}
+#xpc-side button{display:flex;align-items:center;gap:12px;min-height:46px;flex:0 0 auto;padding:8px 12px;font-weight:800;color:inherit;background:transparent;border:2.5px solid #05101c;border-radius:12px;box-shadow:0 3px 0 #05101c;cursor:pointer;text-align:left}
+#xpc-side .xpc-side-close{align-self:flex-end}
+.xpc-side-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.xpc-side-icon>*{width:22px!important;height:22px!important}
+#app .xpc-empty{display:block!important;padding:14px!important;min-height:0!important;height:auto!important;text-align:left}
+#app .xpc-empty>:not(.xpc-empty-row){display:none!important}
+.xpc-empty-row{display:flex;align-items:center;gap:12px;width:100%}
+.xpc-empty-icon{flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px;border:2.5px solid #05101c;border-radius:10px}
+.xpc-empty-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.xpc-empty-text strong{font-size:16px}
+.xpc-empty-text small{font-size:12px;opacity:.8}
+.xpc-empty-new{flex:0 0 auto;padding:10px 12px;font-size:13px;font-weight:800;white-space:nowrap;background:#2864e8;color:#fff;border:2.5px solid #05101c;border-radius:11px;box-shadow:0 3px 0 #05101c;cursor:pointer}
