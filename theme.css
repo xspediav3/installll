@@ -638,3 +638,9 @@ body.xpc-has-side :is(#xpc-mode,#xpc-music-toggle),body.xpc-has-side #xpc-dock .
 .xpc-empty-new[hidden]{display:none}
 .xpc-head-settings input[type=text]{width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;color:#111827;background:#fff;border:2px solid #111827;border-radius:8px}
 .xpc-head-settings label{display:block;margin-bottom:8px}
+/* ===== 2.5.0 ===== */
+/* Dock mengambang disembunyikan sejak awal (musik tetap jalan, kontrol ada di sidebar) */
+#xpc-dock{display:none!important}
+#app .xpc-admin-drop{display:none!important}
+#xpc-side .xpc-side-divider{flex:0 0 auto;width:100%;margin:2px 0;border:0;border-top:4px solid #05101c}
+#xpc-side nav>button.xpc-active{background:#ffd02f;color:#111827}
