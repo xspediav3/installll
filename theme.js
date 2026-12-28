@@ -895,7 +895,7 @@
     function startObserver() {
         if (!window.MutationObserver || observer) return;
         observer = new MutationObserver(function (changes) {
-            if (changes.every(function (c) { return c.target.closest && c.target.closest('#xpc-dock'); })) return;
+            if (changes.every(function (c) { return c.target.closest && c.target.closest('#xpc-dock, #xpc-side'); })) return;
             if (window.__xpcRefreshQueued) return;
             window.__xpcRefreshQueued = true;
             window.requestAnimationFrame(function () {
@@ -1326,7 +1326,40 @@
         return node.getAttribute('aria-label') || node.title || node.textContent.trim() ||
             (total === 6 ? ['Cari', 'Server', 'Admin', 'Akun', 'Ganti tema', 'Keluar'][i] : 'Menu ' + (i + 1));
     }
-    function close() { var s = document.getElementById('xpc-side'); if (s) s.remove(); }
+    function close() {
+        var s = document.getElementById('xpc-side'), dock = document.getElementById('xpc-dock');
+        if (!s) return;
+        var player = s.querySelector('.xpc-player');
+        if (player && dock) dock.insertBefore(player, dock.firstChild); // kembalikan supaya lagu tetap jalan
+        s.remove();
+    }
+    function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function logo(bar) {
+        var custom = getComputedStyle(document.documentElement).getPropertyValue('--xpc-logo').trim();
+        var img = bar.querySelector('.xpc-brand-link img, a[href="/"] img');
+        if (!custom && !img) return null;
+        var box = el('div', 'xpc-side-logo');
+        if (custom) box.style.backgroundImage = custom; else box.appendChild(img.cloneNode(true));
+        return box;
+    }
+    function item(panel, icon, text, action) {
+        var b = el('button', 'xpc-side-item'), box = el('span', 'xpc-side-icon');
+        b.type = 'button';
+        if (typeof icon === 'string') box.textContent = icon; else if (icon) box.appendChild(icon.cloneNode(true));
+        b.appendChild(box); b.appendChild(el('span', '', text));
+        b.onclick = action;
+        panel.appendChild(b);
+        return b;
+    }
+    function music(panel) {
+        var toggle = document.getElementById('xpc-music-toggle'), player = document.querySelector('#xpc-dock .xpc-player');
+        if (player && toggle && !toggle.hidden) { // ada lagu
+            set('xpc-player', '1'); player.hidden = false; panel.appendChild(player);
+        } else {
+            item(panel, '🎵', 'Musik', function () { close(); if (window.__xpcOpenSettings) window.__xpcOpenSettings(); });
+        }
+    }
     function open(bar) {
         close();
         var wrap = el('div'), panel = el('nav'), brand = bar.querySelector('.xpc-brand-link');
@@ -1335,61 +1368,108 @@
         var shut = el('button', 'xpc-side-close', '✕ Tutup'); shut.type = 'button'; shut.onclick = close;
         panel.appendChild(shut);
         var items = Array.prototype.filter.call(bar.querySelectorAll('a[href], button'), function (n) { return n.id !== 'xpc-burger' && n !== brand; });
+        var mark = logo(bar); if (mark) panel.appendChild(mark);
         items.forEach(function (node, i) {
-            var b = el('button', 'xpc-side-item'), icon = node.querySelector('img, svg') || node.firstElementChild;
-            b.type = 'button';
-            var box = el('span', 'xpc-side-icon'); if (icon) box.appendChild(icon.cloneNode(true));
-            b.appendChild(box); b.appendChild(el('span', '', label(node, i, items.length)));
-            b.onclick = function () { close(); press(node); };
-            panel.appendChild(b);
+            var icon = node.querySelector('img, svg') || node.firstElementChild, text = label(node, i, items.length);
+            var mode = text === 'Ganti tema' && document.getElementById('xpc-mode');
+            if (mode) text = document.documentElement.getAttribute('data-xpc-theme') === 'light' ? 'Mode gelap' : 'Mode terang';
+            item(panel, icon, text, function () { close(); if (mode) mode.click(); else press(node); });
         });
+        music(panel);
         wrap.appendChild(panel);
         document.body.appendChild(wrap);
     }
-    function sidebar() {
+    function findBar() {
         var bar = document.querySelector('#app .xpc-comic-topbar');
-        if (!bar || bar.querySelectorAll('a[href], button').length < 2) return;
-        bar.classList.add('xpc-sidenav-bar');
-        if (getComputedStyle(bar).position === 'static') bar.style.position = 'relative';
-        if (bar.querySelector('#xpc-burger')) return;
-        var burger = el('button', '', '☰');
+        return bar && bar.querySelectorAll('a[href], button').length >= 2 ? bar : null;
+    }
+    function sidebar() {
+        var bar = findBar(), burger = document.getElementById('xpc-burger');
+        document.body.classList.toggle('xpc-has-side', Boolean(bar));
+        if (!bar) { if (burger) burger.remove(); return; }
+        if (!bar.classList.contains('xpc-sidenav-bar')) bar.classList.add('xpc-sidenav-bar');
+        var title = bar.querySelector('.xpc-head-title');
+        if (!title) { title = el('span', 'xpc-head-title'); bar.appendChild(title); }
+        var text = get('xpc-head-text') || 'Pterodactyl', color = get('xpc-head-color') || 'var(--xpc-blue, #2864e8)';
+        if (title.textContent !== text) title.textContent = text;
+        if (title.getAttribute('data-color') !== color) { title.setAttribute('data-color', color); title.style.color = color; }
+        if (burger) return;
+        burger = el('button', '', '☰');
         burger.id = 'xpc-burger'; burger.type = 'button'; burger.setAttribute('aria-label', 'Buka menu');
-        burger.onclick = function (e) { e.stopPropagation(); open(bar); };
-        bar.appendChild(burger);
+        burger.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var b = findBar(); if (b) open(b); };
+        document.body.appendChild(burger);
+    }
+    // Bagian "Menu header" di dialog pengaturan admin
+    document.addEventListener('xpc:panel', function (event) {
+        var foot = event.detail.querySelector('.xpc-theme-dialog-foot');
+        if (!foot) return;
+        var s = el('section', 'xpc-theme-section xpc-head-settings');
+        s.innerHTML = '<h3>Menu header</h3><p>Teks di bar atas. Langsung tersimpan di browser ini.</p>' +
+            '<input type="text" maxlength="30" placeholder="Pterodactyl" aria-label="Teks header">' +
+            '<label><input type="checkbox"> Warna teks ikut warna utama</label><input type="color" aria-label="Warna teks header">';
+        var input = s.querySelector('input[type=text]'), follow = s.querySelector('input[type=checkbox]'), color = s.querySelector('input[type=color]');
+        input.value = get('xpc-head-text');
+        follow.checked = !get('xpc-head-color');
+        color.value = get('xpc-head-color') || '#ffd02f';
+        color.disabled = follow.checked;
+        input.oninput = function () { set('xpc-head-text', input.value.trim()); queue(); };
+        follow.onchange = color.oninput = function () { color.disabled = follow.checked; set('xpc-head-color', follow.checked ? '' : color.value); queue(); };
+        foot.previousElementSibling.appendChild(s);
+    });
+    function adminMenu() {
+        var menu = document.querySelector('.main-sidebar .sidebar-menu');
+        if (!menu || menu.querySelector('.xpc-head-menu') || !window.__xpcOpenSettings) return;
+        var li = el('li', 'xpc-theme-menu-item xpc-head-menu');
+        li.innerHTML = '<a href="#xpc-header"><i class="fa fa-header" aria-hidden="true"></i><span>Menu Header</span></a>';
+        li.onclick = function (e) {
+            e.preventDefault(); window.__xpcOpenSettings();
+            var s = document.querySelector('.xpc-head-settings'); if (s) s.scrollIntoView();
+        };
+        menu.appendChild(li);
     }
     function emptyBox() {
         var title = Array.prototype.filter.call(document.querySelectorAll('#app h1, #app h2, #app h3, #app h4, #app p, #app div'), function (n) {
-            return !n.children.length && !n.closest('.xpc-empty-row') && n.textContent.trim() === 'No servers yet';
+            return !n.children.length && !n.closest('.xpc-empty-row') && /^no\b[^.]{0,30}\bservers?( yet| found)?$/i.test(n.textContent.trim());
         })[0];
-        // Lepas gaya lama kalau daftar server sudah terisi
         Array.prototype.forEach.call(document.querySelectorAll('.xpc-empty'), function (c) {
             if (title && c.contains(title)) return;
             c.classList.remove('xpc-empty');
             var old = c.querySelector('.xpc-empty-row'); if (old) old.remove();
         });
-        if (!title || title.closest('.xpc-empty')) return;
-        function findNew(n) { return Array.prototype.filter.call(n.querySelectorAll('a, button'), function (b) { return /new server/i.test(b.textContent); })[0]; }
-        var card = title.parentElement;
-        while (card.parentElement && card.parentElement.id !== 'app' && !findNew(card) && card.parentElement.textContent.indexOf('Showing') < 0 && card.parentElement.querySelectorAll('h1').length === 0) card = card.parentElement;
-        while (parseFloat(getComputedStyle(card).borderTopWidth) === 0 && card.parentElement.children.length === 1 && card.parentElement.id !== 'app') card = card.parentElement;
-        var native = findNew(card), row = el('div', 'xpc-empty-row'), text = el('div', 'xpc-empty-text');
-        text.appendChild(el('strong', '', 'No servers yet'));
-        text.appendChild(el('small', '', 'Server kamu akan muncul di sini.'));
-        row.appendChild(el('span', 'xpc-empty-icon', '▤'));
-        row.appendChild(text);
-        if (native) {
-            var add = el('button', 'xpc-empty-new', '+ New server'); add.type = 'button';
-            add.onclick = function () { press(native); };
-            row.appendChild(add);
+        if (!title) return;
+        function findNew(n) { return Array.prototype.filter.call(n.querySelectorAll('a, button'), function (b) { return !b.closest('.xpc-empty-row') && /new server/i.test(b.textContent); })[0]; }
+        var card = title.closest('.xpc-empty');
+        if (!card) {
+            card = title.parentElement;
+            while (card.parentElement && card.parentElement.id !== 'app' && !findNew(card) && card.parentElement.textContent.indexOf('Showing') < 0 && !card.parentElement.querySelector('h1')) card = card.parentElement;
+            while (parseFloat(getComputedStyle(card).borderTopWidth) === 0 && card.parentElement.children.length === 1 && card.parentElement.id !== 'app') card = card.parentElement;
+            card.classList.add('xpc-empty');
         }
-        card.classList.add('xpc-empty');
-        card.appendChild(row);
+        var row = card.querySelector('.xpc-empty-row');
+        if (!row) {
+            row = el('div', 'xpc-empty-row');
+            var box = el('div', 'xpc-empty-text');
+            box.appendChild(el('strong')); box.appendChild(el('small'));
+            row.appendChild(el('span', 'xpc-empty-icon', '▤'));
+            row.appendChild(box);
+            var add = el('button', 'xpc-empty-new', '+ New server'); add.type = 'button';
+            add.onclick = function () { var n = findNew(card); if (n) press(n); };
+            row.appendChild(add);
+            card.appendChild(row);
+        }
+        // Teks mengikuti panel (berubah saat tombol Showing on/off)
+        var desc = title.nextElementSibling;
+        [['strong', title.textContent.trim()], ['small', desc ? desc.textContent.trim() : ''], ['.xpc-empty-new', null]].forEach(function (p) {
+            var node = row.querySelector(p[0]);
+            if (p[1] === null) { if (node.hidden === Boolean(findNew(card))) node.hidden = !findNew(card); }
+            else if (node.textContent !== p[1]) node.textContent = p[1];
+        });
     }
     var queued = false;
-    function run() { queued = false; if (!document.body.classList.contains('skin-blue')) { sidebar(); emptyBox(); } }
+    function run() { queued = false; if (document.body.classList.contains('skin-blue')) adminMenu(); else { sidebar(); emptyBox(); } }
     function queue() { if (!queued) { queued = true; window.requestAnimationFrame(run); } }
     function start() {
-        new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+        new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, characterData: true });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
         window.addEventListener('popstate', close);
         window.addEventListener('load', queue);
